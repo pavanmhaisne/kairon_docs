@@ -1,0 +1,117 @@
+---
+title: Create a Pyscript action
+description: A Pyscript action runs a short Python script when the bot reaches that step and can send the result to the user.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 30
+related:
+  - actions/pyscript-action-connect-and-test
+  - getting-started/create-your-first-bot
+  - getting-started/add-an-intent
+  - actions/api-action
+  - conversation-design/connect-intent-to-action
+  - test-and-train/train-and-test-your-bot
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import components from '../../../assets/screens/pyscript-action/02a-components-page.png';
+import list from '../../../assets/screens/pyscript-action/03a-pyscript-actions-list.png';
+import formEmpty from '../../../assets/screens/pyscript-action/03b-pyscript-form-empty.png';
+import code from '../../../assets/screens/pyscript-action/03c-pyscript-code.png';
+import dispatch from '../../../assets/screens/pyscript-action/03d-pyscript-form-filled.png';
+import saved from '../../../assets/screens/pyscript-action/03e-pyscript-saved.png';
+
+<Video id="pyscript-action" />
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## What it is
+
+A Pyscript action runs a short Python script when your bot reaches that step in a conversation. kAIron sends the value of `bot_response` to the user.
+
+This article creates the action. Part 2 connects it to an intent and a story, trains the bot and tests it.
+
+## When to use it
+
+Use a Pyscript action when the reply comes from a small piece of Python code and not from a fixed text.
+
+## Create the action
+
+<Steps>
+
+1. **Open Components.**
+
+   Open your bot. In the left menu, open **Create** and select **Components**. The page opens on the **Intents** tab.
+
+   <Shot src={components} alt="Components page on the Intents tab. The Create menu is open in the left menu and Components is selected." caption="Select Components in the Create menu (1)." markers={[{ n: 1, x: 9, y: 28.4 }]} />
+
+2. **Open the Pyscript actions.**
+
+   Open the **Actions** tab. Select **Pyscript Actions** in the list of action types.
+
+   <Shot src={list} alt="Components page with the Pyscript Actions tab open. The Pyscript Actions list is empty and has an Add New button. Other action types are listed below it." caption="Open the Actions tab and select Pyscript Actions (2)." markers={[{ n: 2, x: 52.2, y: 27.3 }, { n: 2, x: 29.5, y: 44.1 }]} />
+
+3. **Select Add New.**
+
+   An empty form opens. It has a **Name** field and a **Source Code** editor.
+
+   <Shot src={formEmpty} alt="Empty Pyscript action form with a Name field and an empty Source Code editor." caption="Select Add New (3). The empty form opens on the right." markers={[{ n: 3, x: 30.1, y: 50.1 }]} />
+
+4. **Enter the name and the script.**
+
+   Enter the name:
+
+   ```text
+   check_pyscript_action
+   ```
+
+   Click in the code editor and type the script. kAIron sends the value of `bot_response` to the user:
+
+   ```python
+   bot_response=5
+   ```
+
+   <Shot src={code} alt="The Pyscript action form with the name check_pyscript_action and the one-line script bot_response=5 in the Source Code editor." caption="Enter the name (4) and the script (4)." markers={[{ n: 4, x: 60.2, y: 50.3 }, { n: 4, x: 61.7, y: 57.8 }]} />
+
+5. **Switch on Dispatch Response and save.**
+
+   Scroll down the form. Switch on **Dispatch Response** so the value is sent to the chat. Then select **Save**.
+
+   <Shot src={dispatch} alt="Lower part of the Pyscript action form. The Dispatch Response switch is on, a blue Save button is below it, and a note says import statements are restricted in the Python IDE." caption="Switch on Dispatch Response (5), then select Save (5)." markers={[{ n: 5, x: 44, y: 63.6 }, { n: 5, x: 44.6, y: 70.8 }]} />
+
+6. **Check the result.**
+
+   A green message appears and `check_pyscript_action` shows in the Pyscript action list.
+
+   <Shot src={saved} alt="A green Action added message at the top of the page. The new action check_pyscript_action is highlighted in the Pyscript Actions list." caption="The saved action appears in the list (6)." markers={[{ n: 6, x: 30.1, y: 49.5 }]} />
+
+</Steps>
+
+:::caution
+`import` statements are restricted in the Python editor. A script cannot import modules freely.
+:::
+
+## Example
+
+| Field | Value |
+| --- | --- |
+| Name | `check_pyscript_action` |
+| Source code | `bot_response=5` |
+| Dispatch Response | On |
+
+The bot sends the value of `bot_response`, which is `5`.
+
+## Common errors
+
+### The script uses an import and does not run
+
+kAIron shows a note that `import` statements are restricted in the Python editor. A script cannot import modules freely.
+
+### The bot replies with nothing
+
+Switch on **Dispatch Response** on the action. Check that the script sets `bot_response`. Save the action and train again.
+
+## What to do next
+
+Create an intent and a story that run the action, then train and test. Continue with [Connect, train and test the Pyscript action](/actions/pyscript-action-connect-and-test/).

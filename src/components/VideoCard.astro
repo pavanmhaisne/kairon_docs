@@ -1,0 +1,46 @@
+---
+import { getImage } from 'astro:assets';
+import { categories } from '../data/site';
+import { videos } from '../data/videos';
+interface Props {
+	video: (typeof videos)[number];
+}
+const { video: v } = Astro.props;
+const img = await getImage({ src: v.poster, format: 'webp', width: 720, quality: 74 });
+const cat = categories.find((c) => c.id === v.category)!;
+---
+<article class="kn-vcard" data-reveal data-cat={v.category}>
+	<div class="kn-vcard__media" data-media>
+		<img src={img.src} width="720" height="411" alt="" loading="lazy" decoding="async" />
+		<button type="button" class="kn-vcard__play" data-play data-src={`/media/videos/${v.id}.mp4`} data-poster={img.src} aria-label={`Play video: ${v.title}`}>
+			<span class="kn-vcard__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z" /></svg></span>
+		</button>
+		<span class="kn-vcard__len">{v.length}</span>
+	</div>
+	<div class="kn-vcard__body">
+		<p class="kn-vcard__cat">{cat.label}</p>
+		<h3>{v.title}</h3>
+		<p class="kn-vcard__desc">{v.description}</p>
+		<a class="kn-vcard__link" href={`/${v.article}/`}>Read the guide</a>
+	</div>
+</article>
+
+<script>
+	document.addEventListener('click', (e) => {
+		const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-play]');
+		if (!btn) return;
+		const media = btn.closest<HTMLElement>('[data-media]')!;
+		const video = document.createElement('video');
+		video.controls = true;
+		video.autoplay = true;
+		video.playsInline = true;
+		video.poster = btn.dataset.poster!;
+		video.src = btn.dataset.src!;
+		video.className = 'kn-vcard__video';
+		video.setAttribute('aria-label', btn.getAttribute('aria-label')!.replace('Play video', 'Video'));
+		media.append(video);
+		media.classList.add('is-playing');
+		requestAnimationFrame(() => video.classList.add('is-in'));
+		video.focus();
+	});
+</script>

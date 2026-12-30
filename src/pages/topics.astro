@@ -1,0 +1,93 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import LandingNav from '../components/LandingNav.astro';
+import { articlesByCategory } from '../lib/articles';
+import { videos } from '../data/videos';
+
+const cats = await articlesByCategory();
+const total = cats.reduce((n, c) => n + c.articles.length, 0);
+const videoFor = new Map<string, number>();
+for (const v of videos) videoFor.set(v.article, (videoFor.get(v.article) ?? 0) + 1);
+const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
+---
+<StarlightPage frontmatter={{ title: 'All topics', description: 'Every kAIron article, grouped by topic.', template: 'splash' }}>
+	<div id="_top" class="kn-home kn-topics kn-tp">
+		<LandingNav />
+
+		<header class="kn-tp__head">
+			<h1>All topics</h1>
+			<p class="kn-hero__lede">{plural(total, 'article')} in {cats.length} topics. Pick a topic to jump to it. To search by keyword, press <kbd>Ctrl</kbd> <kbd>K</kbd>.</p>
+		</header>
+
+		<div class="kn-tp__layout">
+			<nav class="kn-tp__rail" aria-label="Topics">
+				<ul>
+					{cats.map((c) => (
+						<li>
+							<a href={`#${c.id}`} data-cat={c.id} data-tp-link={c.id}>
+								<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" set:html={c.icon} />
+								<span>{c.label}</span>
+								<b data-tp-n={c.id}>{c.articles.length}</b>
+							</a>
+						</li>
+					))}
+				</ul>
+			</nav>
+
+			<div class="kn-tp__main">
+				{cats.map((c) => (
+					<section id={c.id} class="kn-topic kn-tp__sec" data-cat={c.id} aria-labelledby={`${c.id}-h`} data-tp-sec>
+						<header class="kn-tp__sechead">
+							<span class="kn-tp__tile">
+								<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={c.icon} />
+							</span>
+							<div>
+								<h2 id={`${c.id}-h`}>{c.label}</h2>
+								<p>{c.blurb}</p>
+							</div>
+							<span class="kn-tp__pill" data-tp-pill data-all={plural(c.articles.length, 'article')}>{c.articles.length === 0 ? 'Coming soon' : plural(c.articles.length, 'article')}</span>
+						</header>
+						{c.articles.length > 0
+							? <ul class="kn-tp__list">{c.articles.map((a) => (
+								<li data-tp-item data-text={`${a.title} ${a.description ?? ''}`.toLowerCase()}>
+									<a href={`/${a.id}/`}>
+										<span class="kn-tp__title">{a.title}</span>
+										{a.description && <span class="kn-tp__desc">{a.description}</span>}
+										<span class="kn-tp__foot">
+											{videoFor.has(a.id)
+												? <span class="kn-tp__video"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>{videoFor.get(a.id)! > 1 ? `${videoFor.get(a.id)} videos` : 'Video'}</span>
+												: <span></span>}
+											<span class="kn-tp__go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+										</span>
+									</a>
+								</li>
+							))}</ul>
+							: <p class="kn-topic__empty">Articles for this topic are being written.</p>}
+					</section>
+				))}
+			</div>
+		</div>
+	</div>
+</StarlightPage>
+
+<script>
+	// The title block stays under the top bar; the topic menu and the scroll offsets sit below it.
+	const head = document.querySelector<HTMLElement>('.kn-tp__head');
+	if (head) {
+		const setH = () => document.documentElement.style.setProperty('--kn-tp-head', `${head.offsetHeight}px`);
+		setH();
+		new ResizeObserver(setH).observe(head);
+	}
+	const secs = [...document.querySelectorAll<HTMLElement>('[data-tp-sec]')];
+	const links = new Map([...document.querySelectorAll<HTMLAnchorElement>('[data-tp-link]')].map((a) => [a.dataset.tpLink!, a]));
+
+	// Highlight the topic that is in view.
+	const io = new IntersectionObserver((entries) => {
+		for (const e of entries) if (e.isIntersecting) {
+			links.forEach((a) => a.removeAttribute('aria-current'));
+			links.get(e.target.id)?.setAttribute('aria-current', 'true');
+			links.get(e.target.id)?.scrollIntoView({ block: 'nearest', inline: 'center' });
+		}
+	}, { rootMargin: '-20% 0px -70% 0px' });
+	secs.forEach((s) => io.observe(s));
+</script>

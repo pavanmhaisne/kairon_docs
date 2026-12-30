@@ -1,0 +1,86 @@
+---
+title: Download logs
+description: Export one type of log for a chosen period, for example to share action runs with your team.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 30
+related:
+  - monitor/action-logs
+  - monitor/chat-history
+  - getting-started/create-your-first-bot
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import logsPage from '../../../assets/screens/logs-download/02a-logs-page.png';
+import windowShot from '../../../assets/screens/logs-download/03a-download-window.png';
+import selected from '../../../assets/screens/logs-download/03b-download-selected.png';
+import done from '../../../assets/screens/logs-download/04a-download-done.png';
+
+<Video id="logs-download" />
+
+## What it is
+
+The **Logs** page can export any log type as a file. You choose the log type and the period.
+
+## When to use it
+
+Use it to share action runs or other logs with your team.
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## Download a log file
+
+<Steps>
+
+1. **Open Logs.**
+
+   In the left menu, open **Monitor** and select **Logs**.
+
+   <Shot src={logsPage} alt="Logs page with the Action Logs tab selected. A download icon is next to the refresh icon, to the right of the page title." caption="Select Logs in the Monitor menu (1)." markers={[{ n: 1, x: 6.9, y: 60.8 }]} />
+
+2. **Select the download icon.**
+
+   The download icon is next to the refresh icon, to the right of the page title. A **Download Logs** window opens. It asks for a log type and a period.
+
+   <Shot src={windowShot} alt="The Download Logs window. Log Type lists Action Logs, Data Validation Logs, Model Testing Logs, Delete History Logs, MultiLingual Logs, Audit Logs, Custom Widgets Logs, Collection Upload Logs and Analytics Pipeline Logs. Select Range lists Last 7 Days, Last 15 Days, Last 1 Month, Last 3 Months and Custom." caption="Select the download icon (2). The window lists the log types and the periods." markers={[{ n: 2, x: 30.2, y: 15.9 }]} />
+
+3. **Select the log type.**
+
+   Select **Action Logs**.
+
+   <Shot src={selected} alt="The Download Logs window with Action Logs and Last 7 Days highlighted in blue." caption="Select Action Logs (3)." markers={[{ n: 3, x: 37.1, y: 30.9 }]} />
+
+4. **Select the period.**
+
+   Select **Last 7 Days**. Other choices are **Last 15 Days**, **Last 1 Month**, **Last 3 Months** and **Custom**.
+
+   <Shot src={selected} alt="The Download Logs window with Action Logs and Last 7 Days highlighted in blue." caption="Select Last 7 Days (4)." markers={[{ n: 4, x: 37, y: 63.6 }]} />
+
+5. **Select Download.**
+
+   Select **Download** at the bottom right of the window. TODO: verify. The old guide says to select **Proceed** after **Download**. The screenshot shows only **Cancel** and **Download**.
+
+   <Shot src={selected} alt="The Download Logs window with Cancel and Download at the bottom right." caption="Select Download (5)." markers={[{ n: 5, x: 58, y: 79.2 }]} />
+
+6. **Check the download.**
+
+   A green **File download finished** message appears and the browser saves the file.
+
+   <Shot src={done} alt="Logs page with a green File download finished message at the top." caption="The green message confirms the download (6)." markers={[{ n: 6, x: 50, y: 6.5 }]} />
+
+</Steps>
+
+## Example
+
+Choose the log type `Action Logs` and the period `Last 7 Days`. You get a file with the action runs of the last 7 days.
+
+## Common errors
+
+### The message does not appear
+
+The file can take a few seconds for a large period. Check the downloads of your browser.
+
+## What to do next
+
+Learn how to read the log rows. Continue with [Read the action logs](/monitor/action-logs/).

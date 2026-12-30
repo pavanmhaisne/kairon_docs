@@ -1,0 +1,87 @@
+---
+title: Add an intent and training phrases
+description: Create an intent and give it a training phrase, so your bot can recognise what a user says.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 2
+related:
+  - getting-started/create-your-first-bot
+  - actions/api-action
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import FlowDemo from '../../../components/FlowDemo.astro';
+import components from '../../../assets/screens/add-an-intent/components-page.png';
+import created from '../../../assets/screens/add-an-intent/intent-created.png';
+import phrase from '../../../assets/screens/add-an-intent/training-phrase.png';
+
+<Video id="add-an-intent" />
+
+## What an intent is
+
+An **intent** names what the user wants to say. A **training phrase** is an example sentence for that intent. The bot learns from the phrases you add, then recognises similar sentences in a chat.
+
+## When to use this
+
+Add an intent for each thing you want the bot to react to. You connect an intent to a reply or an action later, in a story.
+
+## Add the intent
+
+<Steps>
+
+1. **Open Components.**
+
+   Open your bot. In the left menu, open **Create**, then select **Components**. The page opens on the **Intents** tab. A new bot already has the intents `greet` and `bye`.
+
+   <Shot src={components} alt="Components page on the Intents tab. The Create menu is open in the left menu with Components selected. The list shows the intents greet and bye." caption="The Intents tab. Select Components in the Create menu (1)." markers={[{ n: 1, x: 9, y: 28.4 }]} />
+
+2. **Add the intent.**
+
+   Type a name in the **Search or add** box, for example `api_action`, and press **Shift+Enter**. A green **Intent added successfully!** message appears.
+
+   <Shot src={created} alt="Components page with a green Intent added successfully message at the top. The new intent api_action is in the intent list." caption="Type the name in Search or add (2). The new intent appears in the list." markers={[{ n: 2, x: 30, y: 36.8 }]} />
+
+3. **Select the intent.**
+
+   Select `api_action` in the list. The number next to an intent is how many training phrases it has.
+
+4. **Add a training phrase.**
+
+   Type this phrase in the **Enter new training phrase** box and press **Shift+Enter**:
+
+   ```text
+   verify the api action operation
+   ```
+
+   A **Training Example added** message appears and the phrase is listed under **Training Phrases**.
+
+   <Shot src={phrase} alt="Training Phrases panel for the api_action intent. The phrase verify the api action operation is listed and a green Training Example added message is shown." caption="Select the intent (3), then type the phrase (4)." markers={[{ n: 3, x: 25.5, y: 42.4 }, { n: 4, x: 60.2, y: 51.4 }]} />
+
+</Steps>
+
+:::note
+Changes to intents need a new training run before the bot uses them.
+:::
+
+:::tip
+One phrase is not enough for the bot to recognise an intent. Add 10 to 15 phrases with different wording for each intent.
+:::
+
+## Example
+
+The intent `api_action` has the phrase `verify the api action operation`. When the bot is trained and you type that sentence, the bot recognises the `api_action` intent. In the API action guide, the story then runs the action `check_api_action` and the bot replies `1`.
+
+<FlowDemo examples={[{ ask: 'verify the api action operation', nodes: [{ type: 'Intent', value: 'api_action' }, { type: 'API action', value: 'check_api_action' }], reply: '1' }]} label="Example: the api_action intent in a chat" />
+
+## Common errors
+
+### The phrase is not saved
+
+You must press **Shift+Enter** to save. Pressing **Enter** alone does not save the phrase.
+
+TODO: verify what plain Enter does.
+
+## What to do next
+
+Give the bot something to say when it recognises the intent. Continue with [Create text and button responses](/conversation-design/text-and-button-responses/).

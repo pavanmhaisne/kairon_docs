@@ -1,0 +1,112 @@
+---
+title: Create a form that asks questions
+description: A form asks for several slots one by one and stores each answer.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 21
+related:
+  - conversation-design/slots
+  - conversation-design/prepare-intent-and-response-for-a-form
+  - conversation-design/use-a-form-in-a-story
+  - getting-started/create-your-first-bot
+  - getting-started/add-an-intent
+  - actions/api-action
+  - conversation-design/connect-intent-to-action
+  - test-and-train/train-and-test-your-bot
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import formsList from '../../../assets/screens/forms-and-slots/04a-forms-list.png';
+import mappingName from '../../../assets/screens/forms-and-slots/04b-mapping-name.png';
+import mappingAge from '../../../assets/screens/forms-and-slots/04c-mapping-age.png';
+import formSlots from '../../../assets/screens/forms-and-slots/04d-form-slots.png';
+import question1 from '../../../assets/screens/forms-and-slots/04e-question-1.png';
+import question2 from '../../../assets/screens/forms-and-slots/04f-question-2.png';
+import formSaved from '../../../assets/screens/forms-and-slots/04g-form-saved.png';
+
+<Video id="form-create" />
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## What it is
+
+A **form** asks for a list of slots. For each slot, it sends one question to the user and stores the answer. This is part 2 of 4. You need the slots `name` and `age` from [Create slots to store answers](/conversation-design/slots/).
+
+## When to use it
+
+Use a form when the bot must collect several answers in a fixed order.
+
+## Create the form
+
+<Steps>
+
+1. **Add a form.**
+
+   Go to **Conversations**, open the **Forms** tab and select the **Add Form** card.
+
+   <Shot src={formsList} alt="The Conversations page on the Forms tab. One card named Add Form with the text Create New Form is shown." caption="Select the Add Form card (1)." markers={[{ n: 1, x: 27.7, y: 43.5 }]} />
+
+2. **Map the slot name.**
+
+   Name the form `details`. Select **Add new slot mapping**, search for the slot `name`, pick it and select **Add**. Choose the mapping type **From Text**, then save the mapping.
+
+   The mapping type **From Text** means the bot stores what the user types as the value. TODO: verify how the mapping Type list shows this value, because the screenshot shows only the start of the word.
+
+   <Shot src={mappingName} alt="The form details with a Mapped Slots box. The Slot Mapping Details tab shows Slot Name set to name and Mapping 1 with a Type list." caption="Select Add new slot mapping (2) and set the Type (3)." markers={[{ n: 2, x: 48.2, y: 35.5 }]} />
+
+3. **Map the slot age.**
+
+   Repeat step 2 for the slot `age`. Use the mapping type **From Text** again.
+
+   <Shot src={mappingAge} alt="The Slot Mapping Details tab with Slot Name set to age. The Mapped Slots box now lists name." caption="Choose the slot age (3)." markers={[{ n: 3, x: 83.3, y: 37.3 }]} />
+
+4. **Check the canvas.**
+
+   The canvas shows one step for each slot: `name`, then `age`. A green **Slot mapping added** message appears.
+
+   <Shot src={formSlots} alt="The form canvas shows two blocks, Slot name and Slot age, joined by a line. A green Slot mapping added message is at the top." caption="One step for each slot." />
+
+5. **Set the first question.**
+
+   Select the first step and open **Form Step Details**. In **Questions**, type `What is your name?`. Press Shift+Enter to save it.
+
+   <Shot src={question1} alt="The Form Step Details tab with Slot to Fill set to name. The Questions field holds the text What is your name?." caption="Type the question in Questions (5)." markers={[{ n: 5, x: 83.3, y: 90.3 }]} />
+
+6. **Set the second question.**
+
+   Select the second step. In **Questions**, type `What is your age?`. Press Shift+Enter to save it.
+
+   <Shot src={question2} alt="The Form Step Details tab with Slot to Fill set to age. The Questions field holds the text What is your age?." caption="Type the question in Questions (6)." markers={[{ n: 6, x: 83.3, y: 90.3 }]} />
+
+7. **Save the form.**
+
+   Select **Save** at the top right. A green **Form added** message appears.
+
+   <Shot src={formSaved} alt="A green Form added message and an Attention dialog that says all unsaved changes on this page will be lost. Cancel and Proceed buttons are in the dialog." caption="Select Save (7)." markers={[{ n: 7, x: 93.8, y: 16.4 }]} />
+
+8. **Select Proceed.**
+
+   Kairon shows an **Attention!** message about unsaved changes after the form is saved. Select **Proceed** to leave the form page.
+
+   <Shot src={formSaved} alt="The Attention dialog with the Cancel and Proceed buttons at the bottom right of the dialog." caption="Select Proceed (8)." markers={[{ n: 8, x: 69.4, y: 56.8 }]} />
+
+</Steps>
+
+## Example
+
+| Item | Value |
+| --- | --- |
+| Form | `details` |
+| Slot mappings | `name` and `age`, both **From Text** |
+| Questions | `What is your name?` and `What is your age?` |
+
+## Common errors
+
+### The bot does not ask the questions
+
+Check that each step has a question. Check that the form is in the story between the intent and the response. Check that training shows **Done**.
+
+## What to do next
+
+Create the intent that starts the form and the response that ends it. Continue with [Create an intent and a final response for a form](/conversation-design/prepare-intent-and-response-for-a-form/).

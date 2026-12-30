@@ -1,0 +1,101 @@
+---
+title: Create slots to store answers
+description: A slot stores one value from the user, such as a name or an age.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 20
+related:
+  - conversation-design/forms
+  - conversation-design/prepare-intent-and-response-for-a-form
+  - conversation-design/use-a-form-in-a-story
+  - getting-started/create-your-first-bot
+  - getting-started/add-an-intent
+  - actions/api-action
+  - conversation-design/connect-intent-to-action
+  - test-and-train/train-and-test-your-bot
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import components from '../../../assets/screens/forms-and-slots/02a-components-page.png';
+import slotsTab from '../../../assets/screens/forms-and-slots/03a-slots-tab.png';
+import typeList from '../../../assets/screens/forms-and-slots/03b-slot-type-list.png';
+import nameForm from '../../../assets/screens/forms-and-slots/03c-slot-name-form.png';
+import nameSaved from '../../../assets/screens/forms-and-slots/03d-slot-name-saved.png';
+import ageForm from '../../../assets/screens/forms-and-slots/03e-slot-age-form.png';
+import ageSaved from '../../../assets/screens/forms-and-slots/03f-slot-age-saved.png';
+
+<Video id="forms-and-slots" />
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## What it is
+
+A **slot** stores one value, such as a name or an age. A **form** asks for a list of slots, one question at a time. This is part 1 of 4. Here you create two slots: `name` (text) and `age` (number).
+
+## When to use it
+
+Create a slot for each answer you want the bot to collect from a user.
+
+## Create the slots
+
+<Steps>
+
+1. **Open Components.**
+
+   In the left menu, open **Create** and select **Components**.
+
+   <Shot src={components} alt="The Create menu is open in the left menu and Components is selected. The Components page shows the tabs Intents, Utterances, Actions and Slots." caption="Select Components in the Create menu (1)." markers={[{ n: 1, x: 8.6, y: 28.4 }]} />
+
+2. **Open the Slots tab.**
+
+   The tab lists the slots the bot already has. It has a **Search or add** box.
+
+   <Shot src={slotsTab} alt="The Slots tab of the Components page. A Search or add box sits above a list of existing slots such as bot, order and payment." caption="Open the Slots tab (2)." markers={[{ n: 2, x: 64.7, y: 27.4 }]} />
+
+3. **Add the slot name.**
+
+   Type `name` in the **Search or add** box and press Shift+Enter. In the slot editor, open the **Type** list and choose **Text**.
+
+   <Shot src={typeList} alt="The slot editor with the Type list open. The list shows Select, Number, Categorical, List, Boolean, Text and Any." caption="Open the Type list (3) and choose Text." markers={[{ n: 3, x: 50.6, y: 59.9 }]} />
+
+4. **Save the slot.**
+
+   Select **Save**.
+
+   <Shot src={nameForm} alt="The slot editor with the name Name set to name and the Type set to Text. An Initial Value field, an Influence Conversation switch and a blue Save button are below." caption="Select Save (4)." markers={[{ n: 4, x: 44.6, y: 74.1 }]} />
+
+   A green **Slot added successfully!** message appears and `name` shows in the slot list.
+
+   <Shot src={nameSaved} alt="A green Slot added successfully message at the top of the page. The slot name with type Text is open and shows Update and Delete buttons." caption="The slot is saved." />
+
+5. **Add the slot age.**
+
+   Add a second slot called `age` the same way. Choose the type **Number**. Set **Min Value** to `10` and **Max Value** to `50`. The bot then accepts ages from 10 to 50.
+
+   <Shot src={ageForm} alt="The slot editor scrolled down. Min Value shows 10 and Max Value shows 50. An Influence Conversation switch and a blue Save button are below." caption="Fill in Min Value (5) and Max Value, then select Save." markers={[{ n: 5, x: 50.6, y: 38 }]} />
+
+6. **Save the slot.**
+
+   Select **Save**. A green **Slot added successfully!** message appears.
+
+   <Shot src={ageSaved} alt="A green Slot added successfully message. The slot age with type Number, Min Value 10 and Max Value 50 is open with Update and Delete buttons." caption="Both slots now exist." />
+
+</Steps>
+
+## Example
+
+| Slot | Type | Values |
+| --- | --- | --- |
+| `name` | Text | Stores a text answer. |
+| `age` | Number | Min Value `10`, Max Value `50`. |
+
+## Common errors
+
+### The bot keeps asking the same question
+
+The answer may not fit the slot. For the `age` slot, the number must be between **Min Value** and **Max Value**.
+
+## What to do next
+
+Create a form that asks for these two slots. Continue with [Create a form that asks questions](/conversation-design/forms/).

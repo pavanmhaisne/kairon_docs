@@ -1,0 +1,116 @@
+---
+title: "Add a Schedule action"
+description: "A Schedule action runs a callback action at a time you set."
+lastUpdated: 2026-12-30
+sidebar:
+  order: 78
+related:
+  - getting-started/create-your-first-bot
+  - actions/api-action
+  - conversation-design/connect-intent-to-action
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import s02aMenuExpanded from '../../../assets/screens/schedule-action/02a-menu-expanded.png';
+import s02bComponentsPage from '../../../assets/screens/schedule-action/02b-components-page.png';
+import s03aActionsTab from '../../../assets/screens/schedule-action/03a-actions-tab.png';
+import s03bGroupSelected from '../../../assets/screens/schedule-action/03b-group-selected.png';
+import s04aTimeTypeList from '../../../assets/screens/schedule-action/04a-time-type-list.png';
+import s04bActionTypeList from '../../../assets/screens/schedule-action/04b-action-type-list.png';
+import s04cActionListEmpty from '../../../assets/screens/schedule-action/04c-action-list-empty.png';
+import s04dAddCallbackForm from '../../../assets/screens/schedule-action/04d-add-callback-form.png';
+import s04eCallbackFilled from '../../../assets/screens/schedule-action/04e-callback-filled.png';
+import s04fCallbackSaved from '../../../assets/screens/schedule-action/04f-callback-saved.png';
+import s04gActionList from '../../../assets/screens/schedule-action/04g-action-list.png';
+import s04hFormFilled from '../../../assets/screens/schedule-action/04h-form-filled.png';
+import s05aSaved from '../../../assets/screens/schedule-action/05a-saved.png';
+
+<Video id="schedule-action" />
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## What it is
+
+The walkthrough creates a new bot, opens the **Schedule Actions** list under **Components**, fills in the form with placeholder values and saves it. It does not connect the action to a story, and it does not call any external service. The Schedule Action list holds callback actions, so the walkthrough creates one from inside the form.
+
+<Steps>
+
+1. **Open Components.**
+
+   The left menu is collapsed to icons. Select the **Create** icon (the pencil) to expand it, then select **Components**.
+
+   <Shot src={s02aMenuExpanded} alt="The left menu expanded after selecting the Create icon" caption="The left menu expanded after selecting the Create icon. Components is listed under Create. Select Components (1)." markers={[{ n: 1, x: 8, y: 28 }]} />
+
+   <Shot src={s02bComponentsPage} alt="The Components page" caption="The Components page. The tabs Intents, Utterances, Actions and Slots are at the top." />
+
+2. **Open Schedule Actions.**
+
+   Select the **Actions** tab. In the list of action types, select **Schedule Actions**, then select **Add New**.
+
+   <Shot src={s03aActionsTab} alt="The Actions tab lists every action type" caption="The Actions tab lists every action type. API Actions is open by default." />
+
+   <Shot src={s03bGroupSelected} alt="Schedule Actions is selected in the list" caption="Schedule Actions is selected in the list. It has an Add New button. Select Schedule Actions (2)." markers={[{ n: 2, x: 13, y: 75.5 }]} />
+
+3. **Fill in the form.**
+
+   Type a name in the **Name** field, for example `send_hello_later`.
+
+   Open **Schedule Time Parameter Type** and choose **Value**. The other choice is **Slot**. A **Schedule Time Value** date and time field appears. Enter a date and time in the future.
+
+   <Shot src={s04aTimeTypeList} alt="The Schedule Time Parameter Type list has two choices: Value and Slot." caption="The Schedule Time Parameter Type list has two choices: Value and Slot. Choose Value (3)." markers={[{ n: 3, x: 35, y: 59.5 }]} />
+
+   Open **Schedule Action Type** and choose **Pyscript**. The other choice is **Flow**.
+
+   <Shot src={s04bActionTypeList} alt="The Schedule Action Type list has two choices: Pyscript and Flow." caption="The Schedule Action Type list has two choices: Pyscript and Flow. Choose Pyscript (3)." markers={[{ n: 3, x: 36, y: 76 }]} />
+
+   The **Schedule Action** list holds callback actions, and a new bot has none, so the list is empty. Select the **+** icon under **Schedule Action** to create one without leaving this form.
+
+   <Shot src={s04cActionListEmpty} alt="The Schedule Action list is empty on a new bot" caption="The Schedule Action list is empty on a new bot. It lists callback actions. The + icon below the list creates one. Select the + icon (3)." markers={[{ n: 3, x: 58, y: 81.5 }]} />
+
+   <Shot src={s04dAddCallbackForm} alt="The Add Callback form opens" caption="The Add Callback form opens. It has a Name field and a Source Code editor. Type the callback name (3)." markers={[{ n: 3, x: 40, y: 57.5 }]} />
+
+   Type the name `hello_callback`, then click in the code editor and type one line of Python.
+
+   ```
+   bot_response='hello'
+   ```
+
+   <Shot src={s04eCallbackFilled} alt="The callback has the name hello_callback and the script bot_response='hello'." caption="The callback has the name hello_callback and the script bot_response='hello'." />
+
+   Scroll down and select **Save**. A green message confirms the callback was added. Then select the back arrow at the top of the form to return to the Schedule action.
+
+   <Shot src={s04fCallbackSaved} alt="A green Callback added successfully! message appears" caption="A green Callback added successfully! message appears. The form changes to Edit hello_callback." />
+
+   Your earlier entries are still in the form. Open **Schedule Action** again and choose `hello_callback`.
+
+   <Shot src={s04gActionList} alt="The Schedule Action list now shows the callback hello_callback." caption="The Schedule Action list now shows the callback hello_callback. Choose hello_callback (3)." markers={[{ n: 3, x: 58, y: 76 }]} />
+
+   Scroll down and type the text the bot sends in **Response Text**, for example `Hello from the schedule.`
+
+   <Shot src={s04hFormFilled} alt="The form is complete: name, time, action type, the callback hello_callback and the response text." caption="The form is complete: name, time, action type, the callback hello_callback and the response text. Select Save (4)." markers={[{ n: 4, x: 35, y: 85 }]} />
+
+4. **Save the action.**
+
+   Select **Save**.
+
+   <Shot src={s05aSaved} alt="A green message confirms the action was saved and send_hello_later shows in the Schedule action list." caption="A green message confirms the action was saved and send_hello_later shows in the Schedule action list." />
+
+</Steps>
+
+## Fields used
+
+| Field | Example value | What it does |
+| --- | --- | --- |
+| Name | `send_hello_later` | Identifies the action. |
+| Schedule Time Parameter Type | Value | Value or Slot. |
+| Schedule Time Value | A future date and time | When the action runs. |
+| Schedule Action Type | Pyscript | Pyscript or Flow. |
+| Schedule Action | `hello_callback` | Required. A callback action. Create one with the + icon if the list is empty. |
+| Response Text | `Hello from the schedule.` | What the bot says. |
+
+## Result
+
+After you save, the action is listed in the action list and can be added to a story.
+
+**Verified in the recording.** The form saved and the action showed in the list. The values are placeholders, so the action does not reach an external service.

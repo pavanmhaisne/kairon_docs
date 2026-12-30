@@ -1,0 +1,95 @@
+---
+title: Run a training and read its status
+description: Start a training run from Training History, follow its status until Done, then check the answer in the chat window.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 11
+related:
+  - test-and-train/build-a-bot-you-can-train
+  - test-and-train/test-in-the-chat-window
+  - getting-started/create-your-first-bot
+  - getting-started/add-an-intent
+  - conversation-design/connect-intent-to-action
+  - test-and-train/train-and-test-your-bot
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import confirm from '../../../assets/screens/train-bot/06a-train-confirm.png';
+import started from '../../../assets/screens/train-bot/06b-training-started.png';
+import progress from '../../../assets/screens/train-bot/06c-training-in-progress.png';
+import done from '../../../assets/screens/train-bot/06d-training-done.png';
+import chat from '../../../assets/screens/train-bot/07a-chat-window.png';
+import reply from '../../../assets/screens/train-bot/07b-chat-reply.png';
+
+<Video id="run-training" />
+
+You need a bot with a saved story. See [Build a small bot you can train](/test-and-train/build-a-bot-you-can-train/). For a short version of this article, see [Train your bot and test it](/test-and-train/train-and-test-your-bot/).
+
+## What it is
+
+Training compiles your intents, responses, stories and actions into a model. This article shows each screen of a training run, from the first confirmation to the **Done** status.
+
+## When to use it
+
+Train every time you change the bot. The chat window uses the model of the last finished training run.
+
+## Train and check the answer
+
+<Steps>
+
+1. **Open Training History.**
+
+   In the left menu, open **Train** and select **Training History**.
+
+
+2. **Start the training.**
+
+   Select **Train Bot** at the top right. A dialog warns that training can take a while. Select **Proceed**.
+
+   <Shot src={confirm} alt="Are you sure dialog that says you are about to start model training. Cancel and Proceed are at the bottom right of the dialog." caption="Select Proceed (2) in the dialog." markers={[{ n: 2, x: 69.4, y: 59.5 }]} />
+
+3. **Check that training started.**
+
+   A green **Model training started.** message appears. The **Train Bot** button in the top bar now shows a countdown.
+
+   <Shot src={started} alt="Training History page with a green Model training started message. The panel Current Training Status shows Remaining Training Time Almost Done." caption="Read Current Training Status (3)." markers={[{ n: 3, x: 29.8, y: 24.2 }]} />
+
+4. **Watch the remaining time.**
+
+   **Current Training Status** shows the remaining time, an approximate total of 5 minutes and when training started.
+
+   <Shot src={progress} alt="Current Training Status with Remaining Training Time 4 Minutes 52 Seconds, Approximate Total Training Time 5 Minutes and Training Started A Few Seconds Ago." caption="The remaining time counts down (4)." markers={[{ n: 4, x: 43.4, y: 30.9 }]} />
+
+5. **Wait for Done.**
+
+   When training ends, the table gets a new row. Check that **Status** reads **Done**.
+
+   <Shot src={done} alt="Training History table with columns User, Start Time, End Time, Total time, Status and Model Configuration. The new row shows the status Done and a View Details link." caption="Check the Status column (5)." markers={[{ n: 5, x: 69.1, y: 30.9 }]} />
+
+6. **Open the chat window.**
+
+   Select the chat icon in the top bar, then the round button at the bottom right.
+
+   <Shot src={chat} alt="Chat window at the bottom right of the Training History page. It is titled kairon, Customer Support Bot, and shows the greeting Hello! How are you?." caption="The chat window is open (6)." markers={[{ n: 6, x: 80.9, y: 25 }]} />
+
+7. **Ask a training phrase.**
+
+   Type `what are your opening hours` and send it. The trained bot sends the response of the story.
+
+   <Shot src={reply} alt="Chat window with the question what are your opening hours and the bot reply We are open from 9 am to 6 pm. Thumbs-up and thumbs-down icons are under the reply." caption="Read the bot reply (7)." markers={[{ n: 7, x: 81, y: 65 }]} />
+
+</Steps>
+
+## Example
+
+You send `what are your opening hours`. The bot replies `We are open from 9 am to 6 pm`.
+
+## Common errors
+
+- **The bot does not know my new story.** Train again. The chat window only uses the model of the last finished training run.
+- **The status shows Failed.** Check that every story has an intent and a response or action, then train again.
+
+## What to do next
+
+Continue with [Test every story in the chat window](/test-and-train/test-in-the-chat-window/).

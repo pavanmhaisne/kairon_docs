@@ -1,0 +1,33 @@
+---
+const PAGE_TITLE_ID = '_top';
+import { categories } from '../data/site';
+const { entry, lastUpdated } = Astro.locals.starlightRoute;
+const isLanding = entry.data.template === 'splash';
+const { title, description } = entry.data;
+const catId = entry.id.split('/')[0];
+const cat = categories.find((c) => c.id === catId);
+const body = entry.body ?? '';
+const words = body.replace(/^import .*$/gm, '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+const shots = (body.match(/<Shot/g) ?? []).length;
+const minutes = Math.max(1, Math.round(words / 200 + shots * 0.2));
+const updated = lastUpdated
+	? new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(lastUpdated)
+	: undefined;
+---
+{!isLanding && (
+<div class="kn-title">
+	<nav class="kn-crumbs" aria-label="Breadcrumb">
+		<ol>
+			<li><a href="/">Home</a></li>
+			{cat && <li><a href={`/topics/#${cat.id}`}>{cat.label}</a></li>}
+			<li aria-current="page">{title}</li>
+		</ol>
+	</nav>
+	<h1 id={PAGE_TITLE_ID}>{title}</h1>
+	{description && <p class="kn-lede">{description}</p>}
+	<div class="kn-meta">
+		<span class="kn-meta__item"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.5V8l2.5 1.5"/></svg>{minutes} min read</span>
+		{updated && <span class="kn-meta__item"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.75v2.5M10.5 1.75v2.5"/></svg>Updated {updated}</span>}
+	</div>
+</div>
+)}

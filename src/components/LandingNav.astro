@@ -1,0 +1,7 @@
+---
+import { navLinks } from '../data/site';
+const here = Astro.url.pathname;
+---
+<nav class="kn-chips" aria-label="Main">
+	{navLinks.map((l) => <a href={l.href} aria-current={(l.href === '/' ? here === '/' : here.startsWith(l.href)) ? 'page' : undefined}>{l.label}</a>)}
+</nav>

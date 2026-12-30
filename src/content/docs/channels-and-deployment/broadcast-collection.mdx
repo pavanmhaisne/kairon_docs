@@ -1,0 +1,74 @@
+---
+title: "Broadcast from a custom collection"
+description: "Pick the recipients of a broadcast from the records of a custom collection, with an optional filter."
+lastUpdated: 2026-12-30
+sidebar:
+  order: 42
+related:
+  - knowledge-and-ai/upload-a-collection
+  - channels-and-deployment/broadcast-notification
+  - channels-and-deployment/broadcast-media
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import s02aCollection from '../../../assets/screens/broadcast-collection/02a-collection.png';
+import s03aChannelList from '../../../assets/screens/broadcast-collection/03a-channel-list.png';
+import s04aIntegrationsPage from '../../../assets/screens/broadcast-collection/04a-integrations-page.png';
+import s04bWhatsappForm from '../../../assets/screens/broadcast-collection/04b-whatsapp-form.png';
+
+<Video id="broadcast-collection" />
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## What it is
+
+In the **Recipients** step of a broadcast, you can switch from typing phone numbers to a custom collection: you choose the collection, the column with the phone numbers and optional filters. **This guide stops before that step.** The test bot had no WhatsApp integration, so the form could not go past step 1, and nothing was sent.
+
+<Steps>
+
+1. **Check the collection.**
+
+   A collection broadcast takes its recipients from a custom collection. Open **Create** > **Custom Collection** and make sure the collection with the phone numbers exists. The article [Upload a collection](/knowledge-and-ai/upload-a-collection/) shows how to create one.
+
+   <Shot src={s02aCollection} alt="The Custom Collection page with the collection docs_collection and its records" caption="The Custom Collection page with the collection docs_collection and its records. A collection broadcast picks the column with the phone numbers from such a collection. Select docs_collection (1)." markers={[{ n: 1, x: 13, y: 32.5 }]} />
+
+2. **Start the notification.**
+
+   Open **Create** > **Broadcast** and select **Create Notification**. Type the name `docs_collection_broadcast` and open the **Channel Type** list.
+
+   <Shot src={s03aChannelList} alt="The Channel Type list shows No Whatsapp Integrations Found" caption="The Channel Type list shows No Whatsapp Integrations Found. Without a WhatsApp integration the form cannot go on to the recipients step, where the collection is chosen. Open Channel Type (2)." markers={[{ n: 2, x: 80, y: 57 }]} />
+
+3. **Connect WhatsApp first.**
+
+   A broadcast needs a WhatsApp integration. It is set up in the left menu under **Deploy**, then **Integrations**. Find the **WhatsApp** card in the list of channels and select **Configure Channel**.
+
+   <Shot src={s04aIntegrationsPage} alt="The Integrations page lists the channels you can connect, such as MS Teams, Slack, Telegram, WhatsApp and Line" caption="The Integrations page lists the channels you can connect, such as MS Teams, Slack, Telegram, WhatsApp and Line. Each has a toggle and a Configure Channel button. Select Integrations (3)." markers={[{ n: 3, x: 9, y: 52.5 }]} />
+
+   The **Configure WhatsApp** form asks for four values from your own WhatsApp Business account: **App Secret**, **Access Token**, **Verify Token** and **Phone Number Id**. This guide does not enter them.
+
+   <Shot src={s04bWhatsappForm} alt="The Configure WhatsApp form has the fields App Secret, Access Token, Verify Token and Phone Number Id" caption="The Configure WhatsApp form has the fields App Secret, Access Token, Verify Token and Phone Number Id. They come from your WhatsApp Business account, so this guide leaves them empty." />
+
+</Steps>
+
+## Fields used
+
+| Field | Example value | What it does |
+| --- | --- | --- |
+| Collection | `docs_collection` | A custom collection with a column of phone numbers. |
+| Name | `docs_collection_broadcast` | Identifies the broadcast. |
+| Channel Type | WhatsApp | Needs a WhatsApp integration on the bot. Not available for the test bot. |
+
+## If something does not match
+
+### The Channel Type list says no WhatsApp integrations found
+
+The bot needs a WhatsApp integration before a broadcast can be created. It is set up under Deploy, Integrations, WhatsApp, with your own WhatsApp Business details.
+
+
+## What this guide does not cover
+
+- The recipients step was not reached, so enabling the collection, choosing the collection and the phone number column, adding a filter, the template and **Submit** were not verified.
+- The collection `docs_collection` holds placeholder phone numbers, not real ones.
+- The meaning of the filter conditions (for example Greater than) was not verified.
+- No message was sent.

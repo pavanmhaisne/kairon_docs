@@ -1,0 +1,85 @@
+---
+title: "Add a Google Search action"
+description: "A Google Search action searches the web with a Google search engine when the bot reaches that step in a story."
+lastUpdated: 2026-12-30
+sidebar:
+  order: 72
+related:
+  - getting-started/create-your-first-bot
+  - actions/api-action
+  - conversation-design/connect-intent-to-action
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import s02aMenuExpanded from '../../../assets/screens/google-action/02a-menu-expanded.png';
+import s02bComponentsPage from '../../../assets/screens/google-action/02b-components-page.png';
+import s03aActionsTab from '../../../assets/screens/google-action/03a-actions-tab.png';
+import s03bGroupSelected from '../../../assets/screens/google-action/03b-group-selected.png';
+import s04aTokenTypeList from '../../../assets/screens/google-action/04a-token-type-list.png';
+import s04bFormFilled from '../../../assets/screens/google-action/04b-form-filled.png';
+import s05aSaved from '../../../assets/screens/google-action/05a-saved.png';
+
+<Video id="google-action" />
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## What it is
+
+The walkthrough creates a new bot, opens the **Google Actions** list under **Components**, fills in the form with placeholder values and saves it. It does not connect the action to a story, and it does not call any external service.
+
+<Steps>
+
+1. **Open Components.**
+
+   The left menu is collapsed to icons. Select the **Create** icon (the pencil) to expand it, then select **Components**.
+
+   <Shot src={s02aMenuExpanded} alt="The left menu expanded after selecting the Create icon" caption="The left menu expanded after selecting the Create icon. Components is listed under Create. Select Components (1)." markers={[{ n: 1, x: 8, y: 28 }]} />
+
+   <Shot src={s02bComponentsPage} alt="The Components page" caption="The Components page. The tabs Intents, Utterances, Actions and Slots are at the top." />
+
+2. **Open Google Actions.**
+
+   Select the **Actions** tab. In the list of action types, select **Google Actions**, then select **Add New**.
+
+   <Shot src={s03aActionsTab} alt="The Actions tab lists every action type" caption="The Actions tab lists every action type. API Actions is open by default." />
+
+   <Shot src={s03bGroupSelected} alt="Google Actions is selected in the list" caption="Google Actions is selected in the list. It has an Add New button. Select Google Actions (2)." markers={[{ n: 2, x: 13, y: 44 }]} />
+
+3. **Fill in the form.**
+
+   Type a name in the **Name** field, for example `search_google`.
+
+   Open the **API Token Type** list, choose **Value** and type a placeholder API key.
+
+   <Shot src={s04aTokenTypeList} alt="The API Token Type list has three choices: Key Vault, Value and Slot." caption="The API Token Type list has three choices: Key Vault, Value and Slot. Choose Value (3)." markers={[{ n: 3, x: 36, y: 65 }]} />
+
+   Enter the **Search Engine ID**. This guide uses a placeholder.
+
+   Type a **Failure Response**, the message the bot sends if the search fails.
+
+   <Shot src={s04bFormFilled} alt="The filled Google Search action form" caption="The filled Google Search action form. Dispatch Response is on. The API key and search engine ID are placeholders." />
+
+4. **Save the action.**
+
+   Select **Save**.
+
+   <Shot src={s05aSaved} alt="A green message confirms the action was saved and shows in the list." caption="A green message confirms the action was saved and shows in the list." />
+
+</Steps>
+
+## Fields used
+
+| Field | Example value | What it does |
+| --- | --- | --- |
+| Name | `search_google` | Identifies the action. |
+| API Token Type | Value | Key Vault, Value or Slot. |
+| Search Engine ID | Placeholder | Your Google search engine. |
+| Failure Response | Text | What the bot says if the search fails. |
+| Dispatch Response | On | Sends the result to the chat. |
+
+## Result
+
+After you save, the action is listed in the action list and can be added to a story.
+
+**Verified in the recording.** The form saved and the action showed in the list. The values are placeholders, so the action does not reach an external service.

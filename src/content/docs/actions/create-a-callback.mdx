@@ -1,0 +1,118 @@
+---
+title: Create a callback script
+description: A callback is a script that a callback action runs. Create the script first, then use it in an action.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 50
+related:
+  - actions/create-a-callback-action
+  - actions/connect-and-test-callback-action
+  - getting-started/create-your-first-bot
+  - getting-started/add-an-intent
+  - actions/api-action
+  - conversation-design/connect-intent-to-action
+  - test-and-train/train-and-test-your-bot
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import components from '../../../assets/screens/callback-action/02a-components-page.png';
+import actionsList from '../../../assets/screens/callback-action/03a-callback-actions-list.png';
+import formEmpty from '../../../assets/screens/callback-action/03b-callback-form-empty.png';
+import manage from '../../../assets/screens/callback-action/03c-manage-callbacks.png';
+import script from '../../../assets/screens/callback-action/03d-callback-script.png';
+import mode from '../../../assets/screens/callback-action/03e-callback-mode.png';
+import saved from '../../../assets/screens/callback-action/03f-callback-saved.png';
+
+<Video id="callback-action" />
+
+## What it is
+
+A callback action runs a callback script. The script is a small piece of code that you write in kAIron. This guide has three parts. In this part you create the script. In part two you create the callback action. In part three you connect it to a story and test it.
+
+The example script saves one record into a collection called `callback_collection`.
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## When to use it
+
+Use a callback when the bot must run your own code during a conversation. You create the callback first because the callback action asks you to pick one.
+
+## Create the callback
+
+<Steps>
+
+1. **Open Components.**
+
+   Open your bot. In the left menu, open **Create** and select **Components**. The page opens on the **Intents** tab.
+
+   <Shot src={components} alt="Components page on the Intents tab. The Create menu is open in the left menu and Components is selected." caption="Select Components in the Create menu (1)." markers={[{ n: 1, x: 9, y: 28.4 }]} />
+
+2. **Open Callback Actions and select Add New.**
+
+   Open the **Callback Actions** tab. Select **Callback Actions** in the list of action types, then select **Add New**.
+
+   <Shot src={actionsList} alt="Components page with the Callback Actions tab open. Callback Actions is selected on the left and has an Add New button. The right panel is empty." caption="Open the Callback Actions tab (2), then select Add New (3)." markers={[{ n: 2, x: 52.2, y: 27.3 }, { n: 3, x: 30.1, y: 73.5 }]} />
+
+3. **Open Manage Callbacks.**
+
+   The empty Callback action form asks for an action name, a callback, a slot and a response text. It needs a callback that does not exist yet. Select the **Manage Callbacks** icon next to the callback list.
+
+   <Shot src={formEmpty} alt="Empty Callback action form with a Callback Action Name field, Callback Name and Dynamic URL Slot Name lists, and a Response Text field." caption="The empty Callback action form. The icons are below the Callback Name list. TODO: verify which icon opens Manage Callbacks." />
+
+4. **Select Add New.**
+
+   The **Manage Callbacks** page lists the callbacks of the bot. Select **Add New** at the top right.
+
+   <Shot src={manage} alt="The Manage Callbacks page. The list on the left says No data available. An Add Callback form with Name and Source Code fields is open on the right." caption="Select Add New (4)." markers={[{ n: 4, x: 92.2, y: 15.5 }]} />
+
+5. **Enter the name and the script.**
+
+   Name the callback `docs_callback`. Enter this script in **Source Code**:
+
+   ```python
+   json_data = {
+       "collection_name": "callback_collection",
+       "is_secure": [],
+       "data": {
+           "mobile_number": "1234567890",
+           "name": "doc_user"
+       }
+   }
+
+   resp = add_data(sender_id, json_data)
+   ```
+
+   <Shot src={script} alt="The Add Callback form. The Name field holds docs_callback and the Source Code editor shows the script with ten lines." caption="Enter the name and the script (5)." markers={[{ n: 5, x: 71.5, y: 38 }, { n: 5, x: 73.3, y: 55.4 }]} />
+
+6. **Keep Execution Mode on sync and select Save.**
+
+   Scroll down. Leave **Execution Mode** on `sync`. The callback runs and waits for it to finish. Select **Save**.
+
+   <Shot src={mode} alt="The lower part of the Add Callback form. Execution Mode is set to sync. A blue Save button is below the other options." caption="Leave Execution Mode on sync and select Save (6)." markers={[{ n: 6, x: 60, y: 29.5 }, { n: 6, x: 52.2, y: 65.4 }]} />
+
+7. **Check the confirmation.**
+
+   A green message confirms the callback. `docs_callback` shows in the list on the left.
+
+   <Shot src={saved} alt="A green Callback added successfully message at the top of the page. docs_callback is listed on the left of the Manage Callbacks page." caption="The saved callback appears in the list (7)." markers={[{ n: 7, x: 27.8, y: 25.4 }]} />
+
+</Steps>
+
+:::note
+The example uses a made-up phone number. Do not put real customer data in a script that you share.
+:::
+
+## Example
+
+The script builds `json_data` with a collection name and one record. Then `add_data(sender_id, json_data)` saves the record into `callback_collection`.
+
+## Common errors
+
+### The callback does not appear in the action form
+
+Check that the callback was saved on the **Manage Callbacks** page. Then go back to the action form.
+
+## What to do next
+
+Continue with [Create the callback action](/actions/create-a-callback-action/).

@@ -1,0 +1,106 @@
+---
+title: Create and revoke an integration token
+description: Create a token that lets an outside system call your bot, then revoke it when you no longer need it.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 20
+related:
+  - channels-and-deployment/deploy-the-chat-widget
+  - channels-and-deployment/manage-members
+  - getting-started/create-your-first-bot
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import tokens from '../../../assets/screens/integration-token/02a-tokens-page.png';
+import form from '../../../assets/screens/integration-token/03a-token-form.png';
+import copyIt from '../../../assets/screens/integration-token/04a-copy-it.png';
+import listed from '../../../assets/screens/integration-token/04b-token-listed.png';
+import details from '../../../assets/screens/integration-token/05a-token-details.png';
+import revoked from '../../../assets/screens/integration-token/05b-token-revoked.png';
+
+<Video id="integration-token" />
+
+## What it is
+
+An integration token gives a program access to your bot, with the role you choose. You create it under **Deploy** > **Administration** > **Integration Tokens**. kAIron shows the token once.
+
+## When to use it
+
+Use a token when an outside system needs to call your bot. Revoke the token when you no longer need it.
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## Create and revoke a token
+
+<Steps>
+
+1. **Open Integration Tokens.**
+
+   In the left menu, open **Deploy** and select **Administration**. Open the **Integration Tokens** tab.
+
+   <Shot src={tokens} alt="The Administration page with the Deploy menu open. The Integration Tokens tab says You haven't created any tokens yet and has an Add New button." caption="Open Administration (1) and the Integration Tokens tab (1)." markers={[{ n: 1, x: 9.6, y: 58.1 }, { n: 1, x: 30.9, y: 25.3 }]} />
+
+2. **Select Add New.**
+
+   <Shot src={tokens} alt="The Integration Tokens tab with a blue Add New button below the text You haven't created any tokens yet." caption="Select Add New (2)." markers={[{ n: 2, x: 51.2, y: 35.1 }]} />
+
+3. **Fill in the form.**
+
+   Type a note, for example `docs_token`. Choose a role. Tick **Never expire**. If you untick it, you set an expiry date and time.
+
+   <Shot src={form} alt="The token form with Note set to docs_token, Role set to Admin, an Expiry Date and Time field and Never Expire ticked. Cancel and Save buttons are below." caption="Enter the note (3), choose the role (3) and tick Never Expire (3)." markers={[{ n: 3, x: 59.1, y: 41.2 }, { n: 3, x: 82.5, y: 41.2 }, { n: 3, x: 49.8, y: 61.4 }]} />
+
+4. **Select Save.**
+
+   <Shot src={form} alt="The same token form. The blue Save button is at the lower right of the form." caption="Select Save (4)." markers={[{ n: 4, x: 90.7, y: 68 }]} />
+
+5. **Copy the token.**
+
+   A **Copy It!** window shows the token once. Copy it and keep it somewhere safe. kAIron does not show it again. Select **Done**. In your own notes, write it as `<YOUR_TOKEN>`.
+
+   <Shot src={copyIt} alt="The Copy It window says This token will be shown only once. The token itself is blurred. A Done button is at the lower right." caption="Copy the token (5), then select Done (5). The token is blurred on purpose." markers={[{ n: 5, x: 50.2, y: 50.7 }, { n: 5, x: 82.1, y: 72.3 }]} />
+
+6. **Check that the token is listed.**
+
+   The token `docs_token` is now listed on the page.
+
+   <Shot src={listed} alt="The Integration Tokens tab listing docs_token with a switch and an arrow on the right, and an Add New button below." caption="The token is listed (6). Use the arrow to see its details." markers={[{ n: 6, x: 52.9, y: 34.7 }]} />
+
+7. **Revoke the token.**
+
+   Expand the token with the arrow. Select **Revoke**, then **Proceed**. TODO: verify the **Proceed** step; no screenshot shows it.
+
+   <Shot src={details} alt="The expanded token docs_token showing Created At, Expires At set to Never Expires and Role set to Admin. A red Revoke button is at the bottom right." caption="Expand the token (7), then select Revoke (7)." markers={[{ n: 7, x: 90.1, y: 34.7 }, { n: 7, x: 87.7, y: 54.1 }]} />
+
+8. **Check that the token is gone.**
+
+   A green **Token deleted** message appears and the list is empty.
+
+   <Shot src={revoked} alt="A green Token deleted message at the top. The Integration Tokens tab says You haven't created any tokens yet." caption="The token is deleted (8)." markers={[{ n: 8, x: 50, y: 6.5 }]} />
+
+</Steps>
+
+:::caution
+kAIron shows a token only once. Keep it secret. If it leaks, others may have access to your system. Revoke every token you no longer use.
+:::
+
+## Example
+
+| Field | Value |
+| --- | --- |
+| Note | `docs_token` |
+| Role | `Admin` |
+| Never expire | Ticked |
+
+Choose the lowest role that works.
+
+## Common errors
+
+### I lost the token
+
+kAIron shows a token only once. Revoke it and create a new one.
+
+## What to do next
+
+Give people access to the bot. Continue with [Invite a member to your bot](/channels-and-deployment/manage-members/).

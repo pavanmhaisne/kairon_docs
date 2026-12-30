@@ -1,0 +1,552 @@
+---
+// Hero chat: a simulated WhatsApp conversation (food ordering through a kAIron bot).
+// Plays once when scrolled into view, then offers Replay. Reduced motion or no JS: the finished chat shows at once.
+---
+<div class="kn-wa" data-wa role="group" aria-label="Example WhatsApp conversation: ordering food from a restaurant through a kAIron bot">
+	<div class="kn-wa__head">
+		<svg class="kn-wa__back" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7" /></svg>
+		<span class="kn-wa__avatar" aria-hidden="true">
+			<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="3" /><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.2h5" /></svg>
+		</span>
+		<div class="kn-wa__who">
+			<p class="kn-wa__name">Customer Support Bot</p>
+			<p class="kn-wa__sub" data-status>Example conversation</p>
+		</div>
+		<button type="button" class="kn-wa__replay" data-replay hidden>Replay</button>
+	</div>
+
+	<div class="kn-wa__body" data-body aria-hidden="true"></div>
+
+	<div class="kn-wa__bar" aria-hidden="true">
+		<div class="kn-wa__field">
+			<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M8.5 14.5c1 1.2 2.1 1.8 3.5 1.8s2.5-.6 3.5-1.8M9 9.5h.01M15 9.5h.01" /></svg>
+			<span class="kn-wa__typed" data-typed></span>
+		</div>
+		<span class="kn-wa__send" data-send>
+			<svg class="is-mic" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V22h2v-3.1A7 7 0 0 0 19 12z" /></svg>
+			<svg class="is-plane" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5v-6.7l9-1.8-9-1.8V3.5L22 12z" /></svg>
+		</span>
+	</div>
+
+	<div class="kn-wa__sheet" data-sheet hidden aria-hidden="true">
+		<div class="kn-wa__sheet-card">
+			<p class="kn-rzp__brand">Razorpay <small>Secure checkout</small></p>
+			<p class="kn-rzp__to">Spice Garden</p>
+			<p class="kn-rzp__amt">₹394</p>
+			<ul class="kn-rzp__methods">
+				<li data-method="upi"><b>UPI</b><span>Google Pay, PhonePe, Paytm</span></li>
+				<li><b>Cards</b><span>Credit and debit</span></li>
+				<li><b>Netbanking</b><span>All major banks</span></li>
+			</ul>
+			<div class="kn-rzp__state" data-state></div>
+		</div>
+	</div>
+</div>
+
+<script>
+	type Row = [string, string, string];
+	type Ev =
+		| { who: 'user'; kind: 'text'; text: string }
+		| { who: 'bot'; kind: 'text'; text: string }
+		| { who: 'bot'; kind: 'buttons'; text: string; buttons: string[] }
+		| { who: 'bot'; kind: 'catalog'; text: string; rows: Row[] }
+		| { who: 'bot'; kind: 'lines'; title: string; lines: [string, string][]; total?: [string, string]; buttons?: string[] }
+		| { who: 'bot'; kind: 'receipt'; title: string; lines: [string, string][] }
+		| { who: 'bot'; kind: 'sheet' };
+
+	const script: Ev[] = [
+		{ who: 'user', kind: 'text', text: 'Hi' },
+		{ who: 'bot', kind: 'buttons', text: 'Welcome to Spice Garden! 👋 What would you like to order today?', buttons: ['View menu', 'Track my order'] },
+		{ who: 'user', kind: 'text', text: 'View menu' },
+		{ who: 'bot', kind: 'catalog', text: 'Here is today’s menu. Tell me what you’d like to add to your cart.', rows: [
+			['🍛', 'Paneer Butter Masala', '₹249'],
+			['🍚', 'Veg Biryani', '₹219'],
+			['🫓', 'Garlic Naan', '₹49'],
+			['🍕', 'Margherita Pizza', '₹299'],
+			['🥤', 'Cold Coffee', '₹99'],
+		] },
+		{ who: 'user', kind: 'text', text: '1 Paneer Butter Masala and 2 Garlic Naan' },
+		{ who: 'bot', kind: 'lines', title: 'Added to your cart 🛒', lines: [
+			['1 × Paneer Butter Masala', '₹249'],
+			['2 × Garlic Naan', '₹98'],
+		], total: ['Subtotal', '₹347'], buttons: ['Add more', 'Checkout'] },
+		{ who: 'user', kind: 'text', text: 'Checkout' },
+		{ who: 'bot', kind: 'text', text: 'Great! Where should we deliver your order? Share your address or location.' },
+		{ who: 'user', kind: 'text', text: '📍 Flat 402, Lake View Apartments, Baner, Pune' },
+		{ who: 'bot', kind: 'lines', title: 'Order summary', lines: [
+			['Items', '₹347'],
+			['Delivery', '₹30'],
+			['Taxes', '₹17'],
+		], total: ['Total', '₹394'], buttons: ['Pay ₹394 with Razorpay'] },
+		{ who: 'user', kind: 'text', text: 'Pay ₹394 with Razorpay' },
+		{ who: 'bot', kind: 'sheet' },
+		{ who: 'bot', kind: 'receipt', title: 'Payment received ✅', lines: [
+			['Amount', '₹394'],
+			['Method', 'UPI via Razorpay'],
+			['Status', 'Paid'],
+		] },
+		{ who: 'bot', kind: 'lines', title: 'Order #1042 confirmed 🎉', lines: [
+			['Delivery to', 'Baner, Pune'],
+			['Estimated time', '35 minutes'],
+		] },
+		{ who: 'bot', kind: 'text', text: 'Thank you for ordering from Spice Garden! 🙏 Enjoy your meal.' },
+	];
+
+	const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+	const h = (tag: string, cls = '', text = '') => {
+		const el = document.createElement(tag);
+		if (cls) el.className = cls;
+		if (text) el.textContent = text;
+		return el;
+	};
+	const clock = (n: number) => {
+		const m = 41 + n;
+		return `12:${String(m).padStart(2, '0')}`;
+	};
+	const tick = () => {
+		const t = h('span', 'kn-wa__ticks');
+		t.innerHTML = '<svg aria-hidden="true" width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5.5l2.6 2.6L8.5 2M6 6.8l1.3 1.3L12.5 2"/></svg>';
+		return t;
+	};
+	const buttons = (labels: string[]) => {
+		const w = h('div', 'kn-wa__btns');
+		labels.forEach((l) => w.append(h('span', 'kn-wa__btn', l)));
+		return w;
+	};
+	const lineRows = (lines: [string, string][], total?: [string, string]) => {
+		const ul = h('ul', 'kn-wa__lines');
+		for (const [a, b] of lines) {
+			const li = h('li');
+			li.append(h('span', '', a), h('b', '', b));
+			ul.append(li);
+		}
+		if (total) {
+			const li = h('li', 'is-total');
+			li.append(h('span', '', total[0]), h('b', '', total[1]));
+			ul.append(li);
+		}
+		return ul;
+	};
+	function render(e: Ev, time: string): HTMLElement | null {
+		if (e.kind === 'sheet') return null;
+		const m = h('div', `kn-wa__msg kn-wa__msg--${e.who}`);
+		if (e.kind === 'text') m.append(h('p', '', e.text));
+		else if (e.kind === 'buttons') m.append(h('p', '', e.text), buttons(e.buttons));
+		else if (e.kind === 'catalog') {
+			m.append(h('p', '', e.text));
+			const ul = h('ul', 'kn-wa__catalog');
+			for (const [ic, name, price] of e.rows) {
+				const li = h('li');
+				li.append(h('span', 'kn-wa__thumb', ic), h('span', 'kn-wa__item', name), h('b', '', price));
+				ul.append(li);
+			}
+			m.append(ul, buttons(['View catalog']));
+		} else if (e.kind === 'lines') {
+			m.append(h('p', 'kn-wa__title', e.title), lineRows(e.lines, e.total));
+			if (e.buttons) m.append(buttons(e.buttons));
+		} else if (e.kind === 'receipt') {
+			m.classList.add('is-receipt');
+			m.append(h('p', 'kn-wa__title', e.title), lineRows(e.lines));
+		}
+		const meta = h('span', 'kn-wa__meta');
+		meta.append(h('time', '', time));
+		if (e.who === 'user') meta.append(tick());
+		m.append(meta);
+		return m;
+	}
+
+	function init(root: HTMLElement) {
+		const body = root.querySelector<HTMLElement>('[data-body]')!;
+		const sheet = root.querySelector<HTMLElement>('[data-sheet]')!;
+		const state = root.querySelector<HTMLElement>('[data-state]')!;
+		const replay = root.querySelector<HTMLButtonElement>('[data-replay]')!;
+		const status = root.querySelector<HTMLElement>('[data-status]')!;
+		const typed = root.querySelector<HTMLElement>('[data-typed]')!;
+		const send = root.querySelector<HTMLElement>('[data-send]')!;
+		let run = 0;
+		const wait = (ms: number, id: number) => new Promise<boolean>((r) => setTimeout(() => r(id === run), ms));
+		const scroll = () => body.scrollTo({ top: body.scrollHeight, behavior: reduce.matches ? 'auto' : 'smooth' });
+		const day = () => {
+			const d = h('p', 'kn-wa__day', 'Today');
+			return d;
+		};
+
+		if (reduce.matches) {
+			root.classList.add('is-static');
+			body.append(day());
+			script.forEach((e, i) => {
+				const el = render(e, clock(Math.floor(i / 2)));
+				if (el) body.append(el);
+			});
+			body.querySelectorAll('.kn-wa__ticks').forEach((t) => t.classList.add('is-read'));
+			return;
+		}
+
+		async function pay(id: number) {
+			sheet.hidden = false;
+			sheet.classList.remove('is-out');
+			state.className = 'kn-rzp__state';
+			state.textContent = '';
+			root.querySelectorAll('[data-method]').forEach((li) => li.classList.remove('is-picked'));
+			if (!(await wait(1200, id))) return false;
+			root.querySelector('[data-method="upi"]')!.classList.add('is-picked');
+			if (!(await wait(900, id))) return false;
+			state.className = 'kn-rzp__state is-busy';
+			state.textContent = 'Processing payment…';
+			if (!(await wait(1700, id))) return false;
+			state.className = 'kn-rzp__state is-ok';
+			state.textContent = 'Payment successful';
+			if (!(await wait(1100, id))) return false;
+			sheet.classList.add('is-out');
+			if (!(await wait(250, id))) return false;
+			sheet.hidden = true;
+			return true;
+		}
+
+		async function typeInBar(text: string, id: number) {
+			send.classList.add('is-typing');
+			for (let i = 1; i <= text.length; i++) {
+				typed.textContent = text.slice(0, i);
+				if (!(await wait(38 + Math.random() * 28, id))) return false;
+			}
+			if (!(await wait(280, id))) return false;
+			typed.textContent = '';
+			send.classList.remove('is-typing');
+			return true;
+		}
+
+		async function play() {
+			const id = ++run;
+			replay.hidden = true;
+			sheet.hidden = true;
+			typed.textContent = '';
+			send.classList.remove('is-typing');
+			status.textContent = 'online';
+			body.replaceChildren(day());
+			await wait(700, id);
+			let minute = 0;
+			for (let i = 0; i < script.length; i++) {
+				const e = script[i];
+				if (e.who === 'user') {
+					if (!(await typeInBar(e.text, id))) return;
+					body.append(render(e, clock(minute))!);
+					scroll();
+					if (!(await wait(650, id))) return;
+					continue;
+				}
+				// bot: mark user messages read, show "typing…" in header and a typing bubble
+				body.querySelectorAll('.kn-wa__ticks').forEach((t) => t.classList.add('is-read'));
+				status.textContent = 'typing…';
+				const tw = h('div', 'kn-wa__msg kn-wa__msg--bot kn-wa__msg--typing');
+				const dots = h('div', 'kn-typing');
+				dots.innerHTML = '<i></i><i></i><i></i>';
+				tw.append(dots);
+				body.append(tw);
+				scroll();
+				const len = e.kind === 'text' || e.kind === 'buttons' || e.kind === 'catalog' ? e.text.length : 40;
+				if (!(await wait(Math.min(2200, 900 + len * 14), id))) return;
+				tw.remove();
+				status.textContent = 'online';
+				if (e.kind === 'sheet') {
+					if (!(await pay(id))) return;
+					continue;
+				}
+				minute += 1;
+				body.append(render(e, clock(minute))!);
+				scroll();
+				if (!(await wait(1100, id))) return;
+			}
+			status.textContent = 'online';
+			// loop: rest 4 seconds on the finished chat, then start again from the beginning
+			if (!(await wait(4000, id))) return;
+			play();
+		}
+		replay.addEventListener('click', play);
+		const io = new IntersectionObserver((entries) => {
+			if (entries.some((x) => x.isIntersecting)) {
+				io.disconnect();
+				play();
+			}
+		}, { threshold: 0.4 });
+		io.observe(root);
+	}
+	document.querySelectorAll<HTMLElement>('[data-wa]').forEach(init);
+</script>
+
+<style is:global>
+	.kn-wa {
+		--wa-head: #202c33;
+		--wa-bg: #0b141a;
+		--wa-doodle: rgb(255 255 255 / 0.05);
+		--wa-in: #202c33;
+		--wa-out: #005c4b;
+		--wa-text: #e9edef;
+		--wa-sub: #8696a0;
+		--wa-green: #00a884;
+		--wa-link: #53bdeb;
+		--wa-chip: #182229;
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		height: 34rem;
+		overflow: hidden;
+		border: 1px solid var(--sl-color-hairline);
+		border-radius: var(--kn-radius-l);
+		background: var(--wa-bg);
+		color: var(--wa-text);
+		box-shadow: 0 24px 48px -28px rgb(0 0 0 / 0.55);
+		font-size: 0.95rem;
+	}
+	:root[data-theme='light'] .kn-wa {
+		--wa-head: #f0f2f5;
+		--wa-bg: #efeae2;
+		--wa-doodle: rgb(0 0 0 / 0.055);
+		--wa-in: #ffffff;
+		--wa-out: #d9fdd3;
+		--wa-text: #111b21;
+		--wa-sub: #667781;
+		--wa-link: #027eb5;
+		--wa-chip: #ffffff;
+	}
+	.kn-wa p, .kn-wa ul { margin-top: 0; }
+
+	/* header */
+	.kn-wa__head {
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+		padding: 0.6rem 0.9rem 0.6rem 0.6rem;
+		background: var(--wa-head);
+		z-index: 1;
+	}
+	.kn-wa__back { color: var(--wa-sub); flex: none; }
+	.kn-wa__avatar {
+		display: grid;
+		place-items: center;
+		flex: none;
+		width: 2.5rem;
+		height: 2.5rem;
+		border-radius: 50%;
+		background: var(--sl-color-accent);
+		color: var(--kn-on-accent);
+	}
+	.kn-wa__who { min-width: 0; }
+	.kn-wa__name, .kn-wa__sub { margin: 0; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+	.kn-wa__name { font-weight: 600; color: var(--wa-text); }
+	.kn-wa__sub { font-size: 0.8rem; color: var(--wa-sub); }
+	.kn-wa__replay {
+		margin-left: auto;
+		padding: 0.2rem 0.8rem;
+		border: 1px solid color-mix(in srgb, var(--wa-sub) 40%, transparent);
+		border-radius: 999px;
+		background: transparent;
+		color: var(--wa-green);
+		font: inherit;
+		font-size: 0.85rem;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	/* wallpaper + messages */
+	.kn-wa__body {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		gap: 0.3rem;
+		padding: 0.8rem 0.7rem 0.6rem;
+		overflow: hidden;
+		background-color: var(--wa-bg);
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160' fill='none' stroke='%23808c94' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round' opacity='.5'%3E%3Ccircle cx='24' cy='22' r='7'/%3E%3Cpath d='M70 18l5 10 11 1.5-8 7.5 2 11-10-5.5-10 5.5 2-11-8-7.5 11-1.5z' transform='translate(-8 -6) scale(.8)'/%3E%3Cpath d='M118 20c0-6 9-6 9 0 0 6-9 11-9 11s-9-5-9-11c0-6 9-6 9 0z' transform='translate(12 0)'/%3E%3Cpath d='M20 78h22M20 86h14'/%3E%3Cpath d='M78 70c4-6 8 6 12 0s8 6 12 0'/%3E%3Crect x='122' y='66' width='20' height='14' rx='4'/%3E%3Cpath d='M130 80l-2 6 7-6'/%3E%3Cpath d='M22 124l8-8 8 8-8 8z'/%3E%3Cpath d='M76 118v14M69 125h14'/%3E%3Ccircle cx='122' cy='124' r='3'/%3E%3Cpath d='M136 134l8-6'/%3E%3C/svg%3E");
+		background-size: 160px 160px;
+		position: relative;
+	}
+	.kn-wa__body::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: var(--wa-bg);
+		opacity: 0.78;
+		pointer-events: none;
+	}
+	.kn-wa__body > * { position: relative; margin: 0; }
+	.kn-wa.is-static .kn-wa__body { overflow-y: auto; }
+	.kn-wa__day {
+		align-self: center;
+		margin: 0 0 0.4rem;
+		padding: 0.2rem 0.7rem;
+		border-radius: 0.5rem;
+		background: var(--wa-chip);
+		color: var(--wa-sub);
+		font-size: 0.75rem;
+		font-weight: 500;
+		text-transform: uppercase;
+		letter-spacing: 0.03em;
+	}
+
+	.kn-wa__msg {
+		max-width: 84%;
+		padding: 0.4rem 0.6rem 0.25rem;
+		border-radius: 0.6rem;
+		line-height: 1.4;
+		box-shadow: 0 1px 0.5px rgb(0 0 0 / 0.18);
+		animation: kn-wa-in 200ms var(--kn-ease) both;
+	}
+	.kn-wa__msg p { margin: 0; }
+	.kn-wa__msg--bot { align-self: flex-start; background: var(--wa-in); color: var(--wa-text); border-top-left-radius: 0; }
+	.kn-wa__msg--user { align-self: flex-end; background: var(--wa-out); color: var(--wa-text); border-top-right-radius: 0; }
+	.kn-wa__msg--bot::before, .kn-wa__msg--user::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		width: 0.5rem;
+		height: 0.6rem;
+	}
+	.kn-wa__msg { position: relative; }
+	.kn-wa__msg--bot::before { left: -0.45rem; background: var(--wa-in); clip-path: polygon(100% 0, 0 0, 100% 100%); }
+	.kn-wa__msg--user::before { right: -0.45rem; background: var(--wa-out); clip-path: polygon(0 0, 100% 0, 0 100%); }
+	.kn-wa__msg--typing { padding: 0.55rem 0.75rem; }
+	.kn-wa__msg--typing .kn-typing { margin: 0; }
+	.kn-wa__meta {
+		display: flex;
+		justify-content: flex-end;
+		align-items: center;
+		gap: 0.25rem;
+		margin-top: 0.1rem;
+		font-size: 0.7rem;
+		color: var(--wa-sub);
+	}
+	.kn-wa__ticks { display: inline-flex; color: var(--wa-sub); transition: color 200ms var(--kn-ease); }
+	.kn-wa__ticks.is-read { color: var(--wa-link); }
+	.kn-wa__title { font-weight: 650; margin-bottom: 0.25rem !important; }
+	.kn-wa__lines, .kn-wa__catalog { list-style: none; margin: 0.3rem 0 0; padding: 0; }
+	.kn-wa__lines li, .kn-wa__catalog li {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		margin: 0;
+		padding: 0.3rem 0;
+		border-top: 1px solid color-mix(in srgb, var(--wa-sub) 28%, transparent);
+	}
+	.kn-wa__lines li span { flex: 1; color: var(--wa-sub); }
+	.kn-wa__lines li.is-total span, .kn-wa__lines li.is-total b { color: var(--wa-text); font-weight: 650; }
+	.kn-wa__lines b, .kn-wa__catalog b { font-weight: 600; }
+	.kn-wa__thumb {
+		display: grid;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		border-radius: 0.45rem;
+		background: color-mix(in srgb, var(--wa-sub) 20%, transparent);
+	}
+	.kn-wa__item { flex: 1; }
+	.kn-wa__btns { margin-top: 0.4rem; }
+	.kn-wa__btn {
+		display: block;
+		padding: 0.45rem;
+		border-top: 1px solid color-mix(in srgb, var(--wa-sub) 28%, transparent);
+		text-align: center;
+		font-weight: 600;
+		color: var(--wa-link);
+	}
+	.kn-wa__msg.is-receipt { border-left: 3px solid var(--wa-green); }
+
+	/* input bar */
+	.kn-wa__bar {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.5rem 0.6rem;
+		background: var(--wa-head);
+	}
+	.kn-wa__field {
+		display: flex;
+		flex: 1;
+		align-items: center;
+		gap: 0.5rem;
+		min-width: 0;
+		height: 2.4rem;
+		padding: 0 0.8rem;
+		border-radius: 999px;
+		background: var(--wa-in);
+		color: var(--wa-sub);
+	}
+	.kn-wa__field svg { flex: none; }
+	.kn-wa__typed { color: var(--wa-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+	.kn-wa__typed:empty::before { content: 'Message'; color: var(--wa-sub); }
+	.kn-wa__typed:not(:empty)::after { content: ''; display: inline-block; width: 1px; height: 1.1em; margin-left: 1px; vertical-align: text-bottom; background: var(--wa-green); animation: kn-wa-blink 900ms steps(1) infinite; }
+	.kn-wa__send {
+		display: grid;
+		place-items: center;
+		flex: none;
+		width: 2.4rem;
+		height: 2.4rem;
+		border-radius: 50%;
+		background: var(--wa-green);
+		color: #fff;
+	}
+	.kn-wa__send svg { margin: 0; }
+	.kn-wa__send .is-plane, .kn-wa__send.is-typing .is-mic { display: none; }
+	.kn-wa__send.is-typing .is-plane { display: block; }
+
+	/* razorpay sheet */
+	.kn-wa__sheet {
+		position: absolute;
+		inset: 0;
+		z-index: 2;
+		display: flex;
+		align-items: flex-end;
+		background: rgb(0 0 0 / 0.55);
+		animation: kn-wa-fade 200ms var(--kn-ease) both;
+	}
+	.kn-wa__sheet[hidden] { display: none; }
+	.kn-wa__sheet.is-out { opacity: 0; transition: opacity 200ms var(--kn-ease); }
+	.kn-wa__sheet-card {
+		width: 100%;
+		padding: var(--kn-space-4);
+		border-radius: 1.2rem 1.2rem 0 0;
+		background: var(--kn-surface);
+		color: var(--sl-color-gray-1);
+		animation: kn-wa-up 300ms var(--kn-ease) both;
+	}
+	.kn-wa__sheet-card > * { margin-top: 0; }
+	.kn-rzp__brand { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.4rem; font-weight: 700; color: var(--sl-color-white); }
+	.kn-rzp__brand small { font-weight: 500; font-size: 0.75rem; color: var(--sl-color-gray-3); }
+	.kn-rzp__to { margin: 0; color: var(--sl-color-gray-3); font-size: 0.85rem; }
+	.kn-rzp__amt { margin: 0 0 0.6rem; font-family: var(--kn-font-display); font-size: 1.9rem; font-weight: 700; color: var(--sl-color-white); }
+	.kn-rzp__methods { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+	.kn-rzp__methods li {
+		display: flex;
+		flex-direction: column;
+		margin: 0;
+		padding: 0.45rem 0.7rem;
+		border: 1px solid var(--sl-color-hairline);
+		border-radius: 0.6rem;
+		transition: border-color var(--kn-base) var(--kn-ease), background-color var(--kn-base) var(--kn-ease);
+	}
+	.kn-rzp__methods b { color: var(--sl-color-white); }
+	.kn-rzp__methods span { font-size: 0.8rem; color: var(--sl-color-gray-3); }
+	.kn-rzp__methods li.is-picked { border-color: var(--sl-color-accent); background: var(--sl-color-accent-low); }
+	.kn-rzp__state { min-height: 2.6rem; margin-top: 0.7rem; display: grid; place-items: center; font-weight: 600; color: var(--sl-color-gray-2); }
+	.kn-rzp__state.is-busy { display: flex; justify-content: center; align-items: center; }
+	.kn-rzp__state.is-busy::before {
+		content: '';
+		width: 1.1rem;
+		height: 1.1rem;
+		margin-right: 0.5rem;
+		border: 2px solid var(--sl-color-hairline);
+		border-top-color: var(--sl-color-accent);
+		border-radius: 50%;
+		animation: kn-wa-spin 700ms linear infinite;
+	}
+	.kn-rzp__state.is-ok { color: var(--sl-color-purple); }
+	.kn-rzp__state.is-ok::before { content: '✓ '; }
+
+	@keyframes kn-wa-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+	@keyframes kn-wa-fade { from { opacity: 0; } }
+	@keyframes kn-wa-up { from { transform: translateY(40%); } }
+	@keyframes kn-wa-spin { to { transform: rotate(360deg); } }
+	@keyframes kn-wa-blink { 50% { opacity: 0; } }
+	@media (prefers-reduced-motion: reduce) {
+		.kn-wa__msg, .kn-wa__sheet, .kn-wa__sheet-card, .kn-wa__typed::after { animation: none; }
+	}
+</style>

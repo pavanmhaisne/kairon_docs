@@ -1,0 +1,106 @@
+---
+title: Add an API action
+description: An API action calls a web address during a chat and sends a value from the JSON response back to the user.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 1
+related:
+  - getting-started/add-an-intent
+  - conversation-design/connect-intent-to-action
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import components from '../../../assets/screens/api-action/components-page.png';
+import actionsTab from '../../../assets/screens/api-action/actions-tab.png';
+import formEmpty from '../../../assets/screens/api-action/form-empty.png';
+import form from '../../../assets/screens/api-action/form-filled.png';
+import saved from '../../../assets/screens/api-action/saved.png';
+
+<Video id="api-action" />
+
+## What it is
+
+An API action calls an external web address when your bot reaches that step in a conversation. It reads the JSON response and sends one value from it to the user.
+
+## When to use it
+
+Use an API action when the answer lives in another system, and that system can reply with JSON.
+
+## Create the action
+
+<Steps>
+
+1. **Open Components.**
+
+   Open your bot. In the left menu, open **Create** and select **Components**.
+
+   <Shot src={components} alt="Components page on the Intents tab with Components selected in the Create menu." caption="Select Components in the Create menu (1)." markers={[{ n: 1, x: 9, y: 28.4 }]} />
+
+2. **Open the Actions tab.**
+
+   **API Actions** is selected by default. It has an **Add New** button.
+
+3. **Select Add New.**
+
+   An empty API action form opens.
+
+   <Shot src={actionsTab} alt="Components page with the Actions tab open. API Actions is selected on the left and has an Add New button. Other action types are listed below it." caption="Open the Actions tab (2), then select Add New (3). The list also offers Reset Slot, Email, Store Page, Google and Jira actions." markers={[{ n: 2, x: 52.2, y: 27.3 }, { n: 3, x: 30.1, y: 50 }]} />
+
+4. **Fill in the form.**
+
+   The form asks for an **Action name**, a **Method**, a **Content Type** and a **URL**. It also has tabs for **Headers**, **Body** and **Response Text**.
+
+   <Shot src={formEmpty} alt="Empty API action form with an Action name field, the Method set to GET, a Content Type list and an empty URL field." caption="The empty form. Start with the Action name (4)." markers={[{ n: 4, x: 60.2, y: 53.2 }]} />
+
+   Leave **Method** as `GET`. Enter these values:
+
+   ```text
+   check_api_action
+   ```
+
+   ```text
+   https://fake-json-api.mock.beeceptor.com/users
+   ```
+
+   Open the **Response Text** tab and enter:
+
+   ```text
+   ${data.0.id}
+   ```
+
+5. **Select Save.**
+
+   <Shot src={form} alt="Filled API action form. The Response Text field holds the value data.0.id in braces and a blue Save button is below the form." caption="Fill in Response Text (4), then select Save (5)." markers={[{ n: 4, x: 60.2, y: 62.4 }, { n: 5, x: 44, y: 86.1 }]} />
+
+   A green **Http action added!** message appears and `check_api_action` shows in the API action list.
+
+   <Shot src={saved} alt="A green Http action added message at the top of the Components page. The new action check_api_action is highlighted in the API Actions list." caption="The saved action appears in the list (5)." markers={[{ n: 5, x: 28.5, y: 49.2 }]} />
+
+</Steps>
+
+:::caution
+The URL must return JSON. If it does not, the bot has no value to send.
+:::
+
+## Example
+
+`${data.0.id}` picks the `id` of the first item in `data`. For the URL above, the bot replies `1`.
+
+## Common errors
+
+### The bot replies with nothing or the wrong value
+
+Check that **Response Text** matches the JSON the URL returns. Check that the action comes after the intent in the story. Check that training shows **Done** before you test.
+
+### The bot gives a different answer after you edit the action
+
+Changes need a new training run. Select **Train Bot** again and wait for **Done**.
+
+### The action name is missing in the story editor
+
+Check that the action is saved in the API action list. A confirmation message appears after you select **Save**.
+
+## What to do next
+
+Connect the intent and the action in a story. Continue with [Connect an intent to an action in a story](/conversation-design/connect-intent-to-action/).

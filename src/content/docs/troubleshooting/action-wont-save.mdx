@@ -1,0 +1,83 @@
+---
+title: An action will not save, or a list is empty
+description: What the messages and empty lists in the action forms mean, and what to do before you try again.
+lastUpdated: 2026-12-30
+sidebar:
+  order: 2
+related:
+  - actions/voice-action
+  - actions/live-agent-action
+  - actions/simple-agent-action
+  - actions/database-action
+  - actions/schedule-action
+  - actions/parallel-action
+---
+import Shot from '../../../components/Shot.astro';
+import voice from '../../../assets/screens/voice-action/05a-save-refused.png';
+import agent from '../../../assets/screens/simple-agent-action/05a-button-disabled.png';
+import payload from '../../../assets/screens/database-action/05a-button-disabled.png';
+import faq from '../../../assets/screens/database-action/06c-add-faq-table-disabled.png';
+import scheduleEmpty from '../../../assets/screens/schedule-action/04c-action-list-empty.png';
+import callbackForm from '../../../assets/screens/schedule-action/04d-add-callback-form.png';
+
+Every message on this page was seen while recording the guides, on a new bot. If your message is different, read it first: it names the field or the setting.
+
+## Voice: "Voice is not enabled for this bot"
+
+**Cause:** Kairon does not save a Voice action on a bot that has no voice enabled. Nothing in the form is wrong.
+
+<Shot src={voice} alt="Voice action form filled in. A red message at the top reads Voice is not enabled for this bot." caption="The red message appears after you select Save. The form is not saved." />
+
+**Fix:** you cannot fix this from the form. Voice has to be enabled for the bot first. See [Add a Voice action](/actions/voice-action/).
+
+## Live Agent: the Enable button does nothing
+
+**Cause:** on a new bot the **Enable** button is disabled, although it looks like a normal button. Selecting it does not save anything.
+
+**Fix:** there is nothing to change in the form. See [Set up the Live Agent action](/actions/live-agent-action/).
+
+## Simple Agent: "This is a required field" under Simple Agent Name
+
+**Cause:** the **Simple Agent Name** list shows the agents that exist for the bot. A new bot has none, so the list is empty and the required field cannot be filled.
+
+<Shot src={agent} alt="Simple Agent action form. Simple Agent Name has a red border and the text This is a required field." caption="Select Save with the field empty and Kairon marks it in red." />
+
+**Fix:** create an agent for the bot first, then open the form again. See [Add a Simple Agent action](/actions/simple-agent-action/).
+
+## Database: "Payload cannot be empty", or the Faq Table list is empty
+
+**Cause:** the Database action needs a **Payload** and a **Faq Table**. The **Faq Table** list shows only FAQ tables of the type **Payload**. A new bot has none.
+
+<Shot src={payload} alt="Database action form after Save. A red message at the top reads Payload cannot be empty." caption="The red message appears after you select Save." />
+
+**Fix:** create a Payload FAQ table in the **Knowledge Vault**, on the **LLM CONTENT STORAGE** tab with **Add FAQ Table**. Then add a payload row in the form and select **Save**.
+
+If **Add FAQ Table** is disabled, the message on the button says to contact the support team. That is an account setting, not something the form can change.
+
+<Shot src={faq} alt="Knowledge Vault, LLM Content Storage tab. The Add FAQ Table button is disabled and a message says to contact the support team." caption="Pointing at the disabled Add FAQ Table button shows the message." />
+
+See [Add a Database action](/actions/database-action/).
+
+## Schedule: the Schedule Action list is empty
+
+**Cause:** the **Schedule Action** list holds **callback actions**, not Pyscript actions. A Pyscript action you saved earlier does not appear in it. A new bot has no callbacks.
+
+<Shot src={scheduleEmpty} alt="Schedule action form with the Schedule Action list open. The list is empty." caption="The empty Schedule Action list on a new bot." />
+
+**Fix:** select the **+** icon under **Schedule Action**. The **Add Callback** form opens. Enter a name and one line of Python, then select **Save**. Select the back arrow at the top of the form. Your earlier entries are still in the Schedule form and the new callback is in the list.
+
+<Shot src={callbackForm} alt="Add Callback form with a Name field and a Source Code editor." caption="The Add Callback form opened from the plus icon." />
+
+See [Add a Schedule action](/actions/schedule-action/).
+
+## Parallel: the Actions list is empty
+
+**Cause:** a Parallel action runs actions that already exist. With no other actions in the bot, there is nothing to choose.
+
+**Fix:** create the actions first, for example Pyscript actions, then choose two or more of them. See [Add a Parallel action](/actions/parallel-action/).
+
+## An action that talks to another service will not save
+
+**Cause:** some actions check the details against the real service when you select **Save**. Placeholder values are rejected. This applies to the email action (the **SMTP URL** must be a real mail server) and to actions for services such as HubSpot, Jira, Zendesk and Pipedrive.
+
+**Fix:** use the real host, keys or account details. See [Create an email action](/actions/email-action/).

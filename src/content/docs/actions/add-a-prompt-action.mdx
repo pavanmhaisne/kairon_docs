@@ -1,0 +1,103 @@
+---
+title: Add a prompt action
+description: Create a prompt action that sends the user's question to a large language model and returns its answer.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 60
+related:
+  - actions/prompt-action-contexts-and-options
+  - knowledge-and-ai/upload-a-collection
+  - getting-started/create-your-first-bot
+  - getting-started/add-an-intent
+  - actions/api-action
+  - conversation-design/connect-intent-to-action
+  - test-and-train/train-and-test-your-bot
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import components from '../../../assets/screens/prompt-action/02a-components-page.png';
+import actionsList from '../../../assets/screens/prompt-action/03a-prompt-actions-list.png';
+import formEmpty from '../../../assets/screens/prompt-action/03b-prompt-form-empty.png';
+import llmList from '../../../assets/screens/prompt-action/03c-prompt-llm-list.png';
+import systemContext from '../../../assets/screens/prompt-action/03d-prompt-context.png';
+
+<Video id="prompt-action" />
+
+## What it is
+
+A prompt action sends the question of the user to a large language model (LLM). It then sends the answer back to the chat, following the instructions you give.
+
+The same prompt action also powers the Knowledge and AI topic. When you give the LLM facts from a collection or from bot content, you set that up in this form.
+
+## When to use it
+
+Use a prompt action when you want an LLM to write the answer, instead of a fixed reply or an API call. Prompt actions must be enabled for your account before you can save one.
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## Start the prompt action
+
+This part opens the form and fills in the name, the LLM and the system context. Continue with [Add contexts and save the prompt action](/actions/prompt-action-contexts-and-options/) to finish.
+
+<Steps>
+
+1. **Open Components.**
+
+   Open your bot. In the left menu, open **Create**, then select **Components**. The page opens on the **Intents** tab.
+
+   <Shot src={components} alt="Components page on the Intents tab. The Create menu is open in the left menu with Components selected. The list shows the intents greet and bye." caption="Select Components in the Create menu (1)." markers={[{ n: 1, x: 9, y: 28.4 }]} />
+
+2. **Open Prompt Actions.**
+
+   Open the **Actions** tab. In the list of action types, select **Prompt Actions**.
+
+   <Shot src={actionsList} alt="Components page with Prompt Actions selected. The list is empty and an Add New button sits under the Prompt Actions entry. Other action types are listed below it." caption="Select Prompt Actions (2). The list is empty." markers={[{ n: 2, x: 29.3, y: 43.9 }]} />
+
+3. **Select Add New.**
+
+   An empty prompt action form opens. It asks for a name and an LLM type. Further down it has a system context, instructions and a failure message.
+
+   <Shot src={formEmpty} alt="Empty prompt action form with a Name field, an LLM Type list, an Add New Context field with an Add Context button, and System Context and Prompt Action Instructions sections." caption="Select Add New (3) to open the empty form." markers={[{ n: 3, x: 30.1, y: 50 }]} />
+
+4. **Enter the action name.**
+
+   Type this name in the **Name** field. You pick it later when you add the action to a story.
+
+   ```text
+   check_prompt_action
+   ```
+
+   <Shot src={formEmpty} alt="Empty prompt action form with the Name field at the top and the LLM Type list below it." caption="Type the name in the Name field (4)." markers={[{ n: 4, x: 60.2, y: 49.3 }]} />
+
+5. **Choose the LLM type.**
+
+   Open the **LLM Type** list and choose `openai`. The list also offers `anthropic`, `gemini`, `aws-nova`, `aws-anthropic`, `aws-llama` and `openrouter`.
+
+   <Shot src={llmList} alt="The LLM Type list is open. It shows openai, anthropic, gemini, aws-nova, aws-anthropic, aws-llama and openrouter. The Name field above it holds check_prompt_action." caption="Choose openai in the list (5)." markers={[{ n: 5, x: 44.8, y: 59.9 }]} />
+
+6. **Write the system context.**
+
+   Open **System Context** and describe how the bot should answer. For example:
+
+   ```text
+   You are a helpful assistant. Answer the question about kAIron in one short sentence.
+   ```
+
+   <Shot src={systemContext} alt="The System Context section is open with Context Type set to System. The System Context box holds the instruction for the LLM. A Failure Message field is partly visible below." caption="Type the instruction in the System Context box (6)." markers={[{ n: 6, x: 60.6, y: 63.5 }]} />
+
+</Steps>
+
+## Example
+
+With the values above, the LLM answers the user's question about kAIron in one short sentence. The system context sets the behaviour. The facts it answers from come in the next part.
+
+## Common errors
+
+### The Save button is disabled
+
+Prompt actions must be enabled for your account. Contact the kAIron support team, as the tooltip of the button says.
+
+## What to do next
+
+Continue with [Add contexts and save the prompt action](/actions/prompt-action-contexts-and-options/).

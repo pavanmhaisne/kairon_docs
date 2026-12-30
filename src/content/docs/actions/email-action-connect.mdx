@@ -1,0 +1,105 @@
+---
+title: Connect the email action to a story
+description: Create an intent and a story so the bot runs your email action when the user asks for it.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 21
+related:
+  - actions/email-action
+  - getting-started/create-your-first-bot
+  - getting-started/add-an-intent
+  - actions/api-action
+  - conversation-design/connect-intent-to-action
+  - test-and-train/train-and-test-your-bot
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import intent from '../../../assets/screens/email-action/04a-intent-email_action.png';
+import phrase from '../../../assets/screens/email-action/04b-phrase-email_action.png';
+import template from '../../../assets/screens/email-action/05a-story-template-email_action_story.png';
+import storyIntent from '../../../assets/screens/email-action/05b-story-intent-email_action_story.png';
+import canvas from '../../../assets/screens/email-action/05c-story-canvas-email_action_story.png';
+import synced from '../../../assets/screens/email-action/05d-story-saved-email_action_story.png';
+
+<Video id="email-connect" />
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/). You also need the email action from [Create an email action](/actions/email-action/).
+
+## What it is
+
+An intent recognizes what the user says. A story connects that intent to your email action. Together they make the bot send the email when the user types the right phrase.
+
+## When to use it
+
+Do this after you save the email action. The action does nothing until a story runs it.
+
+## Connect the action
+
+<Steps>
+
+1. **Add the intent.**
+
+   On the **Components** page, open the **Intents** tab. Type `email_action` in the **Search or add** box. Press Shift+Enter to add it. For more detail, see [Add an intent and training phrases](/getting-started/add-an-intent/).
+
+   <Shot src={intent} alt="A green Intent added successfully message at the top. The new intent email_action is listed above greet and bye." caption="Type the intent name in Search or add (1) and press Shift+Enter." markers={[{ n: 1, x: 30.1, y: 36.8 }]} />
+
+2. **Add a training phrase.**
+
+   Select the intent. Type this training phrase and press Shift+Enter to save it:
+
+   ```text
+   mail me the details
+   ```
+
+   <Shot src={phrase} alt="A green Training Example added message at the top. The phrase mail me the details is listed under Training Phrases for email_action." caption="Type the phrase in the box (2) and press Shift+Enter." markers={[{ n: 2, x: 60.2, y: 51.4 }]} />
+
+3. **Create a story.**
+
+   Open **Conversations**. Select **Add Story** and pick the **Rule** template.
+
+   <Shot src={template} alt="The Select Story Template dialog with four cards: Q and A, Rule, Custom and Multiflow." caption="Select the Rule template (3)." markers={[{ n: 3, x: 49.5, y: 40.5 }]} />
+
+4. **Add the intent to the story.**
+
+   Name the story `email_action_story`. Open the **Intents** panel and search for `email_action`. Select the + icon next to it.
+
+   <Shot src={storyIntent} alt="The story editor with the Intents panel open on the left. email_action is typed in the search box and the matching intent is listed below it." caption="Select the + icon (4) to add the intent." markers={[{ n: 4, x: 37.3, y: 36.6 }]} />
+
+5. **Add the email action to the story.**
+
+   Close the panel. Open the **Actions** panel and choose **Email Action** to list your actions. Select the + icon next to `check_email_action`.
+
+   <Shot src={canvas} alt="The story canvas shows the email_action intent joined by a line to the check_email_action email action. The Actions panel lists check_email_action." caption="Select the + icon next to check_email_action (5)." markers={[{ n: 5, x: 37.3, y: 42.8 }]} />
+
+6. **Save the story.**
+
+   Select **Save**. The status next to the button changes to **Synced**.
+
+   <Shot src={synced} alt="The story canvas after saving. The status next to the Save button shows Synced in green." caption="Select Save (6). The status changes to Synced." markers={[{ n: 6, x: 92.6, y: 18.1 }]} />
+
+</Steps>
+
+## Example
+
+Train the bot. See [Train and test your bot](/test-and-train/train-and-test-your-bot/). Then type `/email_action` in the chat window.
+
+| You type | The bot replies |
+| --- | --- |
+| `/email_action` | `Email Action Successful` |
+
+The bot also sends the email through your mail server.
+
+## Common errors
+
+### The bot sends the email but says nothing
+
+Switch on **Dispatch Response** and enter a response text on the action. Then save it.
+
+### The bot does not send the email
+
+Check the SMTP host, port, user ID and password on the action with your mail provider.
+
+## What to do next
+
+Train the bot and test it. See [Train and test your bot](/test-and-train/train-and-test-your-bot/). To learn how stories work, see [Connect an intent to an action in a story](/conversation-design/connect-intent-to-action/).

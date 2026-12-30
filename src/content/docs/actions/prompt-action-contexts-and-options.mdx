@@ -1,0 +1,100 @@
+---
+title: Add contexts and save the prompt action
+description: Give the LLM facts to answer from, check the advanced options, and save the prompt action.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 61
+related:
+  - actions/add-a-prompt-action
+  - knowledge-and-ai/upload-a-collection
+  - getting-started/create-your-first-bot
+  - getting-started/add-an-intent
+  - actions/api-action
+  - conversation-design/connect-intent-to-action
+  - test-and-train/train-and-test-your-bot
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import formEmpty from '../../../assets/screens/prompt-action/03b-prompt-form-empty.png';
+import facts from '../../../assets/screens/prompt-action/03e-prompt-facts.png';
+import dispatch from '../../../assets/screens/prompt-action/03f-prompt-dispatch.png';
+import saveArea from '../../../assets/screens/prompt-action/03g-prompt-save-disabled.png';
+
+<Video id="prompt-contexts" />
+
+## What it is
+
+A context is a named block of text that tells the LLM what to use. The system context sets how the bot behaves. A second context can give the LLM the facts to answer from.
+
+## When to use it
+
+Use this part after you started the form in [Add a prompt action](/actions/add-a-prompt-action/). You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## Add a context and save
+
+<Steps>
+
+1. **Add a second context.**
+
+   In the **Add New Context** field, type this name. Then select **Add Context**.
+
+   ```text
+   kAIron facts
+   ```
+
+   <Shot src={formEmpty} alt="Prompt action form. The Add New Context field and the blue Add Context button sit under the LLM Type list." caption="Type the name in Add New Context (1), then select Add Context (1)." markers={[{ n: 1, x: 53.7, y: 70.7 }, { n: 1, x: 73, y: 70.5 }]} />
+
+2. **Fill in the new context.**
+
+   Open the context `kAIron facts`. Set **Context Type** to `User` and **Source** to `Static`. Type the facts in the text box:
+
+   ```text
+   kAIron is a platform for building and training chatbots.
+   ```
+
+   <Shot src={facts} alt="The context kAIron facts is open. Context Type is User, Source is Static, and the facts are typed in the text box. An Instructions on how to use field is below it." caption="Set Context Type (2) and Source (2), then type the facts (2)." markers={[{ n: 2, x: 51.2, y: 49.7 }, { n: 2, x: 69.9, y: 49.7 }, { n: 2, x: 60.6, y: 63 }]} />
+
+3. **Leave Dispatch Response on.**
+
+   Scroll to **Advanced Options**. **Dispatch Response** sends the answer to the user, so keep it switched on.
+
+   <Shot src={dispatch} alt="The Advanced Options section. Dispatch Response is on, Process Media is off, and Set User Question is a list. A Failure Message field is above it." caption="Keep Dispatch Response switched on (3)." markers={[{ n: 3, x: 45.9, y: 63.6 }]} />
+
+4. **Check the other options.**
+
+   The other options are **Process Media**, **Set User Question**, **Slots Configuration** and **Hyper Parameters**. **Set User Question** sets where the question for the LLM comes from, either `Set User Question` or `From Slot`. Leave the rest as they are for this example.
+
+   <Shot src={saveArea} alt="The bottom of the prompt action form. Process Media, Set User Question, Slots Configuration, Hyper Parameters, a Total Tokens Used counter and a blue Save button are visible." caption="Slots Configuration and Hyper Parameters are collapsed (4)." markers={[{ n: 4, x: 45, y: 58.8 }, { n: 4, x: 45, y: 67.4 }]} />
+
+5. **Select Save.**
+
+   <Shot src={saveArea} alt="The bottom of the prompt action form with the Total Tokens Used counter and the blue Save button." caption="Select Save (5)." markers={[{ n: 5, x: 44.5, y: 84.3 }]} />
+
+   If the button is disabled, prompt actions are not enabled for your account. Contact the kAIron support team.
+
+</Steps>
+
+:::note
+Each context has a **Context Type** (`User` or `Query`) and a **Source** (`Static`, `Slot`, `Action`, `Bot Content`, `Collection` or `History`). This guide uses `User` and `Static`. For the `Collection` source, see [Upload a custom collection](/knowledge-and-ai/upload-a-collection/). TODO: verify how each source behaves.
+:::
+
+## Example
+
+| Field | Value |
+| --- | --- |
+| Name | `check_prompt_action` |
+| LLM Type | `openai` |
+| System Context | `You are a helpful assistant. Answer the question about kAIron in one short sentence.` |
+| Context | `kAIron facts`, type `User`, source `Static` |
+| Dispatch Response | On |
+
+## Common errors
+
+### The Save button is disabled
+
+Prompt actions must be enabled for your account. Contact the kAIron support team, as the tooltip of the button says.
+
+## What to do next
+
+Add the action to a story. See [Connect an intent to an action in a story](/conversation-design/connect-intent-to-action/). Then train and test. See [Train and test your bot](/test-and-train/train-and-test-your-bot/). To add an intent first, see [Add an intent and training phrases](/getting-started/add-an-intent/).

@@ -1,0 +1,110 @@
+---
+title: Connect responses with rule stories
+description: Create one rule story for each intent so the bot sends the matching response.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 13
+related:
+  - conversation-design/create-intents-for-responses
+  - conversation-design/text-and-button-responses
+  - conversation-design/link-and-image-responses
+  - conversation-design/train-and-test-responses
+  - conversation-design/connect-intent-to-action
+  - getting-started/create-your-first-bot
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import templateVeg from '../../../assets/screens/stories-and-responses/08a-story-template-veg_story.png';
+import intentVeg from '../../../assets/screens/stories-and-responses/08b-story-intent-veg_story.png';
+import canvasVeg from '../../../assets/screens/stories-and-responses/08c-story-canvas-veg_story.png';
+import savedVeg from '../../../assets/screens/stories-and-responses/08d-story-saved-veg_story.png';
+import canvasMenu from '../../../assets/screens/stories-and-responses/08g-story-canvas-menu_story.png';
+import canvasLinks from '../../../assets/screens/stories-and-responses/08k-story-canvas-links_story.png';
+import canvasImage from '../../../assets/screens/stories-and-responses/08o-story-canvas-menu_image_story.png';
+import savedImage from '../../../assets/screens/stories-and-responses/08p-story-saved-menu_image_story.png';
+
+<Video id="rule-stories" />
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/). You also need the intents and responses from the first three parts of this series.
+
+## What it is
+
+A story links an intent to the response the bot gives. A **Rule** story runs the response every time the intent is recognized. You create one rule story for each intent.
+
+For a story that runs an action, see [Connect an intent to an action in a story](/conversation-design/connect-intent-to-action/).
+
+## When to use it
+
+Use a rule story for a simple question and answer: one intent, one response.
+
+## Create the stories
+
+<Steps>
+
+1. **Select Add Story and pick the Rule template.**
+
+   Open **Conversations** in the **Create** menu and select **Add Story**. The **Select Story Template** dialog offers **Q&A**, **Rule**, **Custom** and **Multiflow**. Select **Rule**.
+
+   <Shot src={templateVeg} alt="The Select Story Template dialog over the Conversations page. It offers Q&A, Rule, Custom and Multiflow." caption="Select the Rule template (1)." markers={[{ n: 1, x: 49.5, y: 47.4 }]} />
+
+2. **Name the story and add the intent.**
+
+   Name the story `veg_story`. Open the **Intents** panel, search for `veg` and select the + icon next to it.
+
+   <Shot src={intentVeg} alt="The story editor for veg_story with the Intents panel open on the left. The text veg is typed in the search box and the matching intent veg is listed below it." caption="Search for the intent (2). Select the + icon next to it." markers={[{ n: 2, x: 29.3, y: 36.6 }]} />
+
+3. **Add the response.**
+
+   Close the panel, open the **Utterances** panel, search for `utter_veg` and select the + icon next to it. The canvas shows the `veg` intent connected to the `utter_veg` response by a line.
+
+   <Shot src={canvasVeg} alt="The story canvas for veg_story. The veg intent is connected by a line to the utter_veg utterance. The left panel lists Intents, Utterances, Actions and Forms." caption="Open the Utterances panel (3). The two nodes are connected by a line." markers={[{ n: 3, x: 29.3, y: 54.1 }]} />
+
+4. **Save the story.**
+
+   Select **Save**. The status next to **Save** changes to **Synced**.
+
+   <Shot src={savedVeg} alt="The story canvas for veg_story after saving. The status next to the Save button shows Synced in green." caption="Select Save (4). The status shows Synced." markers={[{ n: 4, x: 93.4, y: 18.2 }]} />
+
+5. **Create menu_story.**
+
+   Repeat steps 1 to 4. Name the story `menu_story`. Add the intent `menu` and the response `utter_menu`. Save it.
+
+   <Shot src={canvasMenu} alt="The story canvas for menu_story. The menu intent is connected by a line to the utter_menu utterance. The status next to Save shows Draft Saved." caption="The menu intent and utter_menu are connected (5). Select Save." markers={[{ n: 5, x: 81, y: 46.9 }]} />
+
+6. **Create links_story.**
+
+   Repeat steps 1 to 4. Name the story `links_story`. Add the intent `links` and the response `utter_links`. Save it.
+
+   <Shot src={canvasLinks} alt="The story canvas for links_story. The links intent is connected by a line to the utter_links utterance. The status next to Save shows Draft Saved." caption="The links intent and utter_links are connected (6). Select Save." markers={[{ n: 6, x: 80, y: 46.9 }]} />
+
+7. **Create menu_image_story.**
+
+   Repeat steps 1 to 4. Name the story `menu_image_story`. Add the intent `images` and the response `utter_menu_image`. Save it.
+
+   <Shot src={canvasImage} alt="The story canvas for menu_image_story. The images intent is connected by a line to the utter_menu_image utterance. The status next to Save shows Draft Saved." caption="The images intent and utter_menu_image are connected (7). Select Save." markers={[{ n: 7, x: 83, y: 46.9 }]} />
+
+   After you save, the status shows **Synced**.
+
+   <Shot src={savedImage} alt="The story canvas for menu_image_story after saving. The status next to the Save button shows Synced in green." caption="Status after saving: Synced." />
+
+</Steps>
+
+## Example
+
+| Story | Intent | Response |
+| --- | --- | --- |
+| `veg_story` | `veg` | `utter_veg` |
+| `menu_story` | `menu` | `utter_menu` |
+| `links_story` | `links` | `utter_links` |
+| `menu_image_story` | `images` | `utter_menu_image` |
+
+## Common errors
+
+### The bot does not answer with the new response
+
+Check that the story contains the intent followed by the response. Also check that training shows **Done** before you test.
+
+## What to do next
+
+Continue with [Train and test your responses](/conversation-design/train-and-test-responses/).

@@ -1,0 +1,87 @@
+---
+title: Connect an intent to an action in a story
+description: Create a rule story that runs an action when the bot recognises an intent.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 1
+related:
+  - getting-started/add-an-intent
+  - actions/api-action
+  - test-and-train/train-and-test-your-bot
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import addStory from '../../../assets/screens/connect-story/add-story.png';
+import storyType from '../../../assets/screens/connect-story/story-type.png';
+import selectIntent from '../../../assets/screens/connect-story/select-intent.png';
+import selectAction from '../../../assets/screens/connect-story/select-action.png';
+import saved from '../../../assets/screens/connect-story/saved.png';
+
+<Video id="connect-intent-to-action" />
+
+## What a story is
+
+A **story** connects an intent to what the bot does next. In the story editor, you place the intent on a canvas and add an action after it. When the bot recognises the intent in a chat, it follows the story.
+
+## When to use this
+
+Use a story each time you want an intent to trigger an action. This guide uses the intent `api_action` and the action `check_api_action` from the earlier guides.
+
+## Create the story
+
+<Steps>
+
+1. **Select Add Story.**
+
+   In the left menu, open **Create** and select **Conversations**. The page lists the default stories and has an **Add Story** card. Select it.
+
+   <Shot src={addStory} alt="Conversations page with the tabs Stories, Forms and Workflows. Three default story cards are shown, followed by an Add Story card." caption="The Conversations page. Select the Add Story card (1)." markers={[{ n: 1, x: 71.9, y: 48.1 }]} />
+
+2. **Pick a story type.**
+
+   The **Select Story Template** dialog offers **Q&A**, **Rule**, **Custom** and **Multiflow**. Select **Rule**.
+
+   <Shot src={storyType} alt="Select Story Template dialog with four choices: Q&A, Rule, Custom and Multiflow." caption="Select Rule (2)." markers={[{ n: 2, x: 49.5, y: 40.5 }]} />
+
+3. **Name the story.**
+
+   The story editor opens. Name the story `api_action_story`.
+
+4. **Add the intent.**
+
+   Open the **Intents** panel and search for `api_action`. Select the **+** icon next to it.
+
+   <Shot src={selectIntent} alt="Story editor with the Intents panel open on the left. The text api_action is typed in the search box and the matching intent is listed below." caption="Name the story (3), then add the intent with the + icon (4)." markers={[{ n: 3, x: 28.1, y: 18.1 }, { n: 4, x: 37.2, y: 36.5 }]} />
+
+5. **Add the action.**
+
+   Close the panel and open the **Actions** panel. Choose **API Action** to list your API actions. Select the **+** icon next to `check_api_action`.
+
+   <Shot src={selectAction} alt="API Action panel listing check_api_action. The api_action intent is already on the canvas." caption="Add check_api_action after the intent (5)." markers={[{ n: 5, x: 25, y: 42.7 }]} />
+
+6. **Select Save.**
+
+   The canvas shows the intent connected to the action by a line. After you save, the status next to **Save** changes to **Synced**.
+
+   <Shot src={saved} alt="Story editor after saving. The api_action intent is joined to the check_api_action action by a line and the status shows Synced." caption="The story is saved (6)." markers={[{ n: 6, x: 92.4, y: 18.1 }]} />
+
+</Steps>
+
+## Example
+
+The story `api_action_story` has two blocks: the intent `api_action`, then the API action `check_api_action`. When a trained bot recognises `api_action`, it runs the action.
+
+## Common errors
+
+### The action name does not appear in the story editor
+
+Check that the action is saved in the API action list. A confirmation message appears after you select **Save** on the action.
+
+### The story does not change the bot's answers
+
+Changes to stories need a new training run. Train the bot again and wait for **Done**.
+
+## What to do next
+
+Train the bot and test it in chat. Continue with [Train your bot and test it](/test-and-train/train-and-test-your-bot/).

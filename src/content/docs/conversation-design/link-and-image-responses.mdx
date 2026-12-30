@@ -1,0 +1,91 @@
+---
+title: Create link and image responses
+description: Create a response that shows a link and a response that shows an image with a caption.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 12
+related:
+  - conversation-design/create-intents-for-responses
+  - conversation-design/text-and-button-responses
+  - conversation-design/connect-responses-with-rule-stories
+  - conversation-design/train-and-test-responses
+  - getting-started/create-your-first-bot
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import linkDialog from '../../../assets/screens/stories-and-responses/06a-link-dialog.png';
+import linkSaved from '../../../assets/screens/stories-and-responses/06b-link-saved.png';
+import imageDialog from '../../../assets/screens/stories-and-responses/07a-image-dialog.png';
+import imageSaved from '../../../assets/screens/stories-and-responses/07b-image-saved.png';
+
+<Video id="link-and-image" />
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/). Part one, [Create intents for your responses](/conversation-design/create-intents-for-responses/), covers the intents.
+
+## What it is
+
+A link response shows a caption that opens a web address. An image response shows a picture from a web address, with a caption.
+
+## When to use it
+
+Use a link response to send users to a web page. Use an image response to show a picture.
+
+## Create the responses
+
+<Steps>
+
+1. **Add the response utter_links.**
+
+   In **Components**, open the **Utterances** tab. Type `links` in the **Search or add** box and press **Shift+Enter**. kAIron adds the prefix, so the response is named `utter_links`. Select it to open its editor. Open the link dialog from the editor toolbar. TODO: verify which toolbar icon opens **Add Link**.
+
+   <Shot src={linkDialog} alt="The Add Link dialog with a Caption field containing Menu page and a Link field with a web address. Cancel and Save are at the bottom right." caption="The Add Link dialog opens over the Utterances tab. The Caption field (1) comes first." markers={[{ n: 1, x: 50, y: 46.4 }]} />
+
+2. **Fill in the link.**
+
+   Type `Menu page` as the **Caption**. Type the web address in the **Link** field, for example `<YOUR_LINK_URL>`. The **Link** field is required. Select **Save** in the dialog.
+
+   <Shot src={linkDialog} alt="The Add Link dialog with a Caption field containing Menu page and a Link field with a web address. Cancel and Save are at the bottom right." caption="Type the web address in the Link field (2). Then select Save." markers={[{ n: 2, x: 50, y: 56.9 }]} />
+
+3. **Check the saved link.**
+
+   The link is listed in the editor and a green message confirms the response was saved. In the screenshot, the save icon in the toolbar is highlighted. TODO: verify whether you must also select the save icon.
+
+   <Shot src={linkSaved} alt="Utterances tab with utter_links selected. A green Response added message is shown and the link Menu page is listed below the editor." caption="The link Menu page is listed (3)." markers={[{ n: 3, x: 46.7, y: 65.8 }]} />
+
+4. **Add the response utter_menu_image.**
+
+   Type `menu_image` in the **Search or add** box and press **Shift+Enter**. kAIron adds the prefix, so the response is named `utter_menu_image`. Select it to open its editor. Open the image dialog from the editor toolbar. TODO: verify which toolbar icon opens **Add Image**.
+
+   <Shot src={imageDialog} alt="The Add Image dialog with an Image Caption field containing Menu image and an Image URL field. Cancel and Save are at the bottom right." caption="The Add Image dialog opens. The Image Caption field (4) comes first." markers={[{ n: 4, x: 50, y: 46.4 }]} />
+
+5. **Fill in the image.**
+
+   Type `Menu image` as the **Image Caption**. Type the image address in the **Image URL** field, for example `<YOUR_IMAGE_URL>`. Both fields are required. Select **Save** in the dialog.
+
+   <Shot src={imageDialog} alt="The Add Image dialog with an Image Caption field containing Menu image and an Image URL field. Cancel and Save are at the bottom right." caption="Type the image address in the Image URL field (5). Then select Save." markers={[{ n: 5, x: 50, y: 56.9 }]} />
+
+6. **Check the saved image.**
+
+   The image is listed in the editor with its caption, and a green message confirms the response was saved.
+
+   <Shot src={imageSaved} alt="Utterances tab with utter_menu_image selected. A green Response added message is shown and a small picture with the caption Menu image is listed below the editor." caption="The image and its caption are listed (6)." markers={[{ n: 6, x: 49.7, y: 68.1 }]} />
+
+</Steps>
+
+## Example
+
+| Response | Content |
+| --- | --- |
+| `utter_links` | Caption `Menu page`, with a web address |
+| `utter_menu_image` | Caption `Menu image`, with an image address |
+
+## Common errors
+
+### The dialog does not save
+
+The **Link** field and the **Image Caption** and **Image URL** fields are marked with a star in the dialog. TODO: verify whether Save stays disabled when they are empty.
+
+## What to do next
+
+Continue with [Connect responses with rule stories](/conversation-design/connect-responses-with-rule-stories/).

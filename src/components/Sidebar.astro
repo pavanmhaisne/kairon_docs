@@ -1,0 +1,38 @@
+---
+import Default from '@astrojs/starlight/components/Sidebar.astro';
+import { firstBotPath, navLinks } from '../data/site';
+const slugs = firstBotPath.map((s) => s.slug);
+---
+<nav class="kn-mobile-nav" aria-label="Main">
+	{navLinks.map((l) => <a href={l.href}>{l.label}</a>)}
+</nav>
+<a class="kn-progress" href="/learn/" data-path={JSON.stringify(slugs)}>
+	<span class="kn-progress__label">Build your first bot</span>
+	<span class="kn-progress__count" data-count>0 of {slugs.length} done</span>
+	<span class="kn-progress__bar" role="progressbar" aria-label="First bot progress" aria-valuemin="0" aria-valuemax={slugs.length} aria-valuenow="0"><i data-fill></i></span>
+</a>
+<Default />
+
+<script>
+	import { markVisited, updateProgress } from '../scripts/progress';
+	markVisited();
+	updateProgress();
+
+	// Starlight restores the sidebar scroll and open groups from the last page you were on.
+	// When you arrive from somewhere else (the Topics page, search, a link), that leaves the current article out of view.
+	// So: open the groups it sits in, then bring it to the middle of the sidebar if it is not clearly visible.
+	function revealCurrent() {
+		const scroller = document.getElementById('starlight__sidebar');
+		const link = scroller?.querySelector<HTMLElement>('a[aria-current="page"]');
+		if (!scroller || !link || scroller.scrollHeight <= scroller.clientHeight) return;
+		for (let d = link.closest('details'); d; d = d.parentElement?.closest('details') ?? null) d.open = true;
+		const s = scroller.getBoundingClientRect();
+		const r = link.getBoundingClientRect();
+		const margin = 64;
+		if (r.top < s.top + margin || r.bottom > s.bottom - margin) {
+			scroller.scrollTop += r.top - s.top - (s.height - r.height) / 2;
+		}
+	}
+	revealCurrent();
+	requestAnimationFrame(revealCurrent);
+</script>

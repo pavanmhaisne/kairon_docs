@@ -1,0 +1,23 @@
+---
+title: Page not found
+description: This page does not exist.
+template: splash
+pagefind: false
+---
+import LandingNav from '../../components/LandingNav.astro';
+
+<div class="kn-home kn-topics">
+<LandingNav />
+
+# We could not find that page
+
+The link may be old, or the address may have a typo. Try one of these:
+
+<ul class="kn-notfound">
+<li><a href="/getting-started/create-your-first-bot/">Create your first bot</a><span>Start here if you are new to kAIron.</span></li>
+<li><a href="/topics/">Browse all topics</a><span>Every article, grouped by topic.</span></li>
+<li><a href="/videos/">Watch the videos</a><span>Screen recordings that go with the guides.</span></li>
+</ul>
+
+You can also press **Ctrl K** (or **⌘ K** on a Mac) to search the docs.
+</div>

@@ -1,0 +1,119 @@
+---
+title: Create a Razorpay action
+description: A Razorpay action creates a payment link for a customer from inside a chat.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 40
+related:
+  - actions/connect-and-test-razorpay-action
+  - getting-started/create-your-first-bot
+  - getting-started/add-an-intent
+  - actions/api-action
+  - conversation-design/connect-intent-to-action
+  - test-and-train/train-and-test-your-bot
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import components from '../../../assets/screens/razorpay-action/02a-components-page.png';
+import actionsList from '../../../assets/screens/razorpay-action/03a-razorpay-actions-list.png';
+import formEmpty from '../../../assets/screens/razorpay-action/03b-razorpay-form-empty.png';
+import keys from '../../../assets/screens/razorpay-action/03c-razorpay-keys.png';
+import amount from '../../../assets/screens/razorpay-action/03d-razorpay-amount.png';
+import customer from '../../../assets/screens/razorpay-action/03e-razorpay-customer.png';
+import saved from '../../../assets/screens/razorpay-action/03f-razorpay-saved.png';
+
+<Video id="razorpay-action" />
+
+## What it is
+
+A Razorpay action creates a payment link for a customer from inside the conversation. The action holds your Razorpay keys, the amount, the currency and the customer details.
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/). You also need a Razorpay account. Use the keys and customer details of your own account.
+
+## When to use it
+
+Use a Razorpay action when the bot should hand the user a payment link. This article creates the action. In the next part you connect it to an intent and a story, train the bot and test it.
+
+## Create the action
+
+<Steps>
+
+1. **Open Components.**
+
+   Open your bot. In the left menu, open **Create** and select **Components**. The page opens on the **Intents** tab.
+
+   <Shot src={components} alt="Components page on the Intents tab. The Create menu is open in the left menu and Components is selected." caption="Select Components in the Create menu (1)." markers={[{ n: 1, x: 9, y: 28.4 }]} />
+
+2. **Open the Razorpay Actions tab.**
+
+   Open the **Razorpay Actions** tab. It lists the action types on the left. The list is empty.
+
+3. **Select Add New.**
+
+   <Shot src={actionsList} alt="Components page with the Razorpay Actions tab open. Razorpay Actions is selected on the left and has an Add New button. The right panel is empty." caption="Open the Razorpay Actions tab (2), then select Add New (3)." markers={[{ n: 2, x: 52.2, y: 27.3 }, { n: 3, x: 30.1, y: 50.1 }]} />
+
+4. **Enter the action name.**
+
+   The form asks for a name, your Razorpay API key and secret, the amount, the currency and the customer details. Enter this name:
+
+   ```text
+   check_razorpay_action
+   ```
+
+   <Shot src={formEmpty} alt="Empty Razorpay action form with a Name field, and API Key and API Secret sections that each have a source list set to Value." caption="Type the action name in the Name field (4)." markers={[{ n: 4, x: 60.3, y: 49.2 }]} />
+
+5. **Enter your API key and secret.**
+
+   Leave both sources on **Value**. Type your Razorpay key id and key secret in the two **Value** fields. The screenshot shows placeholders. Use your own values.
+
+   ```text
+   <YOUR_KEY_ID>
+   <YOUR_KEY_SECRET>
+   ```
+
+   <Shot src={keys} alt="The Name field holds check_razorpay_action. The API Key and API Secret Value fields hold placeholder text." caption="Fill in the key id and the key secret (5)." markers={[{ n: 5, x: 70, y: 64.6 }, { n: 5, x: 70, y: 80 }]} />
+
+6. **Enter the amount and currency.**
+
+   Enter the amount `100`. Choose the currency **Indian rupee**.
+
+   <Shot src={amount} alt="Amount Value is 100. Currency Value is set to Indian rupee. A Username (Optional) section starts below." caption="Enter the amount and choose the currency (6)." markers={[{ n: 6, x: 70, y: 63.6 }, { n: 6, x: 70, y: 79.2 }]} />
+
+7. **Add the customer details.**
+
+   The customer name, email and contact are optional. For each one, choose the source **Value** and type a value. Use placeholders while you test.
+
+   <Shot src={customer} alt="The optional Name, Email and Contact fields use the source Value and hold placeholder text. A blue Save button is below the form." caption="Fill in the customer name, email and contact (7). The Save button is below the form." markers={[{ n: 7, x: 70, y: 36 }, { n: 7, x: 70, y: 51.4 }, { n: 7, x: 70, y: 66.8 }]} />
+
+8. **Select Save.**
+
+   A green message confirms the action. `check_razorpay_action` shows in the Razorpay action list.
+
+   <Shot src={saved} alt="A green Action added message at the top of the page. The action check_razorpay_action is highlighted in the Razorpay action list on the left." caption="The saved action appears in the list (8)." markers={[{ n: 8, x: 30.1, y: 49.5 }]} />
+
+</Steps>
+
+:::caution
+Type the real key secret only into the kAIron form. Do not paste it into shared documents.
+:::
+
+## Example
+
+| Field | Value |
+| --- | --- |
+| Action name | `check_razorpay_action` |
+| API key id and secret | Your own Razorpay values |
+| Amount | `100` |
+| Currency | **Indian rupee** |
+| Customer name, email, contact (optional) | Source **Value**, with your own values |
+
+## Common errors
+
+### The bot does not send a payment link
+
+Check the API key id and the key secret in your Razorpay dashboard. Check that the amount and the currency are valid.
+
+## What to do next
+
+The action does nothing until a story calls it. Continue with [Connect the Razorpay action to a story and test it](/actions/connect-and-test-razorpay-action/).

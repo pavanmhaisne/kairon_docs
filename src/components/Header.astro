@@ -1,0 +1,28 @@
+---
+import Search from 'virtual:starlight/components/Search';
+import SiteTitle from 'virtual:starlight/components/SiteTitle';
+import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
+import { navLinks } from '../data/site';
+const here = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? here === '/' : here.startsWith(href));
+---
+<div class="kn-header">
+	<div class="kn-header__brand"><SiteTitle /></div>
+	<nav class="kn-nav" aria-label="Main">
+		{navLinks.map((l) => <a href={l.href} aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>)}
+	</nav>
+	<div class="kn-header__search"><Search /></div>
+	<div class="kn-header__right">
+		<a class="kn-open-app" href="https://app.kairon.com" rel="noopener">Open kAIron</a>
+		<ThemeSelect />
+	</div>
+</div>
+
+<script>
+	import '../scripts/motion';
+	// Adds a class once the page is scrolled, so the glass bar can get a little denser and cast a shadow.
+	const bar = document.querySelector<HTMLElement>('header.header');
+	const sync = () => bar?.classList.toggle('kn-scrolled', window.scrollY > 8);
+	sync();
+	addEventListener('scroll', sync, { passive: true });
+</script>

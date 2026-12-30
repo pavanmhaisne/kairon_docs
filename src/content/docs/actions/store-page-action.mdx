@@ -1,0 +1,82 @@
+---
+title: "Add a Store Page action"
+description: "A Store Page action stores a page name for a sender when the bot reaches that step in a story."
+lastUpdated: 2026-12-30
+sidebar:
+  order: 71
+related:
+  - getting-started/create-your-first-bot
+  - actions/api-action
+  - conversation-design/connect-intent-to-action
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import s02aMenuExpanded from '../../../assets/screens/store-page-action/02a-menu-expanded.png';
+import s02bComponentsPage from '../../../assets/screens/store-page-action/02b-components-page.png';
+import s03aActionsTab from '../../../assets/screens/store-page-action/03a-actions-tab.png';
+import s03bGroupSelected from '../../../assets/screens/store-page-action/03b-group-selected.png';
+import s04aSenderList from '../../../assets/screens/store-page-action/04a-sender-list.png';
+import s04bFormFilled from '../../../assets/screens/store-page-action/04b-form-filled.png';
+import s05aSaved from '../../../assets/screens/store-page-action/05a-saved.png';
+
+<Video id="store-page-action" />
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## What it is
+
+The walkthrough creates a new bot, opens the **Store Page Actions** list under **Components**, fills in the form with placeholder values and saves it. It does not connect the action to a story, and it does not call any external service.
+
+<Steps>
+
+1. **Open Components.**
+
+   The left menu is collapsed to icons. Select the **Create** icon (the pencil) to expand it, then select **Components**.
+
+   <Shot src={s02aMenuExpanded} alt="The left menu expanded after selecting the Create icon" caption="The left menu expanded after selecting the Create icon. Components is listed under Create. Select Components (1)." markers={[{ n: 1, x: 8, y: 28 }]} />
+
+   <Shot src={s02bComponentsPage} alt="The Components page" caption="The Components page. The tabs Intents, Utterances, Actions and Slots are at the top." />
+
+2. **Open Store Page Actions.**
+
+   Select the **Actions** tab. In the list of action types, select **Store Page Actions**, then select **Add New**.
+
+   <Shot src={s03aActionsTab} alt="The Actions tab lists every action type" caption="The Actions tab lists every action type. API Actions is open by default." />
+
+   <Shot src={s03bGroupSelected} alt="Store Page Actions is selected in the list" caption="Store Page Actions is selected in the list. It has an Add New button. Select Store Page Actions (2)." markers={[{ n: 2, x: 13, y: 44 }]} />
+
+3. **Fill in the form.**
+
+   Type a name in the **Name** field, for example `save_menu_page`.
+
+   Type the page name in **Page Name**, for example `menu`.
+
+   Open the **Sender ID** list and choose the slot that holds the sender ID, for example `user_identifier`.
+
+   <Shot src={s04aSenderList} alt="The Sender ID list shows the slots of the bot." caption="The Sender ID list shows the slots of the bot. Choose user_identifier (3)." markers={[{ n: 3, x: 38, y: 48 }]} />
+
+   <Shot src={s04bFormFilled} alt="The form with the name save_menu_page, the page name menu and the sender ID slot user_identifier" caption="The form with the name save_menu_page, the page name menu and the sender ID slot user_identifier. Callback Identifier is optional and stays empty." />
+
+4. **Save the action.**
+
+   Select **Save**.
+
+   <Shot src={s05aSaved} alt="A green message confirms the action was saved and save_menu_page shows in the Store Page action list." caption="A green message confirms the action was saved and save_menu_page shows in the Store Page action list." />
+
+</Steps>
+
+## Fields used
+
+| Field | Example value | What it does |
+| --- | --- | --- |
+| Name | `save_menu_page` | Identifies the action. Pick this name when you add the action to a story. |
+| Page Name | `menu` | The name of the page to store. |
+| Sender ID | `user_identifier` | The slot that holds the sender ID. |
+| Callback Identifier | Empty | Optional. |
+
+## Result
+
+After you save, the action is listed in the action list and can be added to a story.
+
+**Verified in the recording.** The form saved and the action showed in the list. The values are placeholders, so the action does not reach an external service.

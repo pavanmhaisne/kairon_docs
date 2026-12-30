@@ -1,0 +1,77 @@
+---
+title: "One-time WhatsApp broadcast"
+description: "Send a template message to a list of phone numbers once, over your WhatsApp channel."
+lastUpdated: 2026-12-30
+sidebar:
+  order: 41
+related:
+  - channels-and-deployment/broadcast-collection
+  - channels-and-deployment/broadcast-media
+  - channels-and-deployment/deploy-the-chat-widget
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import s02aBroadcastPage from '../../../assets/screens/broadcast-notification/02a-broadcast-page.png';
+import s02bFormStep1 from '../../../assets/screens/broadcast-notification/02b-form-step1.png';
+import s03aChannelList from '../../../assets/screens/broadcast-notification/03a-channel-list.png';
+import s04aIntegrationsPage from '../../../assets/screens/broadcast-notification/04a-integrations-page.png';
+import s04bWhatsappForm from '../../../assets/screens/broadcast-notification/04b-whatsapp-form.png';
+
+<Video id="broadcast-notification" />
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## What it is
+
+A broadcast sends one template message to many recipients. The **Create Notification** form has four steps: **Notifications Details**, **Broadcast Type Config**, **Recipients** and **Template Config**. **This guide stops at step 1.** The **Channel Type** list of the test bot said that no WhatsApp integration was found, so the form could not continue, and nothing was sent.
+
+<Steps>
+
+1. **Open the Broadcast page.**
+
+   In the left menu, open **Create** and select **Broadcast**. Select **Create Notification**.
+
+   <Shot src={s02aBroadcastPage} alt="The Broadcast Notifications page" caption="The Broadcast Notifications page. Live Broadcasts is empty. Create Notification is at the top right. Select Create Notification (1)." markers={[{ n: 1, x: 89, y: 15 }]} />
+
+   <Shot src={s02bFormStep1} alt="The Notification Scheduler Form" caption="The Notification Scheduler Form. A list of four steps is on the left: Notifications Details, Broadcast Type Config, Recipients and Template Config. Step 1 asks for a Name, a Channel Type and a Scheduler Config." />
+
+2. **Fill in the notification details.**
+
+   Type a name, for example `docs_broadcast`. The **Scheduler Config** is **One Time** by default. Open the **Channel Type** list.
+
+   <Shot src={s03aChannelList} alt="The Channel Type list shows No Whatsapp Integrations Found" caption="The Channel Type list shows No Whatsapp Integrations Found. The bot needs a WhatsApp integration before a broadcast can be created, so the form cannot go on to the next step. Open Channel Type (2)." markers={[{ n: 2, x: 80, y: 57 }]} />
+
+3. **Connect WhatsApp first.**
+
+   A broadcast needs a WhatsApp integration. It is set up in the left menu under **Deploy**, then **Integrations**. Find the **WhatsApp** card in the list of channels and select **Configure Channel**.
+
+   <Shot src={s04aIntegrationsPage} alt="The Integrations page lists the channels you can connect, such as MS Teams, Slack, Telegram, WhatsApp and Line" caption="The Integrations page lists the channels you can connect, such as MS Teams, Slack, Telegram, WhatsApp and Line. Each has a toggle and a Configure Channel button. Select Integrations (3)." markers={[{ n: 3, x: 9, y: 52.5 }]} />
+
+   The **Configure WhatsApp** form asks for four values from your own WhatsApp Business account: **App Secret**, **Access Token**, **Verify Token** and **Phone Number Id**. This guide does not enter them.
+
+   <Shot src={s04bWhatsappForm} alt="The Configure WhatsApp form has the fields App Secret, Access Token, Verify Token and Phone Number Id" caption="The Configure WhatsApp form has the fields App Secret, Access Token, Verify Token and Phone Number Id. They come from your WhatsApp Business account, so this guide leaves them empty." />
+
+</Steps>
+
+## Fields used
+
+| Field | Example value | What it does |
+| --- | --- | --- |
+| Name | `docs_broadcast` | Identifies the broadcast in the lists. |
+| Channel Type | WhatsApp | Needs a WhatsApp integration on the bot. Not available for the test bot. |
+| Scheduler Config | `One Time` | The default. The form also has a **Schedule Broadcast** switch. |
+
+## If something does not match
+
+### The Channel Type list says no WhatsApp integrations found
+
+The bot needs a WhatsApp integration before a broadcast can be created. It is set up under Deploy, Integrations, WhatsApp, with your own WhatsApp Business details.
+
+
+## What this guide does not cover
+
+- Steps 2 to 4 were not recorded: the broadcast type, the recipients (phone numbers), the template and the **Submit** button. The success message **Broadcast added!** and the **Previous Broadcasts** status were not verified.
+- Saving the WhatsApp integration was not done. It needs your own WhatsApp Business credentials, which this guide does not use.
+- The Schedule Broadcast switch and the other scheduler options were not used.
+- No message was sent. Recipients would need placeholder numbers in any test.

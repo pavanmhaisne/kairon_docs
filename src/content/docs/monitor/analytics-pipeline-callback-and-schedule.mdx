@@ -1,0 +1,121 @@
+---
+title: Create a callback and an analytics pipeline
+description: Create a callback script, then schedule it in an analytics pipeline that triggers an email action.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 51
+related:
+  - monitor/analytics-pipeline-email-action
+  - getting-started/create-your-first-bot
+  - test-and-train/train-and-test-your-bot
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import callbackList from '../../../assets/screens/analytics-pipeline/04a-callback-actions-list.png';
+import callbackScript from '../../../assets/screens/analytics-pipeline/04b-callback-script.png';
+import callbackSaved from '../../../assets/screens/analytics-pipeline/04c-callback-saved.png';
+import pipelinePage from '../../../assets/screens/analytics-pipeline/05a-pipeline-page.png';
+import pipelineFilled from '../../../assets/screens/analytics-pipeline/05b-pipeline-filled.png';
+import pipelineTrigger from '../../../assets/screens/analytics-pipeline/05c-pipeline-trigger.png';
+import pipelineSaved from '../../../assets/screens/analytics-pipeline/05d-pipeline-saved.png';
+
+<Video id="analytics-callback-schedule" />
+
+## What it is
+
+This is part 2 of 2. You create a callback, which is a Python script. Then you create an analytics pipeline that runs the callback every day at 9:00. When the callback succeeds, the pipeline triggers the email action from part 1.
+
+## When to use it
+
+Use this to run a script on a schedule and react to its result. Finish [part 1](/monitor/analytics-pipeline-email-action/) first, so the email action exists.
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## Create the callback and the pipeline
+
+<Steps>
+
+1. **Open Callback Actions and select Add New.**
+
+   In **Create** > **Components**, open the **Actions** tab. Select **Callback Actions** in the list of action types. The list is empty. Select **Add New**.
+
+   <Shot src={callbackList} alt="Components page with Callback Actions selected. The list is empty and has an Add New button. Other action types are listed above and below it." caption="Select Callback Actions (1), then select Add New (1)." markers={[{ n: 1, x: 52.2, y: 27.4 }, { n: 1, x: 30.1, y: 73.5 }]} />
+
+2. **Name the callback and enter the script.**
+
+   Select the **Manage Callbacks** icon, then **Add New**. TODO: verify where the **Manage Callbacks** icon is; no screenshot shows it. Name the callback `pipeline_callback`. Enter this script. It saves a record into a collection:
+
+   ```python
+   json_data = {
+       "collection_name": "pipeline_collection",
+       "is_secure": [],
+       "data": {
+           "name": "doc_user"
+       }
+   }
+
+   resp = add_data(sender_id, json_data)
+   ```
+
+   <Shot src={callbackScript} alt="Manage Callbacks page with an Add Callback form. The Name field holds pipeline_callback and the Source Code editor holds the script." caption="Enter the name and the script (2)." markers={[{ n: 2, x: 71.5, y: 35 }]} />
+
+3. **Save the callback.**
+
+   Save the form. TODO: verify the save button; it is below the visible part of the screenshots. A green **Callback added successfully!** message appears. `pipeline_callback` shows in the list.
+
+   <Shot src={callbackSaved} alt="A green Callback added successfully message at the top. The callback pipeline_callback is listed on the left and the form shows Update and Delete buttons." caption="The saved callback appears in the list (3)." markers={[{ n: 3, x: 50, y: 6.5 }]} />
+
+4. **Open Analytics Pipeline and select Add New.**
+
+   In the left menu, open **Analytics** and select **Analytics Pipeline**. Select **Add New**.
+
+   <Shot src={pipelinePage} alt="The Analytics Pipeline page with the Analytics menu open and an empty list that says Your analytics pipelines will appear here once created." caption="Select Analytics Pipeline (4), then select Add New (4)." markers={[{ n: 4, x: 10.4, y: 59.5 }, { n: 4, x: 92.2, y: 15.5 }]} />
+
+5. **Fill in the pipeline.**
+
+   Enter the name `docs_pipeline`. Choose the callback `pipeline_callback`. Set the scheduler to **Recurring**. Enter this cron expression, which means every day at 9:00:
+
+   ```text
+   0 9 * * *
+   ```
+
+   <Shot src={pipelineFilled} alt="Create Analytics Pipeline form with the Pipeline Name docs_pipeline, the Callback Name pipeline_callback, Scheduler Config set to Recurring and the Schedule 0 9 * * *. A list shows the next trigger dates." caption="Fill in the name, callback, scheduler and schedule (5)." markers={[{ n: 5, x: 39.9, y: 25.4 }, { n: 5, x: 39.9, y: 37.2 }, { n: 5, x: 39.9, y: 56.1 }, { n: 5, x: 39.9, y: 74 }]} />
+
+6. **Add a trigger.**
+
+   Select **Add Trigger**. Set the condition to `Success` and choose the action `pipeline_email_action`. The screenshot also shows a **Type** field set to `Email`. Kairon runs the action after the callback ends with that result.
+
+   <Shot src={pipelineTrigger} alt="The Add Trigger button and a Triggers row with Condition set to Success, Type set to Email and Name set to pipeline_email_action." caption="Select Add Trigger (6), then set the condition and the action (6)." markers={[{ n: 6, x: 27.9, y: 77.2 }, { n: 6, x: 32.6, y: 91.4 }, { n: 6, x: 82.4, y: 91.4 }]} />
+
+7. **Select Save.**
+
+   A green **Pipeline saved successfully** message appears. `docs_pipeline` shows in the table with its **Callback Name**, **Created At** date and **Schedule** times.
+
+   <Shot src={pipelineSaved} alt="The Analytics Pipeline page with a green Pipeline saved successfully message. The table lists docs_pipeline with the callback pipeline_callback, the created date and the next schedule times." caption="The saved pipeline appears in the table (7)." markers={[{ n: 7, x: 24.8, y: 33.9 }]} />
+
+</Steps>
+
+## Example
+
+| Item | Value |
+| --- | --- |
+| Callback | `pipeline_callback` |
+| Pipeline name | `docs_pipeline` |
+| Scheduler | `Recurring` with `0 9 * * *` |
+| Trigger condition | `Success` |
+| Trigger action | `pipeline_email_action` |
+
+## Common errors
+
+### Save only empties the form
+
+A pipeline with the same name may already exist. Delete the old one or choose another name.
+
+### The form resets while I type
+
+The form loads the callback and action lists and redraws once. Wait a few seconds before you fill it in.
+
+## What to do next
+
+Check that the pipeline is listed. Then train and test your bot. See [Train and test your bot](/test-and-train/train-and-test-your-bot/).

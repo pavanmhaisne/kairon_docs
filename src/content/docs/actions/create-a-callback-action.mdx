@@ -1,0 +1,125 @@
+---
+title: Create the callback action and an intent
+description: Create the callback action that runs your callback, then add the intent that will start it.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 51
+related:
+  - actions/create-a-callback
+  - actions/connect-and-test-callback-action
+  - getting-started/create-your-first-bot
+  - getting-started/add-an-intent
+  - actions/api-action
+  - conversation-design/connect-intent-to-action
+  - test-and-train/train-and-test-your-bot
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import actionName from '../../../assets/screens/callback-action/04a-action-name.png';
+import actionFilled from '../../../assets/screens/callback-action/04b-action-filled.png';
+import actionSaved from '../../../assets/screens/callback-action/04c-action-saved.png';
+import components from '../../../assets/screens/callback-action/05a-components-page.png';
+import intentAdded from '../../../assets/screens/callback-action/05b-intent-callback_intent.png';
+import phrases from '../../../assets/screens/callback-action/05c-phrase-callback_intent.png';
+
+<Video id="callback-create" />
+
+## What it is
+
+This is part two. You create `check_callback_action`, which runs the `docs_callback` script, and you add the intent that will start it.
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/). You also need the saved callback from [Create a callback script](/actions/create-a-callback/).
+
+## When to use it
+
+Use these steps after you save a callback. The action links the callback to a slot and a response text. The intent is what the user says to start it.
+
+## Create the action and the intent
+
+<Steps>
+
+1. **Fill in the action form.**
+
+   Go back to the Callback action form with the browser Back button. Enter the action name `check_callback_action`. Choose the callback `docs_callback` and the slot `audio`.
+
+   <Shot src={actionName} alt="The top of the Callback action form. The action name is check_callback_action, the Callback Name is docs_callback and the Dynamic URL Slot Name is audio." caption="Enter the name (1) and choose the callback and the slot (1)." markers={[{ n: 1, x: 60.3, y: 49.2 }, { n: 1, x: 50.5, y: 59.5 }, { n: 1, x: 70, y: 59.5 }]} />
+
+2. **Enter the response text and turn on Dispatch Response.**
+
+   Enter this response text:
+
+   ```text
+   Call back trigger test success
+   ```
+
+   Switch on **Dispatch Response**. The bot sends the response text to the user.
+
+   <Shot src={actionFilled} alt="Further down the form, the Response Text holds Call back trigger test success. The Dispatch Response switch is on. A blue Save button is at the bottom." caption="Enter the response text and switch on Dispatch Response (2)." markers={[{ n: 2, x: 60.2, y: 63.5 }, { n: 2, x: 43.1, y: 77.4 }]} />
+
+3. **Select Save.**
+
+   A green message confirms the action. `check_callback_action` shows in the Callback action list.
+
+   <Shot src={actionSaved} alt="A green Callback action added successfully message. check_callback_action is highlighted in the Callback Actions list on the left." caption="The saved action appears in the list (3)." markers={[{ n: 3, x: 28.5, y: 72.8 }]} />
+
+4. **Open Components.**
+
+   In the left menu, open **Create** and select **Components**.
+
+   <Shot src={components} alt="The Components page after leaving the callback pages. The Create menu is open and Components is selected." caption="Select Components in the Create menu (4)." markers={[{ n: 4, x: 9, y: 28.4 }]} />
+
+5. **Add the intent.**
+
+   Open the **Intents** tab. Type `callback_intent` in the **Search or add** box and press Shift+Enter. A green **Intent added successfully!** message appears.
+
+   <Shot src={intentAdded} alt="A green Intent added successfully message. The new intent callback_intent is at the top of the intent list, above greet and bye." caption="Type the intent name in Search or add (5)." markers={[{ n: 5, x: 26.2, y: 36.8 }]} />
+
+6. **Add the training phrases.**
+
+   Select the intent. The bot learns what the intent means from these examples. Add at least 10 to 15 phrases that say the same thing in different words. Type each phrase and press Shift+Enter to save it. This guide uses 12:
+
+   ```text
+   test call back action
+   run the callback action
+   trigger the callback
+   please run the callback
+   start the call back test
+   execute the callback action
+   can you run the callback
+   I want to test the callback
+   fire the callback now
+   call back test please
+   launch the callback action
+   run a callback test
+   ```
+
+   <Shot src={phrases} alt="The Training Phrases list of callback_intent holds 12 phrases. A green Training Example added message is at the top." caption="Type each phrase in the box (6). The intent counter shows 12." markers={[{ n: 6, x: 60.3, y: 51.4 }]} />
+
+</Steps>
+
+## Example
+
+| Field | Value |
+| --- | --- |
+| Action name | `check_callback_action` |
+| Callback | `docs_callback` |
+| Slot | `audio` |
+| Response text | `Call back trigger test success` |
+| Intent | `callback_intent`, with 12 training phrases |
+
+For more detail on intents, see [Add an intent and training phrases](/getting-started/add-an-intent/).
+
+## Common errors
+
+### The bot does not understand the sentence
+
+Add more training phrases to the intent. Use at least 10 to 15, with different wording. Then train again.
+
+### The callback does not appear in the action form
+
+Check that the callback was saved on the **Manage Callbacks** page. Then go back to the action form.
+
+## What to do next
+
+Continue with [Connect the callback action to a story and test it](/actions/connect-and-test-callback-action/).

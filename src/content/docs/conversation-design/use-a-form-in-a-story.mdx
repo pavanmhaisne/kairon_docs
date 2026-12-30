@@ -1,0 +1,118 @@
+---
+title: Use a form in a story
+description: Connect an intent, a form and a response in a story, then train and test the bot.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 23
+related:
+  - conversation-design/slots
+  - conversation-design/forms
+  - conversation-design/prepare-intent-and-response-for-a-form
+  - getting-started/create-your-first-bot
+  - getting-started/add-an-intent
+  - actions/api-action
+  - conversation-design/connect-intent-to-action
+  - test-and-train/train-and-test-your-bot
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import template from '../../../assets/screens/forms-and-slots/06a-story-template.png';
+import formsPanel from '../../../assets/screens/forms-and-slots/06b-story-forms-panel.png';
+import canvas from '../../../assets/screens/forms-and-slots/06c-story-canvas.png';
+import saved from '../../../assets/screens/forms-and-slots/06d-story-saved.png';
+import trainConfirm from '../../../assets/screens/forms-and-slots/07a-train-confirm.png';
+import trainDone from '../../../assets/screens/forms-and-slots/07d-training-done.png';
+import chatAskName from '../../../assets/screens/forms-and-slots/08b-chat-ask-name.png';
+import chatDone from '../../../assets/screens/forms-and-slots/08d-chat-done.png';
+
+<Video id="form-use" />
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## What it is
+
+A story ties the intent, the form and the final response together. This is part 4 of 4. You need the slots, the form, the intent `register` and the response `utter_register` from the earlier parts.
+
+## When to use it
+
+Use this story to run the form when the bot recognises the intent. For the basics of stories, see [Connect an intent to an action in a story](/conversation-design/connect-intent-to-action/).
+
+## Build, train and test the story
+
+<Steps>
+
+1. **Add a story.**
+
+   Go to **Conversations**, select **Add Story** and pick the **Custom** template.
+
+   <Shot src={template} alt="The Select Story Template dialog with the choices Q&A, Rule, Custom and Multiflow." caption="Select Custom (1)." markers={[{ n: 1, x: 63.4, y: 40.5 }]} />
+
+2. **Name the story and add the intent.**
+
+   Name the story `register`. Open the **Intents** panel and add the intent `register`. Then open the **Forms** panel and add the form `details` with its + icon.
+
+   <Shot src={formsPanel} alt="The story editor. The Forms panel lists the form details. The register intent is already on the canvas." caption="The intent is on the canvas (2). Add the form details from the Forms panel." markers={[{ n: 2, x: 78.8, y: 33.4 }]} />
+
+3. **Add the response.**
+
+   Open the **Utterances** panel and add `utter_register` last.
+
+   <Shot src={canvas} alt="The canvas shows the register intent, the details form and the utter_register response connected in that order." caption="Add utter_register after the form (3)." markers={[{ n: 3, x: 81.9, y: 59.5 }]} />
+
+4. **Save the story.**
+
+   Select **Save**. The status next to **Save** changes to **Synced**.
+
+   <Shot src={saved} alt="The same canvas after saving. A green Synced status is at the top right." caption="The story is saved (4)." markers={[{ n: 4, x: 92.6, y: 18.2 }]} />
+
+5. **Train the bot.**
+
+   In the left menu, open **Train** and select **Training History**. Select **Train Bot** at the top right, then **Proceed**. See [Train your bot and test it](/test-and-train/train-and-test-your-bot/).
+
+   <Shot src={trainConfirm} alt="An Are you sure dialog on the Training History page warns that training can take a while. Cancel and Proceed are at the bottom right of the dialog." caption="Select Proceed (5)." markers={[{ n: 5, x: 69.4, y: 59.5 }]} />
+
+6. **Wait for Done.**
+
+   The page may show a 5 minute estimate. When training finishes, the status changes to **Done**.
+
+   <Shot src={trainDone} alt="The training history table has one row with the status Done and the total training time. The User column is blurred." caption="Check that the Status is Done (6)." markers={[{ n: 6, x: 68.9, y: 30.9 }]} />
+
+7. **Start the form in the chat window.**
+
+   Select the chat icon in the top bar, then the round button at the bottom right. Type `/register` and send it. Starting the story with a slash command is the most reliable way to test it.
+
+   <Shot src={chatAskName} alt="The chat window shows the greeting Hello! How are you?, then the message /register, then the first question What is your name?." caption="Type /register in the message box (7)." markers={[{ n: 7, x: 82.6, y: 80.3 }]} />
+
+8. **Answer the questions.**
+
+   Type `Rajan` and send it. Then type `30` and send it.
+
+   <Shot src={chatDone} alt="The chat window shows the question What is your age?, the answer 30 and the final reply Thank you Rajan, your age is 30." caption="The bot sends the final response with both answers (8)." markers={[{ n: 8, x: 81.1, y: 69.6 }]} />
+
+</Steps>
+
+## Example
+
+| Who | Message |
+| --- | --- |
+| You | `/register` |
+| Bot | `What is your name?` |
+| You | `Rajan` |
+| Bot | `What is your age?` |
+| You | `30` |
+| Bot | `Thank you Rajan, your age is 30` |
+
+## Common errors
+
+### The bot does not ask the questions
+
+Check that the form is in the story between the intent and the response. Check that each step has a question. Check that training shows **Done**.
+
+### The bot keeps asking the same question
+
+The answer may not fit the slot. For the `age` slot, the number must be between **Min Value** and **Max Value**.
+
+## What to do next
+
+Add an API action to your bot. Continue with [Add an API action](/actions/api-action/).

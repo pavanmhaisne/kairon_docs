@@ -1,0 +1,143 @@
+---
+// Animated example: a user message travels through intent and action to the bot reply.
+// With JavaScript off, or with reduced motion, the finished state shows at once.
+interface Example {
+	ask: string;
+	nodes: readonly { type: string; value: string }[];
+	reply: string;
+}
+interface Props {
+	examples: readonly Example[];
+	/** Short name for the group, used as the accessible label. */
+	label?: string;
+}
+const { examples, label = 'Example conversation' } = Astro.props;
+const first = examples[0];
+---
+<div class="kn-flow" data-flow data-examples={JSON.stringify(examples)} role="group" aria-label={label}>
+	{examples.length > 1 && (
+		<div class="kn-flow__asks" role="group" aria-label="Pick a message to send">
+			{examples.map((e, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-i={i}>{e.ask}</button>)}
+		</div>
+	)}
+	<div class="kn-flow__panel" data-stage>
+		<span class="kn-flow__glow" aria-hidden="true"></span>
+		<button type="button" class="kn-flow__replay" data-replay>
+			<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>
+			Replay
+		</button>
+		<div class="kn-flow__col">
+			<p class="kn-flow__title">How kAIron handles it</p>
+			<p class="kn-flow__status" data-status><i aria-hidden="true"></i><span>Reply sent</span></p>
+			<ol class="kn-flow__nodes" data-nodes>
+				<li class="kn-node kn-node--src kn-node--lit"><span class="kn-node__dot" aria-hidden="true"></span><span class="kn-node__text"><span class="kn-node__type">User message</span><span class="kn-node__value">{first.ask}</span></span></li>
+				{first.nodes.map((n) => <li class="kn-node kn-node--lit"><i class="kn-node__pk" aria-hidden="true"></i><span class="kn-node__dot" aria-hidden="true"></span><span class="kn-node__text"><span class="kn-node__type">{n.type}</span><span class="kn-node__value">{n.value}</span></span></li>)}
+			</ol>
+		</div>
+		<div class="kn-flow__col">
+			<p class="kn-flow__title">What the user sees</p>
+			<div class="kn-phone">
+				<div class="kn-phone__head"><span class="kn-phone__avatar" aria-hidden="true"></span><span>Customer Support Bot</span></div>
+				<div class="kn-chat" data-chat aria-live="polite">
+					<p class="kn-bubble kn-bubble--user">{first.ask}</p>
+					<p class="kn-bubble kn-bubble--bot">{first.reply}</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>
+	type Ex = { ask: string; nodes: { type: string; value: string }[]; reply: string };
+	const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+	const el = (tag: string, cls: string, text = '') => {
+		const e = document.createElement(tag);
+		e.className = cls;
+		if (text) e.textContent = text;
+		return e;
+	};
+	const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+	function node(n: { type: string; value: string }, src = false) {
+		const li = el('li', src ? 'kn-node kn-node--src' : 'kn-node');
+		if (!src) li.append(el('i', 'kn-node__pk'));
+		const dot = el('span', 'kn-node__dot');
+		const text = el('span', 'kn-node__text');
+		text.append(el('span', 'kn-node__type', n.type), el('span', 'kn-node__value', n.value));
+		dot.setAttribute('aria-hidden', 'true');
+		li.append(dot, text);
+		return li;
+	}
+	function init(root: HTMLElement) {
+		const examples: Ex[] = JSON.parse(root.dataset.examples!);
+		const stage = root.querySelector<HTMLElement>('[data-stage]')!;
+		const nodesEl = root.querySelector<HTMLElement>('[data-nodes]')!;
+		const chat = root.querySelector<HTMLElement>('[data-chat]')!;
+		const status = root.querySelector<HTMLElement>('[data-status] span')!;
+		const asks = [...root.querySelectorAll<HTMLButtonElement>('.kn-flow__asks button')];
+		let current = 0;
+		let run = 0;
+
+		function build(i: number) {
+			const ex = examples[i];
+			asks.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+			nodesEl.replaceChildren(node({ type: 'User message', value: ex.ask }, true), ...ex.nodes.map((n) => node(n)));
+			chat.replaceChildren();
+			stage.classList.remove('is-done');
+			return ex;
+		}
+		const statusFor = (n: { type: string }) => (n.type.toLowerCase() === 'intent' ? 'Intent recognised' : `${n.type} ran`);
+
+		async function play(i: number) {
+			current = i;
+			const id = ++run;
+			const alive = () => id === run;
+			const ex = build(i);
+			if (reduce.matches) {
+				[...nodesEl.children].forEach((n) => n.classList.add('kn-node--lit'));
+				chat.append(el('p', 'kn-bubble kn-bubble--user', ex.ask), el('p', 'kn-bubble kn-bubble--bot', ex.reply));
+				status.textContent = 'Reply sent';
+				stage.classList.add('is-done');
+				return;
+			}
+			status.textContent = 'Message received';
+			await wait(250);
+			if (!alive()) return;
+			nodesEl.children[0].classList.add('kn-node--lit');
+			chat.append(el('p', 'kn-bubble kn-bubble--user', ex.ask));
+			for (let k = 0; k < ex.nodes.length; k++) {
+				await wait(650);
+				if (!alive()) return;
+				nodesEl.children[k + 1].classList.add('kn-node--lit');
+				status.textContent = statusFor(ex.nodes[k]);
+				await wait(450);
+				if (!alive()) return;
+			}
+			const dots = el('div', 'kn-typing');
+			dots.innerHTML = '<i></i><i></i><i></i>';
+			chat.append(dots);
+			status.textContent = 'Sending the reply';
+			await wait(750);
+			if (!alive()) return;
+			dots.replaceWith(el('p', 'kn-bubble kn-bubble--bot', ex.reply));
+			status.textContent = 'Reply sent';
+			stage.classList.add('is-done');
+		}
+
+		asks.forEach((b, i) => b.addEventListener('click', () => play(i)));
+		root.querySelector('[data-replay]')?.addEventListener('click', () => play(current));
+
+		if (!reduce.matches) {
+			// Start blank, then play once when the demo is seen.
+			build(0);
+			status.textContent = 'Waiting for a message';
+			const io = new IntersectionObserver((entries) => {
+				if (entries.some((e) => e.isIntersecting)) {
+					io.disconnect();
+					play(0);
+				}
+			}, { threshold: 0.4 });
+			io.observe(stage);
+		}
+	}
+	document.querySelectorAll<HTMLElement>('[data-flow]').forEach(init);
+</script>

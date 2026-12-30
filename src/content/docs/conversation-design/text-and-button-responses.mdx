@@ -1,0 +1,96 @@
+---
+title: Create text and button responses
+description: Create a plain text response and a response with two buttons.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 11
+related:
+  - conversation-design/create-intents-for-responses
+  - conversation-design/link-and-image-responses
+  - conversation-design/connect-responses-with-rule-stories
+  - conversation-design/train-and-test-responses
+  - getting-started/create-your-first-bot
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import textEditor from '../../../assets/screens/stories-and-responses/04a-text-editor.png';
+import textSaved from '../../../assets/screens/stories-and-responses/04b-text-saved.png';
+import buttonVeg from '../../../assets/screens/stories-and-responses/05a-button-veg.png';
+import buttonLinks from '../../../assets/screens/stories-and-responses/05b-button-links.png';
+import buttonsSaved from '../../../assets/screens/stories-and-responses/05c-buttons-saved.png';
+
+<Video id="text-and-buttons" />
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/). You also need the four intents from [Create intents for your responses](/conversation-design/create-intents-for-responses/).
+
+## What it is
+
+A text response is the simplest answer. A buttons response lets the user pick an answer. Each button has a name the user sees and a value that kAIron sends when the user selects it. A value that starts with `/` triggers the intent of that name.
+
+You store responses as utterances on the **Utterances** tab of **Components**.
+
+## When to use it
+
+Use a text response for a short fixed answer. Use buttons when you want to offer the user a choice.
+
+## Create the responses
+
+<Steps>
+
+1. **Add the text response utter_veg.**
+
+   In **Components**, open the **Utterances** tab. Type `veg` in the **Search or add** box and press **Shift+Enter**. kAIron adds the prefix, so the response is named `utter_veg`. Select it to open its editor. The toolbar above the text line holds the other response types, such as buttons, link and image.
+
+   <Shot src={textEditor} alt="Utterances tab with utter_veg selected. The Responses editor shows a toolbar of icons above an empty text line and the message No responses found." caption="Select utter_veg (1). The editor opens with an empty line." markers={[{ n: 1, x: 25.3, y: 42.6 }]} />
+
+2. **Type the text and save it.**
+
+   Type `paneer` and press **Shift+Enter**. A green message confirms the response was saved and `paneer` shows in the editor.
+
+   <Shot src={textSaved} alt="Utterances tab with utter_veg selected. A green Response added message is shown and the text paneer is listed below the editor." caption="Type the text in the editor line (2)." markers={[{ n: 2, x: 60.2, y: 50.4 }]} />
+
+3. **Add the first button.**
+
+   Add the response `utter_menu` in the same way: type `menu` in **Search or add**, press **Shift+Enter** and select it. Open the button dialog from the editor toolbar. TODO: verify which toolbar icon opens **Add Button**.
+
+   In the **Add Button** dialog, type `Veg Items` as the **Button Name** and `/veg` as the **Button Value**. Select **Save** in the dialog.
+
+   <Shot src={buttonVeg} alt="The Add Button dialog with Button Name Veg Items, Button Value /veg and an empty Slot Creator field. Cancel and Save are at the bottom right." caption="Fill in the button name (3). Then select Save in the dialog." markers={[{ n: 3, x: 50, y: 39 }]} />
+
+4. **Add the second button.**
+
+   Open the button dialog again. Type `Related Links` as the **Button Name** and `/links` as the **Button Value**. Select **Save** in the dialog.
+
+   <Shot src={buttonLinks} alt="The Add Button dialog with Button Name Related Links, Button Value /links and an empty Slot Creator field." caption="Fill in the second button name (4). Then select Save in the dialog." markers={[{ n: 4, x: 50, y: 39 }]} />
+
+5. **Save the response.**
+
+   Select the save icon in the editor toolbar. Both buttons are listed in the editor and a green message confirms the response was saved.
+
+   <Shot src={buttonsSaved} alt="Utterances tab with utter_menu selected. A green Response added message is shown and the buttons Veg Items and Related Links are listed below the editor." caption="Select the save icon in the toolbar (5)." markers={[{ n: 5, x: 70.4, y: 45.8 }]} />
+
+</Steps>
+
+:::note
+The **Add Button** dialog also has a **Slot Creator** field. The guide does not use it. TODO: verify what it does.
+:::
+
+## Example
+
+| Response | Content |
+| --- | --- |
+| `utter_veg` | Text `paneer` |
+| `utter_menu` | Button `Veg Items` with value `/veg`, button `Related Links` with value `/links` |
+
+When a user selects **Veg Items**, kAIron sends `/veg`. That triggers the `veg` intent.
+
+## Common errors
+
+### A response changes after you edit it
+
+Edits to responses and stories need a new training run. Select **Train Bot** again and wait for **Done**.
+
+## What to do next
+
+Continue with [Create link and image responses](/conversation-design/link-and-image-responses/).

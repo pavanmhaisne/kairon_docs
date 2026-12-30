@@ -1,0 +1,16 @@
+---
+import { getImage } from 'astro:assets';
+import { videoById } from '../data/videos';
+interface Props {
+	/** Video id from src/data/videos.ts. The file is /media/videos/<id>.mp4. */
+	id: string;
+}
+const v = videoById(Astro.props.id);
+const poster = await getImage({ src: v.poster, format: 'webp', width: 1296, quality: 72 });
+---
+<div class="kn-video" data-video>
+	<video controls preload="none" poster={poster.src} width="1296" height="740" aria-label={`Screen recording: ${v.title}`}>
+		<source src={`/media/videos/${v.id}.mp4`} type="video/mp4" />
+	</video>
+	<p class="kn-video__cap">Video, {v.length}. {v.description}</p>
+</div>

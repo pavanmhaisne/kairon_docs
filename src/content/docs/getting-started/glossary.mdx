@@ -1,0 +1,37 @@
+---
+title: Glossary
+description: Plain-language meanings of the words used in these guides, with a link to the guide that shows each one.
+lastUpdated: 2026-12-30
+sidebar:
+  order: 3
+related:
+  - getting-started/add-an-intent
+  - conversation-design/connect-intent-to-action
+---
+
+These are the words the guides use most. Each entry links to the guide that shows it in the product.
+
+## Conversation
+
+- **Intent**: Names what a user wants to say, for example `greet`. See [Add an intent and training phrases](/getting-started/add-an-intent/).
+- **Training phrase**: An example sentence for an intent. The bot learns from your phrases, then recognises similar sentences in a chat. See [Add an intent and training phrases](/getting-started/add-an-intent/).
+- **Utterance** (also called a response): Holds the reply the bot sends, such as a text, buttons, a link or an image. You store utterances on the **Utterances** tab of **Components**. See [Create text and button responses](/conversation-design/text-and-button-responses/).
+- **Story**: Connects an intent to what the bot does next, such as an utterance or an action. When the bot recognises the intent in a chat, it follows the story. See [Connect an intent to an action in a story](/conversation-design/connect-intent-to-action/).
+- **Rule story**: A story that runs its response every time the intent is recognised. You create one rule story for each intent. See [Connect responses with rule stories](/conversation-design/connect-responses-with-rule-stories/).
+- **Slot**: Stores one value, such as a name or an age. See [Create slots to store answers](/conversation-design/slots/).
+- **Form**: Asks for a list of slots, one question at a time, and stores each answer. See [Create a form that asks questions](/conversation-design/forms/).
+
+## Actions
+
+- **Action**: A step your bot runs instead of sending a fixed reply, such as calling a web address, sending an email or running a script. There is one guide for each kind. See [Actions](/topics/#actions).
+- **API action**: Calls a web address during a chat and sends one value from the JSON response back to the user. See [Add an API action](/actions/api-action/).
+- **Pyscript action**: Runs a short Python script when the bot reaches that step. See [Create a Pyscript action](/actions/pyscript-action/).
+- **Callback**: A script that a callback action runs. You create the script first, then use it in the action. See [Create a callback script](/actions/create-a-callback/).
+- **Prompt action**: Sends the user's question to a large language model and sends its answer back to the chat, following the instructions you give. See [Add a prompt action](/actions/add-a-prompt-action/).
+
+## Data and training
+
+- **Components**: The page where you manage a bot's intents, utterances, actions and other building blocks. In the left menu, open **Create**, then **Components**.
+- **Training**: Teaches the bot your intents, responses and stories. After a training run, the bot answers in the chat window. See [Train your bot and test it](/test-and-train/train-and-test-your-bot/).
+- **Custom collection**: A table of records that belongs to your bot, built from a CSV file. Your bot, its callbacks and its broadcasts can read the records. See [Upload a custom collection](/knowledge-and-ai/upload-a-collection/).
+- **Chat history**: kAIron saves each message a user sends to your bot. **Chat History** shows the message, the intent it matched, the action that ran and the reply. See [Read and download your chat history](/monitor/chat-history/).

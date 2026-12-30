@@ -1,0 +1,107 @@
+---
+title: Upload a custom collection
+description: Upload a CSV file as a named collection, so your bot can read its records.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 10
+related:
+  - knowledge-and-ai/training-data-and-model
+  - actions/add-a-prompt-action
+  - getting-started/create-your-first-bot
+  - actions/api-action
+  - test-and-train/train-and-test-your-bot
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import uploadWindow from '../../../assets/screens/collection-upload/03a-upload-window.png';
+import fileTypes from '../../../assets/screens/collection-upload/03b-file-types.png';
+import filled from '../../../assets/screens/collection-upload/03c-upload-filled.png';
+import started from '../../../assets/screens/collection-upload/03d-upload-started.png';
+import logs from '../../../assets/screens/collection-upload/04a-upload-logs.png';
+import list from '../../../assets/screens/collection-upload/05a-collection-list.png';
+
+<Video id="collection-upload" />
+
+## What it is
+
+A custom collection is a table of records that belongs to your bot. You build it from a CSV file. Your bot, its callbacks and its broadcasts can then read the records.
+
+## When to use it
+
+Use a collection when your bot needs a list of records, such as names and addresses. Prompt actions can also use a collection as a source. See [Add a prompt action](/actions/add-a-prompt-action/).
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## Upload the file
+
+<Steps>
+
+1. **Prepare the CSV file.**
+
+   The first row holds the column names. Every other row is one record. This guide uses a small file with placeholder data. Save it as `collection_sample.csv`.
+
+   ```text
+   name,phone_number,address,pin,trial_count
+   User One,0000000001,City A,111,1
+   User Two,0000000002,City B,222,2
+   User Three,0000000003,City C,333,3
+   ```
+
+2. **Open the upload panel.**
+
+   Open your bot. Select the upload icon in the top bar, at the top right of the page. The **File Upload** panel opens under the top bar.
+
+   <Shot src={uploadWindow} alt="The File Upload panel open under the top bar. It has an Upload Type list, a drop area for the file, and Submit and Close buttons." caption="Select the upload icon in the top bar (2). The panel has an Upload Type list." markers={[{ n: 2, x: 71.8, y: 4.2 }]} />
+
+3. **Choose Collection as the upload type.**
+
+   Open the **Upload Type** list and choose **Collection**. The other entry is **Training Data**.
+
+   <Shot src={fileTypes} alt="The Upload Type list is open and shows two entries, Collection and Training Data." caption="Choose Collection (3)." markers={[{ n: 3, x: 63.6, y: 21.2 }]} />
+
+4. **Enter the name and choose the file.**
+
+   Type the collection name and choose the CSV file.
+
+   ```text
+   docs_collection
+   ```
+
+   <Shot src={filled} alt="The File Upload panel with Upload Type set to Collection, the file collection_sample.csv chosen, the Collection Name docs_collection typed in, an Overwrite files checkbox and a Submit button." caption="Choose the file (4) and type the name (4). Submit is at (5)." markers={[{ n: 4, x: 68.7, y: 29.2 }, { n: 4, x: 69.4, y: 43.4 }, { n: 5, x: 64.6, y: 71.8 }]} />
+
+   The panel says that only CSV files can be uploaded. It also says that the name may only include letters, numbers, hyphens and underscores, and must begin with a lowercase letter. An **Overwrite files** checkbox is also on the form. TODO: verify what it does for collections.
+
+5. **Select Submit.**
+
+   A green **Upload in progress!** message appears. It has a link to the logs.
+
+   <Shot src={started} alt="A green message at the top of the Conversations page reads Upload in progress! Click here to check logs." caption="The message links to the logs (5)." markers={[{ n: 5, x: 50.2, y: 6.4 }]} />
+
+6. **Check the upload in the logs.**
+
+   Open the logs with the link in the message, or with **Monitor** > **Logs** in the left menu. Open the **Collection Upload Logs** tab. Refresh it until the status of the newest row shows **Completed**. The upload is queued first, so this can take a few minutes.
+
+   <Shot src={logs} alt="The Logs page on the Collection Upload Logs tab. The table lists collection_sample.csv uploads for docs_collection, each with the status Completed." caption="Open the Collection Upload Logs tab (6) and wait for Completed (6)." markers={[{ n: 6, x: 57.4, y: 15.9 }, { n: 6, x: 90, y: 36.9 }]} />
+
+7. **See the collection.**
+
+   In the left menu, open **Create** and select **Custom Collection**. The collection is listed with its number of records. Select it to see the records.
+
+   <Shot src={list} alt="The Custom Collection page. docs_collection is listed in the Collection List with its record count, and its records are shown as name, phone_number, address, pin and trial_count." caption="Select docs_collection (7) to see its records." markers={[{ n: 7, x: 25.5, y: 32.6 }]} />
+
+</Steps>
+
+## Example
+
+The sample file creates the collection `docs_collection` with columns `name`, `phone_number`, `address`, `pin` and `trial_count`.
+
+## Common errors
+
+### The upload stays in progress
+
+Refresh the **Collection Upload Logs** tab. Large files can take a few minutes.
+
+## What to do next
+
+To move training files and models in and out of your bot, continue with [Upload training data and download the model](/knowledge-and-ai/training-data-and-model/).

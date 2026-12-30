@@ -1,0 +1,72 @@
+---
+title: "Set up the Live Agent action"
+description: "The Live Agent action hands the conversation to a human agent and sets the messages the bot sends around the handover."
+lastUpdated: 2026-12-30
+sidebar:
+  order: 75
+related:
+  - getting-started/create-your-first-bot
+  - actions/api-action
+  - conversation-design/connect-intent-to-action
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import s02aMenuExpanded from '../../../assets/screens/live-agent-action/02a-menu-expanded.png';
+import s02bComponentsPage from '../../../assets/screens/live-agent-action/02b-components-page.png';
+import s03aActionsTab from '../../../assets/screens/live-agent-action/03a-actions-tab.png';
+import s03bGroupSelected from '../../../assets/screens/live-agent-action/03b-group-selected.png';
+import s04aFormDefaults from '../../../assets/screens/live-agent-action/04a-form-defaults.png';
+import s05aButtonDisabled from '../../../assets/screens/live-agent-action/05a-button-disabled.png';
+
+<Video id="live-agent-action" />
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## What it is
+
+The walkthrough creates a new bot, opens the **Live Agent Action** list under **Components**, fills in the form with placeholder values and saves it. It does not connect the action to a story, and it does not call any external service.
+
+<Steps>
+
+1. **Open Components.**
+
+   The left menu is collapsed to icons. Select the **Create** icon (the pencil) to expand it, then select **Components**.
+
+   <Shot src={s02aMenuExpanded} alt="The left menu expanded after selecting the Create icon" caption="The left menu expanded after selecting the Create icon. Components is listed under Create. Select Components (1)." markers={[{ n: 1, x: 8, y: 28 }]} />
+
+   <Shot src={s02bComponentsPage} alt="The Components page" caption="The Components page. The tabs Intents, Utterances, Actions and Slots are at the top." />
+
+2. **Open Live Agent Action.**
+
+   Select the **Actions** tab. In the list of action types, select **Live Agent Action**, then select **Add New**.
+
+   <Shot src={s03aActionsTab} alt="The Actions tab lists every action type" caption="The Actions tab lists every action type. API Actions is open by default." />
+
+   <Shot src={s03bGroupSelected} alt="Live Agent Action is selected in the list" caption="Live Agent Action is selected in the list. It has an Add New button. Select Live Agent Action (2)." markers={[{ n: 2, x: 13, y: 66.5 }]} />
+
+3. **Fill in the form.**
+
+   <Shot src={s04aFormDefaults} alt="The Live Agent form shows the default messages for connecting, a connected agent, a disconnected agent and an unavailable agent." caption="The Live Agent form shows the default messages for connecting, a connected agent, a disconnected agent and an unavailable agent." />
+
+4. **Save the action.**
+
+   The **Enable** button at the bottom of the form looks normal, but it is disabled on a new bot: selecting it does nothing, so you cannot enable the action yet. It becomes available only when live agent handover is set up for your account.
+
+   <Shot src={s05aButtonDisabled} alt="The Enable button looks active but is disabled on this account" caption="The Enable button looks active but is disabled on this account. Selecting it does nothing. Select Enable (4)." markers={[{ n: 4, x: 36, y: 84 }]} />
+
+</Steps>
+
+## Fields used
+
+| Field | Example value | What it does |
+| --- | --- | --- |
+| Bot Response | Default | Sent when the bot connects to a live agent. |
+| Response When Agent Connects | Default | Sent when the agent joins. |
+| Agent Disconnect / Not Available responses | Default | Sent when the agent leaves or is not available. |
+
+## Result
+
+On a new bot the Enable button is disabled, so the action cannot be enabled until live agent handover is available for your account.
+
+**Verified in the recording.** On a new bot the **Enable** button was disabled: it looked normal but could not be selected.

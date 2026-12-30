@@ -1,0 +1,87 @@
+---
+title: Read and download your chat history
+description: Review every message your bot received, see the intent it matched, and download the history as a CSV file.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 10
+related:
+  - monitor/action-logs
+  - monitor/download-logs
+  - monitor/bot-analytics
+  - getting-started/create-your-first-bot
+  - test-and-train/train-and-test-your-bot
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import table from '../../../assets/screens/chat-history/02a-chat-history-table.png';
+import row from '../../../assets/screens/chat-history/03a-chat-history-row.png';
+import dates from '../../../assets/screens/chat-history/04a-download-dates.png';
+import done from '../../../assets/screens/chat-history/04b-download-done.png';
+
+<Video id="chat-history" />
+
+## What it is
+
+kAIron saves each message a user sends to your bot. **Chat History** shows the message, the intent kAIron matched, the action that ran and the reply. You can download the history as a CSV file.
+
+## When to use it
+
+Use it to see what users ask and how the bot answers. Use it to find questions the bot did not understand.
+
+You need a bot with conversations. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## Read and download the history
+
+<Steps>
+
+1. **Open Chat History.**
+
+   In the left menu, open **Monitor** and select **Chat History**. The table lists every message the bot received, newest first.
+
+   <Shot src={table} alt="Chat History page with a table. The columns are ID, User Input, Intent, Time, Action and Response. The Chat History item is selected under Monitor in the left menu." caption="Open Monitor, then select Chat History (1)." markers={[{ n: 1, x: 8.9, y: 55.4 }]} />
+
+2. **Read a row.**
+
+   Read a row from left to right. These are the columns:
+
+   - **ID**: the user.
+   - **User Input**: the message the user sent. Use it to find questions the bot did not understand.
+   - **Intent**: the matched intent and a percentage. A low percentage means kAIron was unsure.
+   - **Time**: when the message arrived.
+   - **Action**: the action or response that ran, for example `utter_opening_hours`.
+   - **Response**: what the bot answered.
+
+   <Shot src={row} alt="The first row of the Chat History table. The user input is what are your opening hours, the intent is opening_hours with 100%, the action is utter_opening_hours and the response is We are open from 9 am to 6 pm." caption="The percentage next to the intent (2) shows how sure kAIron was." markers={[{ n: 2, x: 50.9, y: 30.3 }]} />
+
+3. **Select the download icon.**
+
+   Select the download icon at the top right of the table. A **Download Chat History** window opens. **From** is one month before today and **To** is today.
+
+   <Shot src={dates} alt="The Download Chat History window with a From date and a To date. Cancel and Proceed are at the bottom right of the window." caption="Select the download icon (3). Check the dates, then select Proceed (4)." markers={[{ n: 3, x: 87.7, y: 15.5 }, { n: 4, x: 96, y: 45.7 }]} />
+
+4. **Select Proceed.**
+
+   Change the dates first if you need a different period. Then select **Proceed**.
+
+5. **Check the download.**
+
+   A green **File download finished** message appears. The browser saves a CSV file named like `conversation_history_<date>.csv`.
+
+   <Shot src={done} alt="Chat History page with a green File download finished message at the top." caption="The green message confirms the download (5)." markers={[{ n: 5, x: 50, y: 6.5 }]} />
+
+</Steps>
+
+## Example
+
+A user types `what are your opening hours`. The row shows the intent `opening_hours` with 100%, the action `utter_opening_hours` and the response `We are open from 9 am to 6 pm`.
+
+## Common errors
+
+### The table is empty
+
+Chat with the bot first. Messages you send in the chat window appear here after a short time. See [Train your bot and test it](/test-and-train/train-and-test-your-bot/).
+
+## What to do next
+
+See which actions ran. Continue with [Read the action logs](/monitor/action-logs/).

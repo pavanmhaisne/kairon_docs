@@ -1,0 +1,98 @@
+---
+title: Read the action logs
+description: See every action your bot ran, with its name, the user message, the time and the status.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 20
+related:
+  - monitor/chat-history
+  - monitor/download-logs
+  - actions/api-action
+  - test-and-train/train-and-test-your-bot
+  - getting-started/create-your-first-bot
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import chatWindow from '../../../assets/screens/action-logs/02a-chat-window.png';
+import chatReply from '../../../assets/screens/action-logs/02b-chat-reply.png';
+import logs from '../../../assets/screens/action-logs/03a-action-logs.png';
+import logsRow from '../../../assets/screens/action-logs/04a-action-logs-row.png';
+import otherTab from '../../../assets/screens/action-logs/05a-other-tab.png';
+
+<Video id="action-logs" />
+
+## What it is
+
+Each time a story runs an action, kAIron writes a row to the action logs. Each row shows the action name, the action type, the intent, the user message, the time and the status.
+
+## When to use it
+
+Use it to check that an action ran and finished without an error.
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/). The bot must be trained and have an API action. See [Add an API action](/actions/api-action/). This article uses the intent `/api_action`.
+
+## Run an action and read the log
+
+<Steps>
+
+1. **Open the chat window.**
+
+   Select the chat icon in the top bar, then the round button at the bottom right. The chat opens with the greeting **Hello! How are you?**
+
+   <Shot src={chatWindow} alt="Conversations page with the chat window open at the bottom right. The bot greeted with Hello! How are you? and the top bar shows a Hide Bot button." caption="Open the chat window with the round button (1)." markers={[{ n: 1, x: 95.4, y: 93.2 }]} />
+
+2. **Make the bot run the action.**
+
+   Type `/api_action` and send it. This is the intent that triggers the API action of this bot.
+
+   <Shot src={chatReply} alt="The chat window shows the message /api_action sent by the user and the bot reply 1." caption="Send the message in the message box (2). The bot replies 1." markers={[{ n: 2, x: 83, y: 80.3 }]} />
+
+3. **Close the chat window.**
+
+   Select **Hide Bot** in the top bar.
+
+   <Shot src={chatReply} alt="Conversations page with the chat window open. The Hide Bot button is in the top bar." caption="Select Hide Bot (3)." markers={[{ n: 3, x: 82.4, y: 4.2 }]} />
+
+4. **Open the action logs.**
+
+   In the left menu, open **Monitor** and select **Logs**. The **Action Logs** tab is open by default.
+
+   <Shot src={logs} alt="Logs page with the Action Logs tab selected. The table columns are Action Name, Action Type, Intent, User Message, Timestamp and Status." caption="Select Logs in the Monitor menu (4). The Action Logs tab is open." markers={[{ n: 4, x: 6.9, y: 60.8 }]} />
+
+5. **Read the newest row.**
+
+   The newest run is the first row. A green **Success** in the **Status** column means the action finished without an error.
+
+   <Shot src={logsRow} alt="The first row of the Action Logs table. The action check_api_action has the type HTTP Action, the intent api_action and the status Success." caption="The first row is the run you just triggered. Check the status (5)." markers={[{ n: 5, x: 88.7, y: 37.2 }]} />
+
+6. **See the other log types.**
+
+   The tabs at the top list other log types, such as **Data Validation Logs**, **Model Testing Logs** and **Audit Logs**. Use the arrow at the right to scroll the tabs. Each tab has its own table.
+
+   <Shot src={otherTab} alt="Logs page with the Data Validation Logs tab selected. The table is empty and shows No Data Validation Logs Found." caption="Select another tab (6). Use the arrow (7) to scroll the tabs." markers={[{ n: 6, x: 54, y: 15.9 }, { n: 7, x: 77, y: 15.9 }]} />
+
+</Steps>
+
+Table columns:
+
+- **Action Name**: the name you gave the action.
+- **Action Type**: the kind of action, for example `HTTP Action`.
+- **Intent**: the intent that triggered the story.
+- **User Message**: what the user sent.
+- **Timestamp**: day, month and time of the run. The year is not shown.
+- **Status**: `Success` or an error.
+
+## Example
+
+You send `/api_action`. The bot replies `1`. The first row of the table shows the action `check_api_action`, the type `HTTP Action`, the intent `api_action` and the status `Success`.
+
+## Common errors
+
+### My action does not appear
+
+Select the refresh icon next to the page title. Logs can take a few seconds to show.
+
+## What to do next
+
+Save the logs as a file. Continue with [Download logs](/monitor/download-logs/).

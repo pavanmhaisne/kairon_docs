@@ -1,0 +1,90 @@
+---
+title: Create an email action for an analytics pipeline
+description: Create an email action that an analytics pipeline can run when a callback finishes.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 50
+related:
+  - monitor/analytics-pipeline-callback-and-schedule
+  - getting-started/create-your-first-bot
+  - test-and-train/train-and-test-your-bot
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import components from '../../../assets/screens/analytics-pipeline/02a-components-page.png';
+import emailList from '../../../assets/screens/analytics-pipeline/03a-email-actions-list.png';
+import emailFilled from '../../../assets/screens/analytics-pipeline/03b-email-filled.png';
+import emailSaved from '../../../assets/screens/analytics-pipeline/03c-email-saved.png';
+
+<Video id="analytics-pipeline" />
+
+## What it is
+
+An analytics pipeline runs a callback on a schedule. When the callback ends with a result you choose, a trigger runs an action. This article is part 1 of 2. You create the action that the trigger will run. Here it is an email action.
+
+## When to use it
+
+Use this when you want a mail message after a scheduled callback finishes. You need an SMTP mail account. Use your own mail account in a real bot.
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## Create the email action
+
+<Steps>
+
+1. **Open Components.**
+
+   In the left menu, open **Create** and select **Components**. The page opens on the **Intents** tab.
+
+   <Shot src={components} alt="Components page on the Intents tab with the Create menu open and Components selected in the left menu." caption="Select Components in the Create menu (1)." markers={[{ n: 1, x: 9, y: 28.4 }]} />
+
+2. **Open the Email Actions list.**
+
+   Open the **Actions** tab. In the list of action types, select **Email Actions**.
+
+3. **Select Add New.**
+
+   The list is empty. An **Add New** button is shown.
+
+   <Shot src={emailList} alt="Components page with Email Actions selected. The Email Actions list is empty and has an Add New button. Other action types are listed below it." caption="Select Email Actions (2), then select Add New (3)." markers={[{ n: 2, x: 52.2, y: 27.4 }, { n: 3, x: 30.1, y: 50 }]} />
+
+4. **Fill in the form.**
+
+   Use these placeholder values. TODO: verify the full list of required fields against the form.
+
+   ```text
+   pipeline_email_action
+   ```
+
+   ```text
+   smtp.gmail.com
+   ```
+
+   Enter `587` as the SMTP port and `Pipeline finished` as the subject. The form also has required fields for the recipient (**Value - To Email**) and **Response**. The screenshot shows the placeholder address `recipient@example.com`. Enter the real address in your own bot.
+
+   <Shot src={emailFilled} alt="Lower part of the email action form with a sender field, Value - To Email, Response set to Pipeline finished, a TLS switch and a blue Save button." caption="Fill in the form (4). The recipient and response fields are below the SMTP fields." markers={[{ n: 4, x: 60.2, y: 51.6 }]} />
+
+5. **Select Save.**
+
+   A green **Action added** message appears. The action `pipeline_email_action` shows in the list.
+
+   <Shot src={emailSaved} alt="A green Action added message at the top of the Components page. The new email action pipeline_email_action is listed on the left and its form is open." caption="The saved action appears in the list (5)." markers={[{ n: 5, x: 50, y: 6.5 }]} />
+
+</Steps>
+
+:::caution
+Do not write a real mail password into a guide or a screenshot. Use placeholders in shared material.
+:::
+
+## Example
+
+The action `pipeline_email_action` uses host `smtp.gmail.com`, port `587` and the subject `Pipeline finished`. In part 2, a trigger runs it after a callback succeeds.
+
+## Common errors
+
+The old guide lists no errors for this part. See part 2 for pipeline tips.
+
+## What to do next
+
+Continue with [Create a callback and an analytics pipeline](/monitor/analytics-pipeline-callback-and-schedule/).

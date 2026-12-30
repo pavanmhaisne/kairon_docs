@@ -1,0 +1,99 @@
+---
+title: "Add a Database action"
+description: "A Database action looks up data in a FAQ table of type Payload and replies with a text you set."
+lastUpdated: 2026-12-30
+sidebar:
+  order: 77
+related:
+  - getting-started/create-your-first-bot
+  - actions/api-action
+  - conversation-design/connect-intent-to-action
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import s02aMenuExpanded from '../../../assets/screens/database-action/02a-menu-expanded.png';
+import s02bComponentsPage from '../../../assets/screens/database-action/02b-components-page.png';
+import s03aActionsTab from '../../../assets/screens/database-action/03a-actions-tab.png';
+import s03bGroupSelected from '../../../assets/screens/database-action/03b-group-selected.png';
+import s04aFaqTableListEmpty from '../../../assets/screens/database-action/04a-faq-table-list-empty.png';
+import s04bFormAndWarning from '../../../assets/screens/database-action/04b-form-and-warning.png';
+import s05aButtonDisabled from '../../../assets/screens/database-action/05a-button-disabled.png';
+import s06aKnowledgeVault from '../../../assets/screens/database-action/06a-knowledge-vault.png';
+import s06bLlmContentStorage from '../../../assets/screens/database-action/06b-llm-content-storage.png';
+import s06cAddFaqTableDisabled from '../../../assets/screens/database-action/06c-add-faq-table-disabled.png';
+
+<Video id="database-action" />
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## What it is
+
+The walkthrough creates a new bot, opens the **Database Actions** list under **Components**, fills in the form with placeholder values and saves it. It does not connect the action to a story, and it does not call any external service.
+
+<Steps>
+
+1. **Open Components.**
+
+   The left menu is collapsed to icons. Select the **Create** icon (the pencil) to expand it, then select **Components**.
+
+   <Shot src={s02aMenuExpanded} alt="The left menu expanded after selecting the Create icon" caption="The left menu expanded after selecting the Create icon. Components is listed under Create. Select Components (1)." markers={[{ n: 1, x: 8, y: 28 }]} />
+
+   <Shot src={s02bComponentsPage} alt="The Components page" caption="The Components page. The tabs Intents, Utterances, Actions and Slots are at the top." />
+
+2. **Open Database Actions.**
+
+   Select the **Actions** tab. In the list of action types, select **Database Actions**, then select **Add New**.
+
+   <Shot src={s03aActionsTab} alt="The Actions tab lists every action type" caption="The Actions tab lists every action type. API Actions is open by default." />
+
+   <Shot src={s03bGroupSelected} alt="Database Actions is selected in the list" caption="Database Actions is selected in the list. It has an Add New button. Select Database Actions (2)." markers={[{ n: 2, x: 14, y: 51 }]} />
+
+3. **Fill in the form.**
+
+   Type a name in the **Name** field, for example `lookup_menu_item`.
+
+   Open the **Faq Table** list. Only FAQ tables of the type **Payload** are shown.
+
+   <Shot src={s04aFaqTableListEmpty} alt="The Faq Table list is empty on a new bot, because no Payload FAQ table exists yet." caption="The Faq Table list is empty on a new bot, because no Payload FAQ table exists yet. Type a name in Name (3)." markers={[{ n: 3, x: 35, y: 49 }]} />
+
+   Type the text the bot sends in **Response Text**, for example `Here is what I found.`
+
+   <Shot src={s04bFormAndWarning} alt="The form with the name and response text filled in" caption="The form with the name and response text filled in. A Warning under the form says how to get a Payload table: open Knowledge Vault, then Chat GPT, then Add New FAQ Table, and create a table of type payload." />
+
+4. **Save the action.**
+
+   Select **Save**. Kairon shows the red message **Payload cannot be empty** and does not save the action. The form also needs a table in **Faq Table**, so create a Payload FAQ table in the Knowledge Vault first, then come back to this form.
+
+   <Shot src={s05aButtonDisabled} alt="After Save, a red message at the top says Payload cannot be empty" caption="After Save, a red message at the top says Payload cannot be empty. The action is not saved. Select Save (4)." markers={[{ n: 4, x: 35, y: 90 }]} />
+
+5. **Look for a Payload FAQ table in the Knowledge Vault.**
+
+   The form needs a Payload FAQ table, and those are created in the **Knowledge Vault**. Select the **Create** icon to expand the left menu, then select **Knowledge Vault**.
+
+   <Shot src={s06aKnowledgeVault} alt="The Knowledge Vault page" caption="The Knowledge Vault page. It has two tabs: RASA Q&A and LLM CONTENT STORAGE. Open the LLM CONTENT STORAGE tab (5)." markers={[{ n: 5, x: 34, y: 16 }]} />
+
+   Select the **LLM CONTENT STORAGE** tab. The **Add FAQ Table** button at the top right creates a FAQ table.
+
+   <Shot src={s06bLlmContentStorage} alt="The LLM CONTENT STORAGE tab has the Add FAQ Table and Add Content buttons" caption="The LLM CONTENT STORAGE tab has the Add FAQ Table and Add Content buttons. No table exists yet." />
+
+   Hover over **Add FAQ Table**. On this account the button is disabled: Kairon says to contact the support team to get started, so a Payload table cannot be created here.
+
+   <Shot src={s06cAddFaqTableDisabled} alt="The Add FAQ Table button is disabled" caption="The Add FAQ Table button is disabled. The message reads: This button is disabled. Please contact our support team on discord or reach out to us on kairon@nimblework.com to get started." />
+
+</Steps>
+
+## Fields used
+
+| Field | Example value | What it does |
+| --- | --- | --- |
+| Name | `lookup_menu_item` | Identifies the action. |
+| Faq Table | An existing Payload table | Required. Create it under Knowledge Vault, Chat GPT, Add New FAQ Table. |
+| Response Text | `Here is what I found.` | What the bot says. |
+| Payload | Optional | Adds the data to look up. |
+
+## Result
+
+The action cannot be saved until a Payload FAQ table exists. Creating one in the Knowledge Vault needs the feature to be enabled for your account.
+
+**Verified in the recording.** The **Faq Table** list was empty and **Add FAQ Table** in the Knowledge Vault was disabled on this account, so the form could not be completed. This guide does not show a saved action.

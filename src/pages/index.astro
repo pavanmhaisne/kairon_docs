@@ -1,0 +1,130 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import LandingNav from '../components/LandingNav.astro';
+import TopicCard from '../components/TopicCard.astro';
+import FlowDemo from '../components/FlowDemo.astro';
+import PageAurora from '../components/PageAurora.astro';
+import HeroBackdrop from '../components/HeroBackdrop.astro';
+import HeroChat from '../components/HeroChat.astro';
+import { articlesByCategory } from '../lib/articles';
+import { firstBotPath, flowExamples } from '../data/site';
+import { videos } from '../data/videos';
+import { Image } from 'astro:assets';
+const cats = await articlesByCategory();
+const slugs = firstBotPath.map((s) => s.slug);
+const guideCount = cats.reduce((n, c) => n + c.articles.length, 0);
+const byId = new Map(cats.flatMap((c) => c.articles.map((a) => [a.id, a] as const)));
+const common = ['actions/api-action', 'conversation-design/slots', 'knowledge-and-ai/upload-a-collection', 'channels-and-deployment/deploy-the-chat-widget', 'monitor/chat-history', 'test-and-train/rate-bot-replies'].map((id) => byId.get(id)!);
+const fixes = cats.find((c) => c.id === 'troubleshooting')!.articles;
+const featured = ['build-your-first-bot', 'add-an-intent', 'action-logs'].map((id) => videos.find((v) => v.id === id)!);
+---
+<StarlightPage frontmatter={{ title: 'kAIron Docs', description: 'Learn kAIron and build your first chatbot.', template: 'splash', pagefind: false }}>
+	<div id="_top" class="kn-home">
+		<PageAurora />
+		<LandingNav />
+		<section class="kn-hero" aria-labelledby="kn-hero-h">
+			<HeroBackdrop />
+			<div class="kn-hero__text">
+			<h1 id="kn-hero-h">How can we help you with kAIron?</h1>
+			<p class="kn-hero__lede">Step-by-step guides with screenshots for every screen. Build your first bot, then add actions, data and channels.</p>
+			<button type="button" class="kn-hero__search" data-open-search>
+				<svg aria-hidden="true" width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg>
+				<span>Search the docs</span>
+				<kbd>Ctrl K</kbd>
+			</button>
+			<p class="kn-hero__popular">
+				<span>Popular:</span>
+				<a href="/getting-started/create-your-first-bot/">Create your first bot</a>
+				<a href="/getting-started/add-an-intent/">Add an intent</a>
+				<a href="/actions/api-action/">Add an API action</a>
+			</p>
+			</div>
+			<HeroChat />
+		</section>
+
+		<section class="kn-start" aria-labelledby="kn-start-h" data-reveal data-path={JSON.stringify(slugs)}>
+			<div>
+				<h2 id="kn-start-h">New to kAIron? Build your first bot</h2>
+				<p>Five short guides, each with a video. Your progress is saved in this browser.</p>
+			</div>
+			<div class="kn-start__side">
+				<span class="kn-progress__bar" role="progressbar" aria-label="First bot progress" aria-valuemin="0" aria-valuemax={slugs.length} aria-valuenow="0"><i data-fill></i></span>
+				<span class="kn-path__count" data-count>0 of {slugs.length} done</span>
+				<a class="kn-lp__cta" href="/learn/" data-start>Start learning</a>
+			</div>
+		</section>
+
+		<section aria-labelledby="kn-topics-h">
+			<div class="kn-section-head">
+				<div>
+					<h2 id="kn-topics-h">Explore kAIron topics</h2>
+					<p class="kn-section-head__sub">{guideCount} guides and {videos.length} videos.</p>
+				</div>
+				<a href="/topics/">Browse all topics</a>
+			</div>
+			<div class="kn-tc-grid">
+				{cats.map((c) => <TopicCard {...c} videoCount={videos.filter((v) => v.category === c.id).length} />)}
+			</div>
+		</section>
+
+		<section aria-labelledby="kn-common-h">
+			<div class="kn-section-head">
+				<h2 id="kn-common-h">Common tasks</h2>
+			</div>
+			<ul class="kn-ct">
+				{common.map((a) => <li><a href={`/${a.id}/`}><span class="kn-ct__title">{a.title}</span><span class="kn-ct__desc">{a.description}</span></a></li>)}
+			</ul>
+		</section>
+
+		<section aria-labelledby="kn-watch-h">
+			<div class="kn-section-head">
+				<h2 id="kn-watch-h">Watch and follow along</h2>
+				<a href="/videos/">All videos</a>
+			</div>
+			<ul class="kn-hv">
+				{featured.map((v) => (
+					<li>
+						<a href={`/${v.article}/`}>
+							<span class="kn-hv__img"><Image src={v.poster} alt="" width={640} widths={[480, 640]} sizes="(min-width: 50rem) 22rem, 100vw" loading="lazy" /><span class="kn-hv__len">{v.length}</span></span>
+							<span class="kn-hv__title">{v.title}</span>
+						</a>
+					</li>
+				))}
+			</ul>
+		</section>
+
+		<section class="kn-fix" aria-labelledby="kn-fix-h" data-reveal>
+			<div>
+				<h2 id="kn-fix-h">Something not working?</h2>
+				<p>Start with the troubleshooting guides.</p>
+			</div>
+			<ul class="kn-fix__list">
+				{fixes.map((a) => <li><a href={`/${a.id}/`}><span>{a.title}</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>)}
+			</ul>
+		</section>
+
+		<section class="kn-demo" aria-labelledby="kn-demo-h" data-reveal>
+			<h2 id="kn-demo-h">See how a message becomes a reply</h2>
+			<p class="kn-demo__lede">Pick a message. kAIron finds the intent, runs the action and sends the reply. These are real replies from a kAIron test bot.</p>
+			<FlowDemo examples={flowExamples} label="Example conversations from a test bot" />
+		</section>
+	</div>
+</StarlightPage>
+
+<script>
+	import { updateProgress } from '../scripts/progress';
+	updateProgress();
+	requestAnimationFrame(() => requestAnimationFrame(() => {
+		let done: string[] = [];
+		try { done = JSON.parse(localStorage.getItem('kn-visited') || '[]'); } catch {}
+		const start = document.querySelector('[data-start]');
+		const slugs: string[] = JSON.parse(document.querySelector<HTMLElement>('[data-path]')!.dataset.path || '[]');
+		if (start && slugs.some((s) => done.includes(s))) start.textContent = 'Continue learning';
+	}));
+	const mac = /Mac|iPhone|iPad/.test(navigator.platform);
+	document.querySelector('[data-open-search]')?.addEventListener('click', () => {
+		// Starlight closes its dialog on the next window click that lands outside it, so open it after this click has finished.
+		setTimeout(() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: !mac, metaKey: mac, bubbles: true })), 0);
+	});
+	if (mac) document.querySelector('.kn-hero__search kbd')!.textContent = '⌘ K';
+</script>

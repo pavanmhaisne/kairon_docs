@@ -1,0 +1,121 @@
+---
+title: Train and test your responses
+description: Train the bot, then test the text, buttons and link responses in the chat window with slash commands.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 14
+related:
+  - conversation-design/create-intents-for-responses
+  - conversation-design/connect-responses-with-rule-stories
+  - test-and-train/train-and-test-your-bot
+  - getting-started/create-your-first-bot
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import trainConfirm from '../../../assets/screens/stories-and-responses/09a-train-confirm.png';
+import trainStarted from '../../../assets/screens/stories-and-responses/09b-training-started.png';
+import trainProgress from '../../../assets/screens/stories-and-responses/09c-training-in-progress.png';
+import trainDone from '../../../assets/screens/stories-and-responses/09d-training-done.png';
+import chatWindow from '../../../assets/screens/stories-and-responses/10a-chat-window.png';
+import chatText from '../../../assets/screens/stories-and-responses/10b-chat-text.png';
+import chatButtons from '../../../assets/screens/stories-and-responses/10c-chat-buttons.png';
+import chatLink from '../../../assets/screens/stories-and-responses/10d-chat-link.png';
+
+<Video id="train-test-responses" />
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/). You also need the stories from [Connect responses with rule stories](/conversation-design/connect-responses-with-rule-stories/).
+
+## What it is
+
+Training teaches the bot your intents, responses and stories. After a training run, the bot answers in the chat window. For the general training steps, see [Train and test your bot](/test-and-train/train-and-test-your-bot/).
+
+## When to use it
+
+Train after you add or change intents, responses or stories. Then test every response.
+
+## Train and test
+
+<Steps>
+
+1. **Start training.**
+
+   In the left menu, open **Train** and select **Training History**. Select **Train Bot** at the top right. An **Are you sure?** dialog warns that training can take a while. Select **Proceed**.
+
+   <Shot src={trainConfirm} alt="The Training History page with an Are you sure dialog. It warns that model training can be a long process. Cancel and Proceed are at the bottom right of the dialog." caption="Select Proceed in the dialog (1)." markers={[{ n: 1, x: 69.4, y: 59.5 }]} />
+
+2. **Check that training started.**
+
+   A green **Model training started.** message appears. The **Train Bot** button in the top bar now shows a countdown.
+
+   <Shot src={trainStarted} alt="The Training History page with a green Model training started message. The Train Bot button at the top right shows Almost done." caption="The button in the top bar shows the countdown (2)." markers={[{ n: 2, x: 91.2, y: 4.2 }]} />
+
+3. **Wait for training.**
+
+   kAIron shows the remaining time while training runs. The page may show a 5 minute estimate.
+
+   <Shot src={trainProgress} alt="Current Training Status shows Remaining Training Time of 4 minutes 50 seconds, Approximate Total Training Time of 5 minutes and Training Started a few seconds ago." caption="Read the remaining time in Current Training Status (3)." markers={[{ n: 3, x: 36.9, y: 31 }]} />
+
+4. **Check the status.**
+
+   When training finishes, the training history table has a new row with the status **Done** and the total training time.
+
+   <Shot src={trainDone} alt="The Training History table with one row. The Status column shows Done and the Total time column shows 2 minutes 49 seconds." caption="The Status column shows Done (4)." markers={[{ n: 4, x: 69, y: 30.9 }]} />
+
+5. **Open the chat window.**
+
+   Select the chat icon in the top bar, then the round button at the bottom right. The chat window opens with the greeting **Hello! How are you?**.
+
+   A message that starts with `/` followed by an intent name triggers that intent directly. It is the most reliable way to test a story, because the bot does not have to recognize your wording.
+
+   <Shot src={chatWindow} alt="The chat window open at the bottom right of the Training History page. The bot greets with Hello! How are you? and a Type a message box is at the bottom." caption="Select the round button to open the chat window (5)." markers={[{ n: 5, x: 95.4, y: 93.2 }]} />
+
+6. **Test the text response.**
+
+   Type `/veg` and send it. The bot answers `paneer`.
+
+   <Shot src={chatText} alt="The chat window shows the message /veg sent by the user and the bot answer paneer." caption="Type /veg in the message box (6)." markers={[{ n: 6, x: 77.2, y: 80.3 }]} />
+
+7. **Test the buttons response.**
+
+   Type `/menu` and send it. The bot answers with the two buttons **Veg Items** and **Related Links**.
+
+   <Shot src={chatButtons} alt="The chat window shows the message /menu and the bot answer with two buttons labeled Veg Items and Related Links." caption="The two buttons appear (7)." markers={[{ n: 7, x: 81.2, y: 66.6 }]} />
+
+8. **Test the link response.**
+
+   Type `/links` and send it. The bot answers with the link **Menu page**.
+
+   <Shot src={chatLink} alt="The chat window shows the message /links and the bot answer with a blue link labeled Menu page." caption="The link Menu page appears (8)." markers={[{ n: 8, x: 76.2, y: 69.6 }]} />
+
+</Steps>
+
+:::note
+The guide tests only the text, buttons and link responses. TODO: verify how the image response looks in the chat window. Send `/images` to test it.
+:::
+
+## Example
+
+| You send | The bot answers |
+| --- | --- |
+| `/veg` | `paneer` |
+| `/menu` | Buttons **Veg Items** and **Related Links** |
+| `/links` | Link **Menu page** |
+
+## Common errors
+
+### The bot says it did not understand a normal sentence
+
+With only one training phrase per intent, the bot may not recognize other wordings. Add more training phrases to the intent and train again, or test with a slash command such as `/veg`.
+
+### The bot does not answer with the new response
+
+Check that the story contains the intent followed by the response. Also check that training shows **Done** before you test.
+
+### A response changes after you edit it
+
+Edits to responses and stories need a new training run. Select **Train Bot** again and wait for **Done**.
+
+## What to do next
+
+To connect an intent to an action instead of a response, see [Connect an intent to an action in a story](/conversation-design/connect-intent-to-action/).

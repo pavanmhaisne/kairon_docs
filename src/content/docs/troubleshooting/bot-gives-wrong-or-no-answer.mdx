@@ -1,0 +1,49 @@
+---
+title: The bot gives the wrong answer, or no answer
+description: Fixes for the most common problems after you build a story, an action or a response.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 1
+related:
+  - test-and-train/train-and-test-your-bot
+  - test-and-train/run-a-training
+  - monitor/action-logs
+  - monitor/chat-history
+---
+
+Start here when the bot does not answer the way you expect. Each fix links to the guide that shows the screens.
+
+## The bot still gives the old answer after you changed something
+
+**Cause:** the bot only uses a change after you train it again.
+
+**Fix:** select **Train Bot**, then **Proceed**, and wait for the status **Done**. Then test again. See [Run a training and read its status](/test-and-train/run-a-training/).
+
+## The bot replies with nothing, or with the wrong value
+
+**Check these, in order:**
+
+1. The training status shows **Done**.
+2. The story has the intent first and the action or response after it. See [Connect an intent to an action in a story](/conversation-design/connect-intent-to-action/).
+3. The intent has at least one training phrase. See [Add an intent and training phrases](/getting-started/add-an-intent/).
+4. For an API action, **Response Text** matches the JSON the URL returns. See [Add an API action](/actions/api-action/).
+
+## Find out which action ran
+
+Open the action logs to see each action run with its name, time and status. See [Read the action logs](/monitor/action-logs/).
+
+## Check what the user typed and what the bot answered
+
+Open the chat history for the user. See [Read and download your chat history](/monitor/chat-history/).
+
+## The Razorpay action replies that it failed
+
+If the key ID and key secret are placeholders, the action cannot create a payment link and the bot replies that it failed to process the request. Enter real keys from your Razorpay account. See [Create a Razorpay action](/actions/create-a-razorpay-action/).
+
+## The email action shows an error about the SMTP URL
+
+Check the **SMTP URL** and the port in the action form. See [Create an email action](/actions/email-action/).
+
+## An action will not save, or a list is empty
+
+See [An action will not save, or a list is empty](/troubleshooting/action-wont-save/).

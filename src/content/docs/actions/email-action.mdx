@@ -1,0 +1,128 @@
+---
+title: Create an email action
+description: An email action sends an email through your SMTP server when the story reaches it, then can reply in the chat.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 20
+related:
+  - actions/email-action-connect
+  - getting-started/create-your-first-bot
+  - getting-started/add-an-intent
+  - actions/api-action
+  - conversation-design/connect-intent-to-action
+  - test-and-train/train-and-test-your-bot
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import components from '../../../assets/screens/email-action/02a-components-page.png';
+import list from '../../../assets/screens/email-action/03a-email-actions-list.png';
+import formEmpty from '../../../assets/screens/email-action/03b-email-form-empty.png';
+import smtp from '../../../assets/screens/email-action/03c-email-smtp-filled.png';
+import addresses from '../../../assets/screens/email-action/03d-email-addresses-filled.png';
+import formFilled from '../../../assets/screens/email-action/03e-email-form-filled.png';
+import saved from '../../../assets/screens/email-action/03f-email-saved.png';
+
+<Video id="email-action" />
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## What it is
+
+An email action sends an email through your own SMTP server when your bot reaches that step in a conversation. It can also reply to the user in the chat.
+
+The action holds your SMTP server details, the sender, the recipient and the reply text. This article creates the action. Part 2 connects it to an intent and a story.
+
+## When to use it
+
+Use an email action when a chat should trigger an email, for example to mail details to someone. You need an SMTP mail account. Use the settings of your own mail account.
+
+## Create the action
+
+<Steps>
+
+1. **Open Components.**
+
+   Open your bot. In the left menu, open **Create** and select **Components**. The page opens on the **Intents** tab.
+
+   <Shot src={components} alt="Components page on the Intents tab. The Create menu is open in the left menu and Components is selected." caption="Select Components in the Create menu (1)." markers={[{ n: 1, x: 9, y: 28.4 }]} />
+
+2. **Open the email actions.**
+
+   Open the **Actions** tab. Select **Email Actions** in the list of action types.
+
+   <Shot src={list} alt="Components page with the Email Actions tab open. The Email Actions list is empty and has an Add New button. Other action types are listed below it." caption="Open the Actions tab and select Email Actions (2)." markers={[{ n: 2, x: 52.2, y: 27.3 }]} />
+
+3. **Select Add New.**
+
+   An empty email action form opens. It asks for a name, the SMTP details, the sender and recipient, and a response text.
+
+   <Shot src={formEmpty} alt="Empty email action form with the fields Name, SMTP URL, SMTP Port, Subject, SMTP UserId, SMTP Password and From Email." caption="Select Add New (3). The empty form opens on the right." markers={[{ n: 3, x: 30.1, y: 50 }]} />
+
+4. **Enter the name and the SMTP server.**
+
+   Use the details of your own mail server. The values below are examples. Kairon checks that the SMTP URL is a real mail server, so use the host of your own provider.
+
+   | Field | Example value |
+   | --- | --- |
+   | Name | `check_email_action` |
+   | SMTP URL | `smtp.gmail.com` |
+   | SMTP Port | `587` |
+   | Subject | `Email Testing` |
+
+   <Shot src={smtp} alt="Email action form with the Name check_email_action, SMTP URL smtp.gmail.com, SMTP Port 587 and Subject Email Testing filled in." caption="Fill in the name (4), the SMTP URL (4), the port (4) and the subject (4)." markers={[{ n: 4, x: 60.2, y: 49.2 }, { n: 4, x: 60.2, y: 59.9 }, { n: 4, x: 50.5, y: 70.5 }, { n: 4, x: 70, y: 70.5 }]} />
+
+5. **Enter the sender and recipient.**
+
+   For **SMTP UserId**, **SMTP Password**, **From Email** and **To Email**, choose the type **Value**. Then type the value. Use your own mail account. The values in the screenshot are placeholders.
+
+   <Shot src={addresses} alt="Lower part of the email action form. The SMTP UserId, SMTP Password, From Email and To Email fields use the type Value and show placeholder values." caption="Type the user ID, password, sender and recipient values (5)." markers={[{ n: 5, x: 70, y: 42 }, { n: 5, x: 70, y: 52.8 }, { n: 5, x: 50.5, y: 74.3 }, { n: 5, x: 60.2, y: 85.3 }]} />
+
+6. **Set the response and save.**
+
+   Enter the response text `Email Action Successful`. Switch on **TLS** and **Dispatch Response**. Then select **Save**.
+
+   <Shot src={formFilled} alt="Bottom of the email action form. The Response field holds Email Action Successful, the TLS and Dispatch Response switches are on and a blue Save button is below." caption="Enter the response (6), switch on TLS (6) and Dispatch Response (6), then select Save (6)." markers={[{ n: 6, x: 60.2, y: 67.6 }, { n: 6, x: 44, y: 77 }, { n: 6, x: 69.3, y: 77 }, { n: 6, x: 44.6, y: 84.2 }]} />
+
+7. **Check the result.**
+
+   A green message appears and `check_email_action` shows in the email action list.
+
+   <Shot src={saved} alt="A green Action added message at the top of the page. The new action check_email_action is highlighted in the Email Actions list." caption="The saved action appears in the list (7)." markers={[{ n: 7, x: 30.1, y: 49.3 }]} />
+
+</Steps>
+
+:::caution
+Type the real SMTP password only into the kAIron form. Do not put it in shared documents.
+:::
+
+## Example
+
+| Field | Value |
+| --- | --- |
+| Name | `check_email_action` |
+| SMTP URL and port | `smtp.gmail.com` and `587` |
+| Subject | `Email Testing` |
+| User ID, password, from, to | Type **Value**, with your own details |
+| Response | `Email Action Successful` |
+| TLS and Dispatch Response | On |
+
+**TLS** encrypts the connection to the SMTP server. **Dispatch Response** shows the response text in the chat.
+
+## Common errors
+
+### The action does not save
+
+kAIron rejects an SMTP host that is not a valid SMTP server with an **Invalid SMTP url** message. Check the host with your mail provider.
+
+### The bot does not send the email
+
+Check the SMTP host, port, user ID and password with your mail provider. Check that TLS matches what the server expects. Some providers need an app password instead of the normal password.
+
+### The bot sends the email but says nothing
+
+Switch on **Dispatch Response** and enter a response text on the action. Then save it.
+
+## What to do next
+
+Create an intent and a story that run the action. Continue with [Connect the email action to a story](/actions/email-action-connect/).

@@ -1,0 +1,125 @@
+---
+title: Connect the Razorpay action to a story and test it
+description: Add an intent, link it to the Razorpay action in a story, train the bot and test the payment link in the chat window.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 41
+related:
+  - actions/create-a-razorpay-action
+  - getting-started/create-your-first-bot
+  - getting-started/add-an-intent
+  - actions/api-action
+  - conversation-design/connect-intent-to-action
+  - test-and-train/train-and-test-your-bot
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import intentAdded from '../../../assets/screens/razorpay-action/04a-intent-razorpay_action.png';
+import phrase from '../../../assets/screens/razorpay-action/04b-phrase-razorpay_action.png';
+import template from '../../../assets/screens/razorpay-action/05a-story-template-razorpay_action_story.png';
+import storyIntent from '../../../assets/screens/razorpay-action/05b-story-intent-razorpay_action_story.png';
+import canvas from '../../../assets/screens/razorpay-action/05c-story-canvas-razorpay_action_story.png';
+import synced from '../../../assets/screens/razorpay-action/05d-story-saved-razorpay_action_story.png';
+import trainConfirm from '../../../assets/screens/razorpay-action/06a-train-confirm.png';
+import trainStarted from '../../../assets/screens/razorpay-action/06b-training-started.png';
+import trainProgress from '../../../assets/screens/razorpay-action/06c-training-in-progress.png';
+import trainDone from '../../../assets/screens/razorpay-action/06d-training-done.png';
+import chatWindow from '../../../assets/screens/razorpay-action/07a-chat-window.png';
+import chatReply from '../../../assets/screens/razorpay-action/07b-chat-reply.png';
+
+<Video id="razorpay-connect" />
+
+## What it is
+
+This is part two. You add an intent with a training phrase, connect it to `check_razorpay_action` in a story, train the bot and test it.
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/). You also need the saved action from [Create a Razorpay action](/actions/create-a-razorpay-action/).
+
+## When to use it
+
+Use these steps after you save a Razorpay action. For more detail on each part, see [Add an intent and training phrases](/getting-started/add-an-intent/), [Connect an intent to an action in a story](/conversation-design/connect-intent-to-action/) and [Train and test your bot](/test-and-train/train-and-test-your-bot/).
+
+## Connect, train and test
+
+<Steps>
+
+1. **Add the intent and a training phrase.**
+
+   Open **Components** and the **Intents** tab. Type `razorpay_action` in the **Search or add** box and press Shift+Enter. A green **Intent added successfully!** message appears.
+
+   <Shot src={intentAdded} alt="A green Intent added successfully message. The new intent razorpay_action is at the top of the intent list, above greet and bye." caption="Type the intent name in Search or add (1)." markers={[{ n: 1, x: 26.2, y: 36.8 }]} />
+
+   Select the intent. Type this training phrase and press Shift+Enter to save it:
+
+   ```text
+   Give razorpay action link
+   ```
+
+   <Shot src={phrase} alt="A Training Example added message. The phrase Give razorpay action link is listed under Training Phrases for razorpay_action." caption="Type the phrase in the training phrase box (1)." markers={[{ n: 1, x: 60.3, y: 51.4 }]} />
+
+2. **Start a Rule story.**
+
+   Open **Conversations**. Select **Add Story** and pick the **Rule** template.
+
+   <Shot src={template} alt="The Select Story Template dialog offers Q&A, Rule, Custom and Multiflow." caption="Select Rule (2)." markers={[{ n: 2, x: 49.5, y: 40.5 }]} />
+
+3. **Add the intent to the story.**
+
+   Name the story `razorpay_action_story`. Open the **Intents** panel and search for `razorpay_action`. Select the + icon next to it.
+
+   <Shot src={storyIntent} alt="The story editor with the Intents panel open on the left. razorpay_action is typed in the search box and the matching intent is listed below it." caption="Select the + icon next to the intent (3)." markers={[{ n: 3, x: 37.3, y: 36.6 }]} />
+
+4. **Add the action to the story.**
+
+   Close the panel. Open the **Actions** panel and choose **Razorpay Action**. Select the + icon next to `check_razorpay_action`.
+
+   <Shot src={canvas} alt="The canvas shows the razorpay_action intent joined by a line to the check_razorpay_action Razorpay action." caption="Select the + icon next to the action (4). A line joins the two blocks." markers={[{ n: 4, x: 37.3, y: 42.8 }]} />
+
+5. **Select Save.**
+
+   The status next to **Save** changes to **Synced**.
+
+   <Shot src={synced} alt="The story editor after saving. A green Synced badge is at the top right and the canvas still shows the intent and the action." caption="After you save, the status shows Synced (5)." markers={[{ n: 5, x: 92.5, y: 18.2 }]} />
+
+6. **Train the bot.**
+
+   In the left menu, open **Train** and select **Training History**. Select **Train Bot** at the top right, then **Proceed**.
+
+   <Shot src={trainConfirm} alt="An Are you sure dialog warns that training can take a while. Cancel and Proceed are at the bottom right of the dialog." caption="Select Proceed (6)." markers={[{ n: 6, x: 69.4, y: 59.5 }]} />
+
+   A green **Model training started.** message appears. The **Train Bot** button in the top bar shows a countdown.
+
+   <Shot src={trainStarted} alt="A green Model training started message. Current Training Status shows Almost Done and an approximate total of 5 Minutes." caption="Training has started. The top bar shows the remaining time (6)." markers={[{ n: 6, x: 91.2, y: 4.2 }]} />
+
+7. **Wait for Done.**
+
+   The page may show a 5 minute estimate. When training finishes, the status changes to **Done**.
+
+   <Shot src={trainProgress} alt="Current Training Status shows the remaining training time and an approximate total of 5 minutes." caption="While training runs, the page shows the remaining time." />
+
+   <Shot src={trainDone} alt="The training history table has a new row with the status Done and the total training time." caption="The row shows Done when training is finished (7)." markers={[{ n: 7, x: 69.1, y: 30.9 }]} />
+
+8. **Test in the chat window.**
+
+   Select the chat icon in the top bar, then the round button at the bottom right. The chat window opens. Type `/razorpay_action` to start the story directly, and send it.
+
+   <Shot src={chatWindow} alt="The chat window at the bottom right of the page with the greeting Hello! How are you?" caption="Open the chat window with the round button (8)." markers={[{ n: 8, x: 95.4, y: 93.2 }]} />
+
+   <Shot src={chatReply} alt="The chat window after sending /razorpay_action. The bot replies I have failed to process your request." caption="Send /razorpay_action in the message box (8)." markers={[{ n: 8, x: 82.6, y: 80.3 }]} />
+
+</Steps>
+
+## Example
+
+With valid Razorpay keys, the bot replies with the payment link. In the screenshot above the keys are placeholders, so the bot replies `I have failed to process your request`. Razorpay cannot create a payment link without valid keys.
+
+## Common errors
+
+### The bot does not send a payment link
+
+Check the API key id and the key secret in your Razorpay dashboard. Check that the amount and the currency are valid.
+
+## What to do next
+
+Add the payment step to a longer conversation. See [Connect an intent to an action in a story](/conversation-design/connect-intent-to-action/). To call another web service instead, see [Add an API action](/actions/api-action/).

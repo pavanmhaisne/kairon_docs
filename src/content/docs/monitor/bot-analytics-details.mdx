@@ -1,0 +1,81 @@
+---
+title: Read the other analytics widgets
+description: Read the Fallback, Trend Analysis, User Inputs Not In Training Data, Chat Feedback Metrics and Intents Before Dropoff widgets.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 41
+related:
+  - monitor/bot-analytics
+  - monitor/chat-history
+  - getting-started/create-your-first-bot
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import fallback from '../../../assets/screens/bot-analytics/03c-widget-fallback.png';
+import trend from '../../../assets/screens/bot-analytics/03f-widget-trend-analysis.png';
+import notInTraining from '../../../assets/screens/bot-analytics/03g-widget-user-inputs-not-in-training-data.png';
+import feedback from '../../../assets/screens/bot-analytics/03h-widget-chat-feedback-metrics.png';
+import dropoff from '../../../assets/screens/bot-analytics/03i-widget-intents-before-dropoff.png';
+
+<Video id="analytics-widgets" />
+
+## What it is
+
+This is part 2 of the Bot Analytics guide. It covers the widgets lower on the dashboard.
+
+## When to use it
+
+Use these widgets to see where the bot fails and what users said that the bot did not know.
+
+You need a bot with conversations. See [Create your first bot](/getting-started/create-your-first-bot/). Open **Analytics** and select **Bot Analytics** as in [Read the Bot Analytics dashboard](/monitor/bot-analytics/).
+
+## Read the lower widgets
+
+<Steps>
+
+1. **Read Fallback.**
+
+   Scroll down to **Fallback**. It shows **Fallback Percentage** and **Fallback Count**. It also shows the **Fallback Intent Threshold** (`0.7` here) and the **Fallback Action Threshold** (`0.5` here). A **Click here** link opens the threshold settings. TODO: verify where the link goes.
+
+   <Shot src={fallback} alt="The Fallback widget. Fallback Percentage is 0%, Fallback Count is 0, Fallback Intent Threshold is 0.7 and Fallback Action Threshold is 0.5. A link reads Click here to configure thresholds." caption="Read Fallback (1). The thresholds are below the count." markers={[{ n: 1, x: 25.5, y: 42.2 }]} />
+
+2. **Read Trend Analysis.**
+
+   **Trend Analysis** shows a line chart over months. A row of buttons above the chart starts with **Successful Conversation...**, **Conversatio...**, **User Reten...**, **New ...**, **Engaged ...** and **Fallba...**. TODO: verify what the buttons do and what the full names are.
+
+   <Shot src={trend} alt="The Trend Analysis widget with a line chart. The vertical axis is Unique Users and the horizontal axis lists the months July to December. Buttons above the chart have shortened names." caption="Read Trend Analysis (2)." markers={[{ n: 2, x: 27.3, y: 42.3 }]} />
+
+3. **Read User Inputs Not In Training Data.**
+
+   This widget lists user messages that are not in the training data of the bot. When there are none, it shows **No data available!**
+
+   <Shot src={notInTraining} alt="The User Inputs Not In Training Data widget next to the Fallback widget. It shows the text No data available! and a picture." caption="Read User Inputs Not In Training Data (3)." markers={[{ n: 3, x: 62.1, y: 42.2 }]} />
+
+4. **Read Chat Feedback Metrics.**
+
+   This widget lists the feedback given with the thumbs-up and thumbs-down icons of the chat window. It shows a **Total** and the **Latest Feedbacks**.
+
+   <Shot src={feedback} alt="The Chat Feedback Metrics widget with a half ring chart and Total 1. Under Latest Feedbacks one entry reads The answer was clear with a thumbs-down icon." caption="Read Chat Feedback Metrics (4)." markers={[{ n: 4, x: 52.2, y: 56.9 }]} />
+
+5. **Read Intents Before Dropoff.**
+
+   The widget lists intents with a count. Here `opening_hours` has 4 and `store_location` has 1. TODO: verify the exact meaning of the count.
+
+   <Shot src={dropoff} alt="The Intents Before Dropoff widget with two bars. opening_hours shows 4 and store_location shows 1." caption="Read Intents Before Dropoff (5)." markers={[{ n: 5, x: 29.6, y: 56.9 }]} />
+
+</Steps>
+
+## Example
+
+A user types a message the bot does not know. Check **User Inputs Not In Training Data** and **Fallback** for it. Add the message as a training phrase. See [Add an intent and training phrases](/getting-started/add-an-intent/).
+
+## Common errors
+
+### A widget is empty
+
+The bot needs conversations first. Chat with the bot, wait a minute, and open the page again.
+
+## What to do next
+
+Look at single messages. Continue with [Read and download your chat history](/monitor/chat-history/).

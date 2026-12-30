@@ -1,0 +1,34 @@
+---
+title: Login, bot name and menu problems
+description: Fixes for a login form that ignores typing, a bot name that is taken, a menu you cannot find and a screen that looks different from the guides.
+lastUpdated: 2026-12-30
+sidebar:
+  order: 3
+related:
+  - getting-started/create-your-first-bot
+  - troubleshooting/action-wont-save
+---
+
+## The login form ignores what you type
+
+**Cause:** the login page loads a security check (reCAPTCHA) in the background. Text typed before it has loaded was ignored when the guides were recorded.
+
+**Fix:** wait a few seconds after the page opens, then type your email and password again.
+
+## "Bot already exists!" when you create a bot
+
+**Cause:** you already have a bot with that name.
+
+**Fix:** use another name, or open the existing bot from the **Chatbots** page. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## You cannot find Components or the other menu items
+
+**Cause:** inside a bot, the left menu can be collapsed to icons.
+
+**Fix:** select the **Create** icon (the pencil) to expand the menu. **Conversations**, **Components**, **Knowledge Vault**, **Custom Collection** and **Broadcast** are listed under **Create**. The **Settings** page also has an **App Navigation Type** setting with the choices **Expandable**, **Dense** and **Always Open**.
+
+## Your screens are dark, and the guides show light screens
+
+**Cause:** the account uses the **Dark** theme.
+
+**Fix:** open **Settings** from the **Chatbots** page and select **Classic** under **Theme**. The setting belongs to your account, so it applies to every bot.

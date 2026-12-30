@@ -1,0 +1,83 @@
+---
+title: Read the Bot Analytics dashboard
+description: Open the Bot Analytics dashboard and read the first widgets, from conversations to user metrics.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 40
+related:
+  - monitor/bot-analytics-details
+  - monitor/chat-history
+  - getting-started/create-your-first-bot
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import dashboard from '../../../assets/screens/bot-analytics/02a-analytics-dashboard.png';
+import conversations from '../../../assets/screens/bot-analytics/03a-widget-conversations.png';
+import topActions from '../../../assets/screens/bot-analytics/03e-widget-top-actions.png';
+import topIntents from '../../../assets/screens/bot-analytics/03d-widget-top-intents.png';
+import userMetrics from '../../../assets/screens/bot-analytics/03b-widget-user-metrics.png';
+
+<Video id="bot-analytics" />
+
+## What it is
+
+The **Bot Analytics** dashboard turns the conversations of your bot into widgets. Each widget sums up one part of how users talk to the bot.
+
+The dashboard has nine widgets: **Conversations**, **User Metrics**, **Fallback**, **Top Intents**, **Top Actions**, **Trend Analysis**, **User Inputs Not In Training Data**, **Chat Feedback Metrics** and **Intents Before Dropoff**. This article covers the first group. The next article covers the rest.
+
+## When to use it
+
+Use it to see how many users talk to your bot and which intents and actions they use most.
+
+You need a bot with conversations. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## Open the dashboard and read the first widgets
+
+<Steps>
+
+1. **Open Bot Analytics.**
+
+   In the left menu, open **Analytics** and select **Bot Analytics**. The page is a dashboard of widgets.
+
+   <Shot src={dashboard} alt="Analytics page with the widgets Conversations, Top Actions, Top Intents and User Metrics. Bot Analytics is selected under Analytics in the left menu." caption="Select Bot Analytics in the Analytics menu (1)." markers={[{ n: 1, x: 9.2, y: 43.2 }]} />
+
+2. **Read Conversations.**
+
+   A ring chart shows the share of successful conversations. In this bot it shows **Successful** 100%.
+
+   <Shot src={conversations} alt="The Conversations widget with a green ring chart. The label in the middle reads Successful 100%." caption="Read the ring chart in Conversations (2)." markers={[{ n: 2, x: 32.6, y: 47.3 }]} />
+
+3. **Read Top Actions.**
+
+   The widget lists actions with a count. Here `utter_opening_hours` has 3 and `utter_store_location` has 1.
+
+   <Shot src={topActions} alt="The Top Actions widget with two bars. utter_opening_hours shows 3 and utter_store_location shows 1." caption="Read the list in Top Actions (3)." markers={[{ n: 3, x: 49.1, y: 27.6 }]} />
+
+4. **Read Top Intents.**
+
+   The widget lists intents with a count. Here `opening_hours` has 3 and `store_location` has 1.
+
+   <Shot src={topIntents} alt="The Top Intents widget with two bars. opening_hours shows 3 and store_location shows 1." caption="Read the list in Top Intents (4)." markers={[{ n: 4, x: 79, y: 27.6 }]} />
+
+5. **Read User Metrics.**
+
+   Scroll down. **User Metrics** shows four values: **User Retention**, **New Users**, **Engaged Users** and **Avg. Conversation Steps**.
+
+   <Shot src={userMetrics} alt="The User Metrics widget with four values: User Retention 0.00%, New Users 1, Engaged Users 0 and Avg. Conversation Steps 4." caption="Read the four values in User Metrics (5)." markers={[{ n: 5, x: 26.8, y: 42.3 }]} />
+
+</Steps>
+
+## Example
+
+The dashboard above shows `utter_opening_hours` 3 times and `opening_hours` 3 times. The Conversations ring shows 100% successful.
+
+## Common errors
+
+### A widget is empty
+
+The bot needs conversations first. Chat with the bot, wait a minute, and open the page again.
+
+## What to do next
+
+Read the other widgets. Continue with [Read the other analytics widgets](/monitor/bot-analytics-details/).

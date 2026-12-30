@@ -1,0 +1,87 @@
+---
+title: "Add a Voice action"
+description: "A Voice action places a phone call through a telephony provider when the bot reaches that step in a story."
+lastUpdated: 2026-12-30
+sidebar:
+  order: 74
+related:
+  - getting-started/create-your-first-bot
+  - actions/api-action
+  - conversation-design/connect-intent-to-action
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import s02aMenuExpanded from '../../../assets/screens/voice-action/02a-menu-expanded.png';
+import s02bComponentsPage from '../../../assets/screens/voice-action/02b-components-page.png';
+import s03aActionsTab from '../../../assets/screens/voice-action/03a-actions-tab.png';
+import s03bGroupSelected from '../../../assets/screens/voice-action/03b-group-selected.png';
+import s04aProviderList from '../../../assets/screens/voice-action/04a-provider-list.png';
+import s04bNumberTypeList from '../../../assets/screens/voice-action/04b-number-type-list.png';
+import s04cFormFilled from '../../../assets/screens/voice-action/04c-form-filled.png';
+import s05aSaveRefused from '../../../assets/screens/voice-action/05a-save-refused.png';
+
+<Video id="voice-action" />
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## What it is
+
+The walkthrough creates a new bot, opens the **Voice Actions** list under **Components**, fills in the form with placeholder values and saves it. It does not connect the action to a story, and it does not call any external service.
+
+<Steps>
+
+1. **Open Components.**
+
+   The left menu is collapsed to icons. Select the **Create** icon (the pencil) to expand it, then select **Components**.
+
+   <Shot src={s02aMenuExpanded} alt="The left menu expanded after selecting the Create icon" caption="The left menu expanded after selecting the Create icon. Components is listed under Create. Select Components (1)." markers={[{ n: 1, x: 8, y: 28 }]} />
+
+   <Shot src={s02bComponentsPage} alt="The Components page" caption="The Components page. The tabs Intents, Utterances, Actions and Slots are at the top." />
+
+2. **Open Voice Actions.**
+
+   Select the **Actions** tab. In the list of action types, select **Voice Actions**, then select **Add New**.
+
+   <Shot src={s03aActionsTab} alt="The Actions tab lists every action type" caption="The Actions tab lists every action type. API Actions is open by default." />
+
+   <Shot src={s03bGroupSelected} alt="Voice Actions is selected in the list" caption="Voice Actions is selected in the list. It has an Add New button. Select Voice Actions (2)." markers={[{ n: 2, x: 13, y: 44 }]} />
+
+3. **Fill in the form.**
+
+   Type a name in the **Name** field, for example `call_customer`.
+
+   Open the **Telephony Provider** list and choose **Twilio**. The other choice is **Exotel**.
+
+   <Shot src={s04aProviderList} alt="The Telephony Provider list has two choices: Twilio and Exotel." caption="The Telephony Provider list has two choices: Twilio and Exotel. Choose Twilio (3)." markers={[{ n: 3, x: 59, y: 49 }]} />
+
+   Open the **To Phone Number** list and choose **Value**, then type a placeholder number.
+
+   <Shot src={s04bNumberTypeList} alt="The To Phone Number list has choices such as Value, Slot, Sender ID, User Message and Intent." caption="The To Phone Number list has choices such as Value, Slot, Sender ID, User Message and Intent. Choose Value (3)." markers={[{ n: 3, x: 35, y: 60 }]} />
+
+   Type the reply in **Response**.
+
+   <Shot src={s04cFormFilled} alt="The filled Voice action form" caption="The filled Voice action form. The phone number is a placeholder and nothing is called. Select Save (4)." markers={[{ n: 4, x: 36, y: 90 }]} />
+
+4. **Save the action.**
+
+   Select **Save**.
+
+   <Shot src={s05aSaveRefused} alt="A red message says Voice is not enabled for this bot" caption="A red message says Voice is not enabled for this bot. Kairon does not save the Voice action until voice is enabled for the bot." />
+
+</Steps>
+
+## Fields used
+
+| Field | Example value | What it does |
+| --- | --- | --- |
+| Name | `call_customer` | Identifies the action. |
+| Telephony Provider | Twilio | Twilio or Exotel. |
+| To Phone Number | Value | The number to call. |
+| Response | Text | What the bot says. |
+
+## Result
+
+Voice actions need voice to be enabled for the bot. Until then, Kairon refuses to save the form.
+
+**Verified in the recording.** On a bot without voice enabled, Kairon showed the message **Voice is not enabled for this bot** and did not save the action.

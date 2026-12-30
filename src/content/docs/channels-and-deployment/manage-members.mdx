@@ -1,0 +1,82 @@
+---
+title: Invite a member to your bot
+description: Invite a colleague to your bot by email and choose what they are allowed to do.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 30
+related:
+  - channels-and-deployment/create-an-integration-token
+  - getting-started/create-your-first-bot
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import members from '../../../assets/screens/manage-members/02a-members-page.png';
+import roles from '../../../assets/screens/manage-members/03a-role-list.png';
+import filled from '../../../assets/screens/manage-members/03b-invite-filled.png';
+
+<Video id="manage-members" />
+
+## What it is
+
+The **Manage Members** tab controls who can open your bot. You add a person by email address and choose a role. kAIron sends an invitation. The person is listed as **Invite not accepted** until they accept.
+
+## When to use it
+
+Use this when a colleague needs to work on your bot.
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## Invite a member
+
+<Steps>
+
+1. **Open Manage Members.**
+
+   In the left menu, open **Deploy** and select **Administration**. Open the **Manage Members** tab.
+
+   <Shot src={members} alt="The Administration page with the Manage Members tab open. An Add Member button is at the top and the Current Members list is below it." caption="Open Administration (1) and the Manage Members tab (1). The member row is blurred on purpose." markers={[{ n: 1, x: 9.6, y: 58.1 }, { n: 1, x: 30.9, y: 38.6 }]} />
+
+2. **Select Add Member.**
+
+   <Shot src={members} alt="The Manage Members tab with a blue Add Member button above the Current Members list." caption="Select Add Member (2)." markers={[{ n: 2, x: 52.1, y: 32.6 }]} />
+
+3. **Type the email and open the Role list.**
+
+   Type the email address of your colleague. This guide uses a placeholder.
+
+   ```text
+   colleague@example.com
+   ```
+
+   Then open the **Role** list. It offers **Select Role**, **Designer**, **Admin**, **Tester**, **View** and **Live Agent**.
+
+   <Shot src={roles} alt="The invitation form with the email colleague@example.com and the Role list open. The options are Select Role, Designer, Admin, Tester, View and Live Agent." caption="Type the email (3) and open the Role list (3)." markers={[{ n: 3, x: 70.8, y: 35.3 }, { n: 3, x: 59.1, y: 45.5 }]} />
+
+4. **Choose a role.**
+
+   Pick the role that fits what the person must do. TODO: verify what each role allows; the old guide does not say.
+
+   <Shot src={filled} alt="The invitation form with the email colleague@example.com and the Role field set to Live Agent. Cancel and Save buttons are on the right." caption="Choose a role (4)." markers={[{ n: 4, x: 59.1, y: 45.5 }]} />
+
+5. **Select Save.**
+
+   kAIron sends an invitation email to the address.
+
+   <Shot src={filled} alt="The same invitation form. The blue Save button is at the right, below the Role field." caption="Select Save (5) to send the invitation." markers={[{ n: 5, x: 90.7, y: 53.1 }]} />
+
+</Steps>
+
+## Example
+
+Invite `colleague@example.com` with the role of your choice. The person is listed as **Invite not accepted** until they accept.
+
+## Common errors
+
+### My colleague does not see the bot
+
+They must accept the invitation first. Until then the status is **Invite not accepted**.
+
+## What to do next
+
+Create a token for an outside system. Continue with [Create and revoke an integration token](/channels-and-deployment/create-an-integration-token/).

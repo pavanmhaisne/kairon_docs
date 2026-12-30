@@ -1,0 +1,89 @@
+---
+title: "Add a Reset Slot action"
+description: "A Reset Slot action changes the value of one or more slots when the bot reaches that step in a story."
+lastUpdated: 2026-12-30
+sidebar:
+  order: 70
+related:
+  - getting-started/create-your-first-bot
+  - actions/api-action
+  - conversation-design/connect-intent-to-action
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import s02aMenuExpanded from '../../../assets/screens/reset-slot-action/02a-menu-expanded.png';
+import s02bComponentsPage from '../../../assets/screens/reset-slot-action/02b-components-page.png';
+import s03aActionsTab from '../../../assets/screens/reset-slot-action/03a-actions-tab.png';
+import s03bGroupSelected from '../../../assets/screens/reset-slot-action/03b-group-selected.png';
+import s04aAddSlotRow from '../../../assets/screens/reset-slot-action/04a-add-slot-row.png';
+import s04bSlotList from '../../../assets/screens/reset-slot-action/04b-slot-list.png';
+import s04cTypeList from '../../../assets/screens/reset-slot-action/04c-type-list.png';
+import s04dFormFilled from '../../../assets/screens/reset-slot-action/04d-form-filled.png';
+import s05aSaved from '../../../assets/screens/reset-slot-action/05a-saved.png';
+
+<Video id="reset-slot-action" />
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## What it is
+
+A **Reset Slot action** holds a list of slots and what to do with each one: **Reset Value** or **Set Value**. The walkthrough creates a new bot, opens the **Reset Slot Actions** list under **Components**, fills in the form and saves it. It does not connect the action to a story.
+
+<Steps>
+
+1. **Open Components.**
+
+   The left menu is collapsed to icons. Select the **Create** icon (the pencil) to expand it, then select **Components**.
+
+   <Shot src={s02aMenuExpanded} alt="The left menu expanded after selecting the Create icon" caption="The left menu expanded after selecting the Create icon. Components is listed under Create. Select Components (1)." markers={[{ n: 1, x: 8, y: 28 }]} />
+
+   <Shot src={s02bComponentsPage} alt="The Components page" caption="The Components page. The tabs Intents, Utterances, Actions and Slots are at the top." />
+
+2. **Open Reset Slot Actions.**
+
+   Select the **Actions** tab. In the list of action types, select **Reset Slot Actions**, then select **Add New**.
+
+   <Shot src={s03aActionsTab} alt="The Actions tab lists every action type" caption="The Actions tab lists every action type. API Actions is open by default." />
+
+   <Shot src={s03bGroupSelected} alt="Reset Slot Actions is selected in the list" caption="Reset Slot Actions is selected in the list. It has an Add New button. Select Reset Slot Actions (2)." markers={[{ n: 2, x: 13, y: 44 }]} />
+
+3. **Fill in the form.**
+
+   Type a name in the **Name** field, for example `reset_order_slot`.
+
+   Select **Add Slot**. A row appears with two lists, **Slot** and **Type of action**.
+
+   <Shot src={s04aAddSlotRow} alt="After Add Slot, a row appears with a Slot list and a Type of action list" caption="After Add Slot, a row appears with a Slot list and a Type of action list. Both are required. Select Add Slot (3)." markers={[{ n: 3, x: 40, y: 58.5 }]} />
+
+   Open the **Slot** list and choose the slot to change, for example `order`.
+
+   <Shot src={s04bSlotList} alt="The Slot list shows every slot of the bot, such as bot, kairon_action_response, order and payment." caption="The Slot list shows every slot of the bot, such as bot, kairon_action_response, order and payment. Choose order (3)." markers={[{ n: 3, x: 38, y: 29 }]} />
+
+   Open the **Type of action** list and choose **Reset Value**. The other choice is **Set Value**.
+
+   <Shot src={s04cTypeList} alt="The Type of action list has two choices: Reset Value and Set Value." caption="The Type of action list has two choices: Reset Value and Set Value. Choose Reset Value (3)." markers={[{ n: 3, x: 53, y: 72 }]} />
+
+   <Shot src={s04dFormFilled} alt="The form now has the name reset_order_slot, the slot order and the type Reset Value." caption="The form now has the name reset_order_slot, the slot order and the type Reset Value. Select Save (4)." markers={[{ n: 4, x: 36, y: 81 }]} />
+
+4. **Save the action.**
+
+   Select **Save**.
+
+   <Shot src={s05aSaved} alt="A green message confirms the action was saved and reset_order_slot shows in the Reset Slot action list." caption="A green message confirms the action was saved and reset_order_slot shows in the Reset Slot action list." />
+
+</Steps>
+
+## Fields used
+
+| Field | Example value | What it does |
+| --- | --- | --- |
+| Name | `reset_order_slot` | Identifies the action. Pick this name when you add the action to a story. |
+| Slot | `order` | The slot the action changes. The list shows every slot of the bot. |
+| Type of action | Reset Value | Clears the slot value. The other choice, Set Value, sets it. |
+
+## Result
+
+After you save, the action `reset_order_slot` is listed under Reset Slot Actions and can be added to a story.
+
+**Verified in the recording.** The action saved and showed in the list.

@@ -1,0 +1,98 @@
+---
+title: Delete the story, the response and the intent
+description: Remove a feature from the bot by deleting its story first, then its response, then its intent.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 42
+related:
+  - test-and-train/build-a-feature-to-delete
+  - test-and-train/train-and-test-before-delete
+  - test-and-train/retrain-and-confirm
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import storyCard from '../../../assets/screens/lifecycle/05a-story-card.png';
+import storyConfirm from '../../../assets/screens/lifecycle/05b-story-confirm.png';
+import storyDeleted from '../../../assets/screens/lifecycle/05c-story-deleted.png';
+import components from '../../../assets/screens/lifecycle/06a-components-page.png';
+import uttConfirm from '../../../assets/screens/lifecycle/06b-utterance-deleted-confirm.png';
+import uttDeleted from '../../../assets/screens/lifecycle/06c-utterance-deleted.png';
+import intentConfirm from '../../../assets/screens/lifecycle/06d-intent-deleted-confirm.png';
+import intentDeleted from '../../../assets/screens/lifecycle/06e-intent-deleted.png';
+
+<Video id="delete-feature" />
+
+You need a bot with the `opening_hours` feature. See [Build a small feature to test the delete flow](/test-and-train/build-a-feature-to-delete/).
+
+## What it is
+
+A feature is an intent, a response and a story. To remove it, delete all three. Delete the story first. Then nothing still uses the response and the intent.
+
+## When to use it
+
+Use this when a feature is no longer needed. Deleting does not change the bot at once. The bot forgets the feature only after the next training. That is the last part of this series.
+
+## Delete the three parts
+
+<Steps>
+
+1. **Open Conversations.**
+
+   In the left menu, open **Create** and select **Conversations**. Find the story card `hours_story`.
+
+2. **Select the delete icon.**
+
+   Point at the story card. A red delete icon appears. Select it.
+
+   <Shot src={storyCard} alt="Conversations page with story cards ask the user to rephrase, bye, greet and hours_story. The hours_story card shows a red delete icon at its top right." caption="Open Conversations (1), then select the delete icon on hours_story (2)." markers={[{ n: 1, x: 9.5, y: 23 }, { n: 2, x: 76, y: 39.6 }]} />
+
+3. **Confirm with Proceed.**
+
+   A dialog asks before the story is deleted. Select **Proceed**. A green message confirms the deletion and the card is gone from the list.
+
+   <Shot src={storyConfirm} alt="Are you sure dialog saying this STORY will be deleted permanently. Cancel and Proceed are at the bottom right." caption="Select Proceed (3)." markers={[{ n: 3, x: 69.4, y: 56.8 }]} />
+
+   <Shot src={storyDeleted} alt="Conversations page with a green Flow deleted successfully message. The hours_story card is gone from the list." caption="The story card is gone." />
+
+4. **Open Components and the Utterances tab.**
+
+   In the left menu, open **Create**, then select **Components**. Open the **Utterances** tab.
+
+   <Shot src={components} alt="Components page on the Utterances tab with utter_opening_hours selected in the list." caption="Open the Utterances tab (4)." markers={[{ n: 4, x: 39.9, y: 27.4 }]} />
+
+5. **Delete the response.**
+
+   Point at `utter_opening_hours`, select its delete icon and confirm with **Proceed**. TODO: verify where the delete icon appears, it is not visible in the screenshots. A green **Utterance removed!** message appears.
+
+   <Shot src={uttConfirm} alt="Are you sure dialog saying the utterance will be deleted permanently. Cancel and Proceed are at the bottom right." caption="Select Proceed (5)." markers={[{ n: 5, x: 69.4, y: 56.8 }]} />
+
+   <Shot src={uttDeleted} alt="Components page on the Utterances tab with a green Utterance removed message. The Responses panel is empty." caption="The response is removed." />
+
+6. **Delete the intent.**
+
+   Open the **Intents** tab. Point at `opening_hours`, select its delete icon and confirm with **Proceed**. TODO: verify where the delete icon appears. A green **Intent deleted!** message appears.
+
+   <Shot src={intentConfirm} alt="Are you sure dialog saying the intent will be deleted permanently. Cancel and Proceed are at the bottom right." caption="Select Proceed (6)." markers={[{ n: 6, x: 69.4, y: 56.8 }]} />
+
+   <Shot src={intentDeleted} alt="Components page on the Intents tab with a green Intent deleted message. The Training Phrases panel is empty." caption="The intent is deleted." />
+
+</Steps>
+
+:::note
+Delete the story first, then the response, then the intent. This way nothing still uses the response and the intent.
+:::
+
+## Example
+
+After these steps, the bot has no `hours_story`, no `utter_opening_hours` and no `opening_hours`. The chat window still answers the question, because it uses the last trained model.
+
+## Common errors
+
+### The bot still answers after I deleted the story
+
+Train the bot again. The chat window uses the last trained model.
+
+## What to do next
+
+Continue with [Train again and confirm the bot forgot the feature](/test-and-train/retrain-and-confirm/).

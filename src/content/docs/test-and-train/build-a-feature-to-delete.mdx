@@ -1,0 +1,130 @@
+---
+title: Build a small feature to test the delete flow
+description: Create an intent, a response and a story so you can train the bot, delete the parts and see the bot forget them.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 40
+related:
+  - test-and-train/train-and-test-before-delete
+  - test-and-train/delete-a-feature
+  - test-and-train/retrain-and-confirm
+  - getting-started/create-your-first-bot
+  - getting-started/add-an-intent
+  - conversation-design/connect-intent-to-action
+  - test-and-train/train-and-test-your-bot
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import components from '../../../assets/screens/lifecycle/02a-components-page.png';
+import phrases from '../../../assets/screens/train-bot/03b-phrase-opening_hours.png';
+import utterance from '../../../assets/screens/train-bot/04a-text-saved.png';
+import template from '../../../assets/screens/lifecycle/02b-story-template-hours_story.png';
+import storyIntent from '../../../assets/screens/lifecycle/02c-story-intent-hours_story.png';
+import canvas from '../../../assets/screens/lifecycle/02d-story-canvas-hours_story.png';
+import saved from '../../../assets/screens/lifecycle/02e-story-saved-hours_story.png';
+
+<Video id="lifecycle" />
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## What it is
+
+A feature in kAIron is made of three parts: an intent, a response and a story. This guide is the first of four. In it you build a small feature, `opening_hours`. In the next parts you train and test it, delete it, and train again to check that the bot goes back to how it was.
+
+## When to use it
+
+Use this flow when you want to remove a feature for good, or when you want to see how deleting and training work together. Build the feature in a test bot, not in a bot you share.
+
+## Build the feature
+
+<Steps>
+
+1. **Open Components.**
+
+   In the left menu, open **Create** and select **Components**. The page opens on the **Intents** tab.
+
+2. **Add the intent.**
+
+   On the **Intents** tab, type `opening_hours` in the **Search or add** box and press Shift+Enter.
+
+   <Shot src={components} alt="Components page on the Intents tab. The left menu has Create expanded and Components selected. The Search or add box is empty and the intents greet and bye are listed." caption="Select Components (1). Type the intent name in Search or add (2)." markers={[{ n: 1, x: 8.9, y: 28.4 }, { n: 2, x: 29.3, y: 36.9 }]} />
+
+3. **Add training phrases.**
+
+   Select the intent. Type each phrase and press Shift+Enter to save it. The bot learns what the intent means from these examples. Add at least 10 to 15 phrases that say the same thing in different words. This guide uses 12:
+
+   ```text
+   what are your opening hours
+   when are you open
+   what time do you open
+   when do you close
+   tell me your working hours
+   are you open today
+   what are the store timings
+   what time do you close
+   show me your business hours
+   what are your timings
+   until what time are you open
+   give me the opening times
+   ```
+
+   <Shot src={phrases} alt="Training Phrases list of opening_hours with an empty box that says Enter new training phrase. A green Training Example added message is at the top and the intent count shows 12." caption="Type each phrase in the box (3). The count next to the intent shows 12." markers={[{ n: 3, x: 60.2, y: 51.4 }]} />
+
+   For more detail, see [Add an intent and training phrases](/getting-started/add-an-intent/).
+
+4. **Add the response.**
+
+   Open the **Utterances** tab. Type `opening_hours` in the **Search or add** box and press Shift+Enter. kAIron adds a prefix, so the response is named `utter_opening_hours`. Select it. Type the text and press Shift+Enter to save it:
+
+   ```text
+   We are open from 9 am to 6 pm
+   ```
+
+   <Shot src={utterance} alt="Components page on the Utterances tab. The list shows utter_opening_hours, utter_greet, utter_bye, utter_default and utter_please_rephrase. A green Response added message is at the top. The saved response We are open from 9 am to 6 pm is shown under the Enter new response box." caption="Open the Utterances tab (4). A Response added message confirms the save and the response shows under the editor." markers={[{ n: 4, x: 39.9, y: 27.4 }]} />
+
+5. **Add a story with the Rule template.**
+
+   Select **Add Story**. The **Select Story Template** dialog offers **Q&A**, **Rule**, **Custom** and **Multiflow**. Select **Rule**.
+
+   <Shot src={template} alt="Select Story Template dialog with four options: Q&A, Rule, Custom and Multiflow." caption="Select Rule (5)." markers={[{ n: 5, x: 49.5, y: 40.5 }]} />
+
+6. **Name the story and add the intent.**
+
+   Name the story `hours_story`. Open the **Intents** panel, search for `opening_hours` and select the + icon next to it.
+
+   <Shot src={storyIntent} alt="Story editor for hours_story with the Intents panel open on the left. opening_hours is typed in the search box and the matching intent is listed below." caption="Search for the intent and select the + icon (6)." markers={[{ n: 6, x: 37.3, y: 36.6 }]} />
+
+7. **Add the response.**
+
+   Close the panel. Open the **Utterances** panel, search for `utter_opening_hours` and select the + icon next to it. The canvas shows the intent connected to the response by a line.
+
+   <Shot src={canvas} alt="Story canvas with the opening_hours intent connected by a line to the utter_opening_hours utterance. The Components panel is open on the left and a Draft Saved label is next to Save." caption="The intent and the response are connected (7)." markers={[{ n: 7, x: 82.8, y: 45.9 }]} />
+
+8. **Select Save.**
+
+   After you save, the status next to **Save** changes to **Synced**.
+
+   <Shot src={saved} alt="Story editor for hours_story. The intent opening_hours is connected to utter_opening_hours and a green Synced label is shown at the top right." caption="Select Save. The status changes to Synced (8)." markers={[{ n: 8, x: 92.6, y: 18.2 }]} />
+
+</Steps>
+
+## Example
+
+You now have the intent `opening_hours` with 12 phrases, the response `utter_opening_hours` and the story `hours_story`. The story connects the intent to the response.
+
+| Part | Name |
+| --- | --- |
+| Intent | `opening_hours` |
+| Response | `utter_opening_hours` |
+| Story | `hours_story` |
+
+## Common errors
+
+### The bot does not know the new question yet
+
+A new feature only works after training. Train the bot in the next part.
+
+## What to do next
+
+Continue with [Train the bot and test the feature](/test-and-train/train-and-test-before-delete/).

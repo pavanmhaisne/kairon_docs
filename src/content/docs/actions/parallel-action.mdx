@@ -1,0 +1,143 @@
+---
+title: "Add a Parallel action"
+description: "A Parallel action runs several actions at the same time when the bot reaches that step in a story."
+lastUpdated: 2026-12-30
+sidebar:
+  order: 79
+related:
+  - getting-started/create-your-first-bot
+  - actions/api-action
+  - conversation-design/connect-intent-to-action
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import s02aMenuExpanded from '../../../assets/screens/parallel-action/02a-menu-expanded.png';
+import s02bComponentsPage from '../../../assets/screens/parallel-action/02b-components-page.png';
+import s03aActionsTab from '../../../assets/screens/parallel-action/03a-actions-tab.png';
+import s03bGroupSelected from '../../../assets/screens/parallel-action/03b-group-selected.png';
+import s03cPyscriptFilled from '../../../assets/screens/parallel-action/03c-pyscript-filled.png';
+import s03dSaved from '../../../assets/screens/parallel-action/03d-saved.png';
+import s03ePyscriptFilled from '../../../assets/screens/parallel-action/03e-pyscript-filled.png';
+import s03fSaved from '../../../assets/screens/parallel-action/03f-saved.png';
+import s03gPyscriptFilled from '../../../assets/screens/parallel-action/03g-pyscript-filled.png';
+import s03hSaved from '../../../assets/screens/parallel-action/03h-saved.png';
+import s04aActionsTab from '../../../assets/screens/parallel-action/04a-actions-tab.png';
+import s04bGroupSelected from '../../../assets/screens/parallel-action/04b-group-selected.png';
+import s05aActionsList from '../../../assets/screens/parallel-action/05a-actions-list.png';
+import s05bFormFilled from '../../../assets/screens/parallel-action/05b-form-filled.png';
+import s06aSaved from '../../../assets/screens/parallel-action/06a-saved.png';
+
+<Video id="parallel-action" />
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## What it is
+
+The walkthrough creates a new bot, opens the **Parallel Actions** list under **Components**, fills in the form with placeholder values and saves it. It does not connect the action to a story, and it does not call any external service.
+
+<Steps>
+
+1. **Open Components.**
+
+   The left menu is collapsed to icons. Select the **Create** icon (the pencil) to expand it, then select **Components**.
+
+   <Shot src={s02aMenuExpanded} alt="The left menu expanded after selecting the Create icon" caption="The left menu expanded after selecting the Create icon. Components is listed under Create. Select Components (1)." markers={[{ n: 1, x: 8, y: 28 }]} />
+
+   <Shot src={s02bComponentsPage} alt="The Components page" caption="The Components page. The tabs Intents, Utterances, Actions and Slots are at the top." />
+
+2. **Create three Pyscript actions to run.**
+
+   A Parallel action runs several actions together, so first create three small Pyscript actions. Then reload the page so the bot lists them.
+
+   Select the **Actions** tab. In the list of action types, select **Pyscript Actions**, then select **Add New**.
+
+   <Shot src={s03aActionsTab} alt="The Actions tab lists every action type" caption="The Actions tab lists every action type. API Actions is open by default." />
+
+   <Shot src={s03bGroupSelected} alt="Pyscript Actions is selected in the list" caption="Pyscript Actions is selected in the list. It has an Add New button. Select Pyscript Actions (2)." markers={[{ n: 2, x: 13, y: 44 }]} />
+
+   Type the name `greet_script` in the action name field.
+
+   Click in the code editor and type one line of Python. Kairon sends the value of `bot_response` to the user.
+
+   ```
+   bot_response='Hello'
+   ```
+
+   <Shot src={s03cPyscriptFilled} alt="The Pyscript form with the name greet_script and the one-line script bot_response='Hello'." caption="The Pyscript form with the name greet_script and the one-line script bot_response='Hello'." />
+
+   Select **Save**.
+
+   <Shot src={s03dSaved} alt="A green message confirms the action was saved and greet_script shows in the Pyscript action list." caption="A green message confirms the action was saved and greet_script shows in the Pyscript action list." />
+
+   Select **Add New** to open an empty Pyscript form.
+
+   Type the name `offer_script` in the action name field.
+
+   Click in the code editor and type one line of Python. Kairon sends the value of `bot_response` to the user.
+
+   ```
+   bot_response='Today we have a special'
+   ```
+
+   <Shot src={s03ePyscriptFilled} alt="The Pyscript form with the name offer_script and the one-line script bot_response='Today we have a special'." caption="The Pyscript form with the name offer_script and the one-line script bot_response='Today we have a special'." />
+
+   Select **Save**.
+
+   <Shot src={s03fSaved} alt="A green message confirms the action was saved and offer_script shows in the Pyscript action list." caption="A green message confirms the action was saved and offer_script shows in the Pyscript action list." />
+
+   Select **Add New** to open an empty Pyscript form.
+
+   Type the name `thanks_script` in the action name field.
+
+   Click in the code editor and type one line of Python. Kairon sends the value of `bot_response` to the user.
+
+   ```
+   bot_response='Thank you'
+   ```
+
+   <Shot src={s03gPyscriptFilled} alt="The Pyscript form with the name thanks_script and the one-line script bot_response='Thank you'." caption="The Pyscript form with the name thanks_script and the one-line script bot_response='Thank you'." />
+
+   Select **Save**.
+
+   <Shot src={s03hSaved} alt="A green message confirms the action was saved and thanks_script shows in the Pyscript action list." caption="A green message confirms the action was saved and thanks_script shows in the Pyscript action list." />
+
+3. **Open Parallel Actions.**
+
+   Select the **Actions** tab. In the list of action types, select **Parallel Actions**, then select **Add New**.
+
+   <Shot src={s04aActionsTab} alt="The Actions tab lists every action type" caption="The Actions tab lists every action type. API Actions is open by default." />
+
+   <Shot src={s04bGroupSelected} alt="Parallel Actions is selected in the list" caption="Parallel Actions is selected in the list. It has an Add New button. Select Parallel Actions (3)." markers={[{ n: 3, x: 13, y: 84 }]} />
+
+4. **Fill in the form.**
+
+   Type a name in the **Name** field, for example `run_together`.
+
+   Open the **Actions** list and choose the three actions to run together: `greet_script`, `offer_script` and `thanks_script`.
+
+   <Shot src={s05aActionsList} alt="The Actions list shows the three Pyscript actions" caption="The Actions list shows the three Pyscript actions. You can choose more than one. Choose greet_script (4)." markers={[{ n: 4, x: 37, y: 63 }]} />
+
+   <Shot src={s05bFormFilled} alt="The form with the name run_together and the three actions greet_script, offer_script and thanks_script selected." caption="The form with the name run_together and the three actions greet_script, offer_script and thanks_script selected. Select Save (5)." markers={[{ n: 5, x: 35, y: 90 }]} />
+
+5. **Save the action.**
+
+   Select **Save**.
+
+   <Shot src={s06aSaved} alt="A green message confirms the action was saved and run_together shows in the Parallel action list." caption="A green message confirms the action was saved and run_together shows in the Parallel action list." />
+
+</Steps>
+
+## Fields used
+
+| Field | Example value | What it does |
+| --- | --- | --- |
+| Name | `run_together` | Identifies the action. |
+| Actions | `greet_script`, `offer_script`, `thanks_script` | The actions to run together. Choose two or more. |
+| Response Text | Optional | What the bot says. |
+
+## Result
+
+After you save, the action is listed in the action list and can be added to a story.
+
+**Verified in the recording.** The form saved and the action showed in the list. The values are placeholders, so the action does not reach an external service.

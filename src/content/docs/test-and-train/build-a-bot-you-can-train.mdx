@@ -1,0 +1,127 @@
+---
+title: Build a small bot you can train
+description: Create one intent, one response and one story, so the bot has something to learn before you train it.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 10
+related:
+  - test-and-train/run-a-training
+  - test-and-train/test-in-the-chat-window
+  - getting-started/create-your-first-bot
+  - getting-started/add-an-intent
+  - conversation-design/connect-intent-to-action
+  - test-and-train/train-and-test-your-bot
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import components from '../../../assets/screens/train-bot/02a-components-page.png';
+import intentAdded from '../../../assets/screens/train-bot/03a-intent-opening_hours.png';
+import phrases from '../../../assets/screens/train-bot/03b-phrase-opening_hours.png';
+import response from '../../../assets/screens/train-bot/04a-text-saved.png';
+import template from '../../../assets/screens/train-bot/05a-story-template-hours_story.png';
+import storyIntent from '../../../assets/screens/train-bot/05b-story-intent-hours_story.png';
+import canvas from '../../../assets/screens/train-bot/05c-story-canvas-hours_story.png';
+import synced from '../../../assets/screens/train-bot/05d-story-saved-hours_story.png';
+
+<Video id="train-bot" />
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## What it is
+
+kAIron only answers with what the last training run learned. This article builds the smallest bot that can be trained: **an intent** with training phrases, **a response**, and **a story** that connects them. The next article trains it.
+
+## When to use it
+
+Use this article when you want to see every piece that training needs, in one place. For a shorter path, see [Add an intent and training phrases](/getting-started/add-an-intent/) and [Connect an intent to an action in a story](/conversation-design/connect-intent-to-action/).
+
+## Build the bot
+
+<Steps>
+
+1. **Open Components.**
+
+   In the left menu, open **Create**, then select **Components**. The page opens on the **Intents** tab.
+
+   <Shot src={components} alt="Components page on the Intents tab. Components is selected in the Create menu and the list shows the intents greet and bye." caption="Select Components in the Create menu (1)." markers={[{ n: 1, x: 9, y: 28.4 }]} />
+
+2. **Add the intent.**
+
+   On the **Intents** tab, type `opening_hours` in the **Search or add** box. Press Shift+Enter to add it.
+
+   <Shot src={intentAdded} alt="Components page with a green Intent added successfully message. The intent opening_hours is now at the top of the intent list." caption="Type the name in Search or add (2). The new intent shows in the list." markers={[{ n: 2, x: 30.1, y: 36.8 }]} />
+
+3. **Add 12 training phrases.**
+
+   Select the intent. The bot learns what an intent means from these examples. Add at least 10 to 15 phrases that say the same thing in different words. Type each phrase and press Shift+Enter to save it. This example uses 12:
+
+   ```text
+   what are your opening hours
+   when are you open
+   what time do you open
+   when do you close
+   tell me your working hours
+   are you open today
+   what are the store timings
+   what time do you close
+   show me your business hours
+   what are your timings
+   until what time are you open
+   give me the opening times
+   ```
+
+   <Shot src={phrases} alt="Training Phrases list of opening_hours with an empty box that says Enter new training phrase. A green Training Example added message is at the top and the intent count shows 12." caption="Type each phrase in the box (3). The count next to the intent shows 12." markers={[{ n: 3, x: 60.2, y: 51.4 }]} />
+
+4. **Create the response.**
+
+   Open the **Utterances** tab. Type `opening_hours` in the **Search or add** box and press Shift+Enter. kAIron adds a prefix, so the response is named `utter_opening_hours`. Select it. Type this text in the editor and press Shift+Enter:
+
+   ```text
+   We are open from 9 am to 6 pm
+   ```
+
+   <Shot src={response} alt="Utterances tab with utter_opening_hours selected. A green Response added message is at the top and the text We are open from 9 am to 6 pm is listed under the editor." caption="Open the Utterances tab (4). The saved text shows under the editor." markers={[{ n: 4, x: 39.9, y: 27.4 }]} />
+
+5. **Start a story.**
+
+   Go to **Conversations** and select **Add Story**. Pick the **Rule** template.
+
+   <Shot src={template} alt="Select Story Template dialog with four options: Q&A, Rule, Custom and Multiflow." caption="Select the Rule template (5)." markers={[{ n: 5, x: 49.5, y: 40.5 }]} />
+
+6. **Add the intent to the story.**
+
+   Name the story `hours_story`. Open the **Intents** panel, search for `opening_hours` and select the + icon next to it.
+
+   <Shot src={storyIntent} alt="Story editor for hours_story with the Intents panel open on the left. opening_hours is typed in the search box and listed below it." caption="Search for the intent (6) and add it." markers={[{ n: 6, x: 29.1, y: 36.6 }]} />
+
+7. **Add the response and connect it.**
+
+   Close the panel. Open the **Utterances** panel, search for `utter_opening_hours` and select the + icon next to it. A line joins the intent to the response.
+
+   <Shot src={canvas} alt="Canvas with the opening_hours intent connected by a line to the utter_opening_hours utterance. The status next to Save reads Draft Saved." caption="The response (7) is joined to the intent by a line." markers={[{ n: 7, x: 82.8, y: 45.9 }]} />
+
+8. **Save the story.**
+
+   Select **Save**. The status next to it changes to **Synced**.
+
+   <Shot src={synced} alt="Story canvas with the same two blocks. The status next to Save reads Synced in green." caption="Select Save (8). Wait for Synced." markers={[{ n: 8, x: 93.5, y: 18.2 }]} />
+
+</Steps>
+
+## Example
+
+| Part | Name | Value |
+| --- | --- | --- |
+| Intent | `opening_hours` | 12 training phrases |
+| Response | `utter_opening_hours` | `We are open from 9 am to 6 pm` |
+| Story | `hours_story` | Connects the intent to the response |
+
+## Common errors
+
+- **The bot does not know my new story.** Train again. The chat window only uses the model of the last finished training run.
+- **The bot does not recognize the intent.** Add at least 10 to 15 training phrases with different wording.
+
+## What to do next
+
+Continue with [Run a training and read its status](/test-and-train/run-a-training/).

@@ -1,0 +1,86 @@
+---
+title: Test every story in the chat window
+description: Send one question per story and check that each reply matches the response you set up.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 20
+related:
+  - test-and-train/run-a-training
+  - test-and-train/rate-bot-replies
+  - getting-started/create-your-first-bot
+  - getting-started/add-an-intent
+  - conversation-design/connect-intent-to-action
+  - test-and-train/train-and-test-your-bot
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import chat from '../../../assets/screens/chat-testing/03a-chat-window.png';
+import hours from '../../../assets/screens/chat-testing/03b-chat-hours.png';
+import location from '../../../assets/screens/chat-testing/03c-chat-location.png';
+
+<Video id="chat-testing" />
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/). The bot must be trained. See [Train your bot and test it](/test-and-train/train-and-test-your-bot/).
+
+## What it is
+
+The chat window talks to the last trained version of your bot. This article starts from a trained bot with two stories, opening hours and store location. You send one question per story and check each reply.
+
+## When to use it
+
+Use it after every training run, before you deploy the bot.
+
+## Check each story
+
+<Steps>
+
+1. **Open the chat window.**
+
+   Open your bot. Select the chat icon in the top bar, then the round button at the bottom right. The window shows the greeting **Hello! How are you?**.
+
+   <Shot src={chat} alt="Chat window at the bottom right of the Conversations page, titled kairon, Customer Support Bot, with the greeting Hello! How are you?." caption="The chat window is open (1)." markers={[{ n: 1, x: 80.9, y: 25 }]} />
+
+2. **Ask the first question.**
+
+   Type this question and press Enter:
+
+   ```text
+   what are your opening hours
+   ```
+
+   <Shot src={hours} alt="Chat window with your question what are your opening hours and the bot reply We are open from 9 am to 6 pm." caption="Your question is sent (2). Check the reply under it." markers={[{ n: 2, x: 89.4, y: 52 }]} />
+
+3. **Ask the second question.**
+
+   Type this question and press Enter:
+
+   ```text
+   where are you located
+   ```
+
+   <Shot src={location} alt="Chat window that now holds both questions. The last reply is We are at 12 Main Street." caption="The second question is sent (3)." markers={[{ n: 3, x: 91, y: 56.8 }]} />
+
+4. **Compare each reply with its response.**
+
+   Each question must get the reply of its own story. Use sentences close to the training phrases of each intent.
+
+   <Shot src={location} alt="Chat window scrolled to show the first reply, We are open from 9 am to 6 pm, and the second reply, We are at 12 Main Street." caption="Check the first reply (4), then the second." markers={[{ n: 4, x: 81, y: 41.2 }]} />
+
+</Steps>
+
+## Example
+
+| You send | The bot replies |
+| --- | --- |
+| `what are your opening hours` | `We are open from 9 am to 6 pm` |
+| `where are you located` | `We are at 12 Main Street` |
+
+## Common errors
+
+- **The bot gives a wrong or empty reply.** Add more training phrases to the intent, at least 10 to 15 with different wording, and train again.
+- **My new story does not answer.** Train the bot again. The chat window only knows the last finished training.
+
+## What to do next
+
+Mark the replies that need work. See [Rate a bot reply](/test-and-train/rate-bot-replies/).

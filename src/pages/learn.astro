@@ -1,0 +1,101 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import LandingNav from '../components/LandingNav.astro';
+import { getCollection } from 'astro:content';
+import { categories, firstBotPath } from '../data/site';
+import { videos } from '../data/videos';
+
+const docs = await getCollection('docs');
+const byId = new Map(docs.map((d) => [d.id, d]));
+const catOf = (id: string) => id.split('/')[0];
+const catLabel = (id: string) => categories.find((c) => c.id === catOf(id))?.label ?? '';
+const lengthOf = (id: string) => videos.find((v) => v.article === id)?.length;
+const slugs = firstBotPath.map((s) => s.slug);
+
+const steps = firstBotPath.map((s, i) => ({ ...s, n: i + 1, desc: byId.get(s.slug)?.data.description ?? '', len: lengthOf(s.slug), cat: catOf(s.slug) }));
+
+// "After your first bot": one next step per goal. Every link is an existing article.
+const next = [
+	{ goal: 'Ask the user questions', slug: 'conversation-design/slots', hint: 'A four-part series on slots and forms.' },
+	{ goal: 'Call a service or run code', slug: 'actions/pyscript-action' },
+	{ goal: 'Answer from your own data', slug: 'knowledge-and-ai/upload-a-collection' },
+	{ goal: 'Put the bot on your website', slug: 'channels-and-deployment/deploy-the-chat-widget' },
+	{ goal: 'See how the bot is doing', slug: 'monitor/chat-history' },
+	{ goal: 'Fix a wrong or missing answer', slug: 'troubleshooting/bot-gives-wrong-or-no-answer' },
+].map((x) => ({ ...x, title: byId.get(x.slug)?.data.title ?? x.slug, desc: x.hint ?? byId.get(x.slug)?.data.description ?? '', cat: catOf(x.slug), catLabel: catLabel(x.slug), icon: categories.find((c) => c.id === catOf(x.slug))?.icon ?? '' }));
+---
+<StarlightPage frontmatter={{ title: 'Learn kAIron', description: 'Build your first chatbot in five guided steps, then choose what to learn next.', template: 'splash' }}>
+	<div id="_top" class="kn-home kn-lp" data-path={JSON.stringify(slugs)}>
+		<LandingNav />
+
+		<header class="kn-lp__head">
+			<h1>Learn kAIron</h1>
+			<p class="kn-hero__lede">Build a working chatbot in five steps. Each step is one short guide with a video and screenshots.</p>
+			<div class="kn-lp__progress">
+				<span class="kn-progress__bar" role="progressbar" aria-label="First bot progress" aria-valuemin="0" aria-valuemax={slugs.length} aria-valuenow="0"><i data-fill></i></span>
+				<span class="kn-path__count" data-count>0 of {slugs.length} done</span>
+				<a class="kn-lp__cta" href={`/${slugs[0]}/`} data-cta data-slugs={JSON.stringify(slugs)}>Start step 1</a>
+			</div>
+		</header>
+
+		<section aria-labelledby="lp-path">
+			<h2 id="lp-path" class="kn-lp__h2">Build your first bot</h2>
+			<ol class="kn-lp__steps">
+				{steps.map((s) => (
+					<li data-cat={s.cat}>
+						<a class="kn-lp__step" href={`/${s.slug}/`} data-step={s.slug}>
+							<span class="kn-lp__node" aria-hidden="true"><b>{s.n}</b><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+							<span class="kn-lp__card">
+								<span class="kn-lp__title">{s.label}</span>
+								{s.desc && <span class="kn-lp__desc">{s.desc}</span>}
+								<span class="kn-lp__meta">
+									<span class="kn-lp__tag">{catLabel(s.slug)}</span>
+									{s.len && <span class="kn-lp__len"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Video {s.len}</span>}
+									<span class="kn-lp__done">Done</span>
+								</span>
+							</span>
+						</a>
+					</li>
+				))}
+			</ol>
+		</section>
+
+		<section aria-labelledby="lp-next">
+			<h2 id="lp-next" class="kn-lp__h2">After your first bot</h2>
+			<p class="kn-lp__sub">Pick the goal that matches what you want to do next.</p>
+			<ul class="kn-lp__next">
+				{next.map((n) => (
+					<li>
+						<a href={`/${n.slug}/`}>
+							<span class="kn-lp__top">
+								<span class="kn-lp__ico"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" set:html={n.icon} /></span>
+								<span class="kn-lp__go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+							</span>
+							<span class="kn-lp__goal">{n.goal}</span>
+							<span class="kn-lp__ndesc">{n.desc}</span>
+							<span class="kn-lp__start"><small>Start with</small>{n.title}</span>
+						</a>
+					</li>
+				))}
+			</ul>
+			<p class="kn-lp__more">Looking for a word you do not know? See the <a href="/getting-started/glossary/">glossary</a>. To see every guide, open <a href="/topics/">All topics</a>.</p>
+		</section>
+	</div>
+</StarlightPage>
+
+<script>
+	import { updateProgress } from '../scripts/progress';
+	updateProgress();
+	// Point the button at the first step that is not done yet.
+	requestAnimationFrame(() => requestAnimationFrame(() => {
+		const cta = document.querySelector<HTMLAnchorElement>('[data-cta]');
+		if (!cta) return;
+		const slugs: string[] = JSON.parse(cta.dataset.slugs || '[]');
+		let done: string[] = [];
+		try { done = JSON.parse(localStorage.getItem('kn-visited') || '[]'); } catch {}
+		const i = slugs.findIndex((s) => !done.includes(s));
+		if (i === -1) { cta.textContent = 'Review step 1'; return; }
+		cta.href = `/${slugs[i]}/`;
+		cta.textContent = i === 0 ? 'Start step 1' : `Continue with step ${i + 1}`;
+	}));
+</script>

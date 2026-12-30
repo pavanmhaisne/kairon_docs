@@ -1,0 +1,94 @@
+---
+title: Train your bot and test it
+description: Train the bot so it learns your intents and stories, then check the answer in the chat window.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 1
+related:
+  - conversation-design/connect-intent-to-action
+  - actions/api-action
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import confirm from '../../../assets/screens/train-and-test/train-confirm.png';
+import started from '../../../assets/screens/train-and-test/training-started.png';
+import done from '../../../assets/screens/train-and-test/training-done.png';
+import chat from '../../../assets/screens/train-and-test/chat-window.png';
+import reply from '../../../assets/screens/train-and-test/bot-reply.png';
+
+<Video id="train-and-test" />
+
+## What training does
+
+Training makes the bot learn your intents, stories and actions. The bot only uses a change after you train it again.
+
+## When to use this
+
+Train after you add or change intents, stories or actions. Then test in the chat window before you share the bot.
+
+## Train the bot and test it
+
+<Steps>
+
+1. **Select Train Bot.**
+
+   In the left menu, open **Train** and select **Training History**. Select **Train Bot** at the top right.
+
+2. **Select Proceed.**
+
+   An **Are you sure?** dialog warns that training can take a while. Select **Proceed**.
+
+   <Shot src={confirm} alt="Training History page with an Are you sure dialog. Cancel and Proceed are at the bottom right of the dialog." caption="Select Train Bot (1), then Proceed (2)." markers={[{ n: 1, x: 91.8, y: 4.1 }, { n: 2, x: 69.3, y: 59.2 }]} />
+
+3. **Wait for Done.**
+
+   A green **Model training started.** message appears and the **Train Bot** button shows a countdown. When training finishes, the status changes to **Done**. In our recording it took about 2 minutes 30 seconds. The page may show an estimate of 5 minutes.
+
+   <Shot src={started} alt="Training History page with a green Model training started message. The Train Bot button in the top bar shows a countdown." caption="Training has started. The countdown is in the top bar." />
+
+   <Shot src={done} alt="Training History table with a new row. The Status column shows Done and the total time is 2 minutes 31 seconds." caption="The new row shows the status Done (3)." markers={[{ n: 3, x: 59.4, y: 30.8 }]} />
+
+4. **Open the chat window.**
+
+   Select the chat icon in the top bar, then the round button at the bottom right. The chat opens with the greeting **Hello! How are you?**
+
+   <Shot src={chat} alt="Chat window at the bottom right of the Training History page. The bot has greeted with Hello! How are you? and the top bar shows a Hide Bot button." caption="Open the chat from the top bar (4), then use the message box (5)." markers={[{ n: 4, x: 82.6, y: 4 }, { n: 5, x: 81, y: 80 }]} />
+
+5. **Send a message.**
+
+   Type the training phrase and send it:
+
+   ```text
+   verify the api action operation
+   ```
+
+6. **Read the reply.**
+
+   The bot runs the story and replies `1`, the value the API action found.
+
+   <Shot src={reply} alt="Chat window showing the message verify the api action operation and the bot reply 1." caption="The bot replies 1 (6)." markers={[{ n: 6, x: 73.8, y: 64.9 }]} />
+
+</Steps>
+
+:::caution
+Train again after every change to intents, stories or actions. Without a new training run, the bot keeps its old answers.
+:::
+
+## Example
+
+You add the story `api_action_story` and train the bot. After the status shows **Done**, you send `verify the api action operation` and the bot replies `1`.
+
+## Common errors
+
+### The bot replies with nothing or the wrong value
+
+Check the **Response Text** of the action, check that the action follows the intent in the story, and check that training shows **Done** before you test.
+
+### The bot gives a different answer after you edit something
+
+Select **Train Bot** again and wait for **Done**.
+
+## What to do next
+
+You have built a bot from start to finish. Next, add more intents and actions, or read the history of your chats and the logs. TODO: link the monitoring articles when they are migrated.

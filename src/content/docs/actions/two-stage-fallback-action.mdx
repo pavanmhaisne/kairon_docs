@@ -1,0 +1,74 @@
+---
+title: "Set up the Two Stage Fallback action"
+description: "The Two Stage Fallback action asks the user to confirm what they meant when the bot is not sure which intent matches."
+lastUpdated: 2026-12-30
+sidebar:
+  order: 73
+related:
+  - getting-started/create-your-first-bot
+  - actions/api-action
+  - conversation-design/connect-intent-to-action
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import s02aMenuExpanded from '../../../assets/screens/two-stage-fallback-action/02a-menu-expanded.png';
+import s02bComponentsPage from '../../../assets/screens/two-stage-fallback-action/02b-components-page.png';
+import s03aActionsTab from '../../../assets/screens/two-stage-fallback-action/03a-actions-tab.png';
+import s03bGroupSelected from '../../../assets/screens/two-stage-fallback-action/03b-group-selected.png';
+import s04aFormFilled from '../../../assets/screens/two-stage-fallback-action/04a-form-filled.png';
+import s05aSaved from '../../../assets/screens/two-stage-fallback-action/05a-saved.png';
+
+<Video id="two-stage-fallback-action" />
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## What it is
+
+The walkthrough creates a new bot, opens the **Two Stage Fallback Action** list under **Components**, fills in the form with placeholder values and saves it. It does not connect the action to a story, and it does not call any external service.
+
+<Steps>
+
+1. **Open Components.**
+
+   The left menu is collapsed to icons. Select the **Create** icon (the pencil) to expand it, then select **Components**.
+
+   <Shot src={s02aMenuExpanded} alt="The left menu expanded after selecting the Create icon" caption="The left menu expanded after selecting the Create icon. Components is listed under Create. Select Components (1)." markers={[{ n: 1, x: 8, y: 28 }]} />
+
+   <Shot src={s02bComponentsPage} alt="The Components page" caption="The Components page. The tabs Intents, Utterances, Actions and Slots are at the top." />
+
+2. **Open Two Stage Fallback Action.**
+
+   Select the **Actions** tab. In the list of action types, select **Two Stage Fallback Action**, then select **Add New**.
+
+   <Shot src={s03aActionsTab} alt="The Actions tab lists every action type" caption="The Actions tab lists every action type. API Actions is open by default." />
+
+   <Shot src={s03bGroupSelected} alt="Two Stage Fallback Action is selected in the list" caption="Two Stage Fallback Action is selected in the list. It has an Add New button. Select Two Stage Fallback Action (2). Type the Fallback Message (3)." markers={[{ n: 2, x: 13, y: 44 }, { n: 3, x: 50, y: 48 }]} />
+
+3. **Fill in the form.**
+
+   Type the message the bot shows with its suggestions in **Fallback Message**.
+
+   <Shot src={s04aFormFilled} alt="The Fallback Message is filled in" caption="The Fallback Message is filled in. Number of recommendations and Use Intent Ranking keep their defaults. Select Save (4)." markers={[{ n: 4, x: 36, y: 77 }]} />
+
+4. **Save the action.**
+
+   Select **Save**.
+
+   <Shot src={s05aSaved} alt="A green message confirms the action was saved and shows in the list." caption="A green message confirms the action was saved and shows in the list." />
+
+</Steps>
+
+## Fields used
+
+| Field | Example value | What it does |
+| --- | --- | --- |
+| Fallback Message | Text | The message shown with the suggested intents. |
+| Use Default Fallback Message | Off | Uses the built-in message instead. |
+| Number of recommendations | Default | How many suggestions to show. |
+
+## Result
+
+After you save, the action is listed in the action list and can be added to a story.
+
+**Verified in the recording.** The form saved and the action showed in the list. The values are placeholders, so the action does not reach an external service.

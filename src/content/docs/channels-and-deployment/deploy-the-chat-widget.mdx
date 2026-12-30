@@ -1,0 +1,95 @@
+---
+title: Deploy the chat widget on a web page
+description: Generate the chat widget code in kAIron and add it to a web page so visitors can talk to your bot.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 10
+related:
+  - channels-and-deployment/create-an-integration-token
+  - test-and-train/train-and-test-your-bot
+  - getting-started/create-your-first-bot
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import configure from '../../../assets/screens/deploy/02a-configure-client.png';
+import dialog from '../../../assets/screens/deploy/03a-widget-dialog.png';
+import website from '../../../assets/screens/deploy/04a-website.png';
+import button from '../../../assets/screens/deploy/04b-widget-button.png';
+import reply from '../../../assets/screens/deploy/05a-widget-reply.png';
+
+<Video id="deploy" />
+
+## What it is
+
+The **Configure Client** page generates the code of the chat widget. You add the code to a web page. A round chat button then appears, and visitors can talk to your bot.
+
+## When to use it
+
+Use this when your bot is trained and you want it on a web page.
+
+You need a trained bot. See [Create your first bot](/getting-started/create-your-first-bot/) and [Train and test your bot](/test-and-train/train-and-test-your-bot/).
+
+## Add the widget to a page
+
+<Steps>
+
+1. **Open Configure Client.**
+
+   In the left menu, open **Deploy** and select **Configure Client**. On the left are the appearance options of the chat window, such as the header name and colors. A preview of the chat window is on the right.
+
+   <Shot src={configure} alt="Configure Client page with the Deploy menu open. Appearance options such as Name and Bot Type are on the left and a preview of the chat window is on the right." caption="Select Configure Client in the Deploy menu (1)." markers={[{ n: 1, x: 10, y: 36.5 }]} />
+
+2. **Select Generate.**
+
+   Select the round button with the code icon at the top of the page. A dialog with the code opens.
+
+   <Shot src={configure} alt="Configure Client page with the round Generate button with a code icon below the tab buttons at the top of the page." caption="Select the Generate button (2)." markers={[{ n: 2, x: 59, y: 29.6 }]} />
+
+3. **Choose the code you need.**
+
+   The dialog has the tabs **Test**, **Production** and **Iframe**. The **Test** tab shows code to run in the browser console of your website. The code contains an access token. Keep it private and do not share it.
+
+   <Shot src={dialog} alt="The Test Chat Widget dialog with the tabs Test, Production and Iframe. The code below is blurred." caption="Pick a tab (3). The code in this screenshot is blurred on purpose." markers={[{ n: 3, x: 30.6, y: 35 }, { n: 3, x: 37.5, y: 35 }, { n: 3, x: 45, y: 35 }]} />
+
+4. **Add the code to your page.**
+
+   Run the code in the browser console of your website, or add it to the page of your site.
+
+   <Shot src={website} alt="A plain web page with the heading My website and the text This is a stand-in page for your own website. No chat button is shown yet." caption="The page before the widget is added (4)." />
+
+5. **Check that the chat button appears.**
+
+   After the code runs, the round chat button of the bot appears at the bottom right of the page.
+
+   <Shot src={button} alt="The same web page. A round blue chat button is now at the bottom right." caption="The chat button (5)." markers={[{ n: 5, x: 95.4, y: 93.2 }]} />
+
+6. **Send a question.**
+
+   Select the chat button and send a question.
+
+   ```text
+   what are your opening hours
+   ```
+
+   <Shot src={reply} alt="The chat widget open on the page. The user asked what are your opening hours and the bot replied We are open from 9 am to 6 pm." caption="Type a question in the message box (6) and read the reply." markers={[{ n: 6, x: 77.2, y: 82.4 }]} />
+
+</Steps>
+
+:::caution
+The generated code contains an access token. Do not share it or post screenshots of it.
+:::
+
+## Example
+
+The user asks `what are your opening hours`. The bot replies `We are open from 9 am to 6 pm`.
+
+## Common errors
+
+### The chat button does not appear
+
+Check that the code was copied completely, including the token. Some sites block external scripts with a content security policy.
+
+## What to do next
+
+Create a token so an outside system can call your bot. Continue with [Create an integration token](/channels-and-deployment/create-an-integration-token/).

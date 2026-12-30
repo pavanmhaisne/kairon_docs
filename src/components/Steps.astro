@@ -1,0 +1,47 @@
+---
+// Wrap a Markdown ordered list. Numbers come from CSS so they match the markers on screenshots.
+// Scrolling highlights the current step. Pointing at a step pulses its marker on the screenshot, and the other way round.
+---
+<div class="kn-steps"><slot /></div>
+
+<script>
+	document.querySelectorAll<HTMLElement>('.kn-steps').forEach((root) => {
+		const items = [...root.querySelectorAll<HTMLElement>(':scope > ol > li')];
+		const markers = (n: number) => root.querySelectorAll<HTMLElement>(`.kn-marker[data-n="${n}"]`);
+		const hot = (n: number, on: boolean) => markers(n).forEach((m) => m.classList.toggle('kn-hot', on));
+
+		items.forEach((li, i) => {
+			const n = i + 1;
+			li.addEventListener('pointerenter', () => hot(n, true));
+			li.addEventListener('pointerleave', () => hot(n, false));
+			li.addEventListener('focusin', () => hot(n, true));
+			li.addEventListener('focusout', () => hot(n, false));
+		});
+		root.querySelectorAll<HTMLElement>('.kn-marker').forEach((m) => {
+			const li = items[Number(m.dataset.n) - 1];
+			const btn = m.closest('.kn-shot__open');
+			btn?.addEventListener('pointerover', (e) => {
+				if (e.target === m) li?.classList.add('kn-step-hot');
+			});
+			btn?.addEventListener('pointerout', (e) => {
+				if (e.target === m) li?.classList.remove('kn-step-hot');
+			});
+		});
+
+		const io = new IntersectionObserver(
+			(entries) => {
+				entries.forEach((e) => {
+					if (e.isIntersecting) {
+						const idx = items.indexOf(e.target as HTMLElement);
+						items.forEach((li, k) => {
+							li.toggleAttribute('data-current', k === idx);
+							li.toggleAttribute('data-past', k < idx);
+						});
+					}
+				});
+			},
+			{ rootMargin: '-25% 0px -60% 0px' },
+		);
+		items.forEach((li) => io.observe(li));
+	});
+</script>

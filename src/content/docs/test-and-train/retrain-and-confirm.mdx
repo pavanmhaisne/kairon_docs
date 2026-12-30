@@ -1,0 +1,101 @@
+---
+title: Train again and confirm the bot forgot the feature
+description: Train the bot after the delete, then check that the old question gets the default reply and /greet still works.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 43
+related:
+  - test-and-train/build-a-feature-to-delete
+  - test-and-train/train-and-test-before-delete
+  - test-and-train/delete-a-feature
+  - test-and-train/train-and-test-your-bot
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import confirm from '../../../assets/screens/lifecycle/07a-train-confirm.png';
+import started from '../../../assets/screens/lifecycle/07b-training-started.png';
+import progress from '../../../assets/screens/lifecycle/07c-training-in-progress.png';
+import done from '../../../assets/screens/lifecycle/07d-training-done.png';
+import chat from '../../../assets/screens/lifecycle/08a-chat-window.png';
+import after from '../../../assets/screens/lifecycle/08b-chat-after.png';
+import greet from '../../../assets/screens/lifecycle/08c-chat-greet.png';
+
+<Video id="retrain-confirm" />
+
+You need a bot where you deleted the `opening_hours` story, response and intent. See [Delete the story, the response and the intent](/test-and-train/delete-a-feature/).
+
+## What it is
+
+The bot answers with the old model until you train it again. This part trains the bot after the delete and checks the result.
+
+## When to use it
+
+Do this after you delete intents, responses or stories. It makes the delete take effect in the chat.
+
+## Train and test again
+
+<Steps>
+
+1. **Select Train Bot.**
+
+   In the left menu, open **Train** and select **Training History**. Select **Train Bot** at the top right, then **Proceed**.
+
+   <Shot src={confirm} alt="Training History page with an Are you sure dialog. Cancel and Proceed are at the bottom right of the dialog." caption="Select Train Bot (1), then Proceed (1)." markers={[{ n: 1, x: 92.2, y: 4.2 }, { n: 1, x: 69.4, y: 59.5 }]} />
+
+2. **Watch the training run.**
+
+   A green **Model training started.** message appears. **Current Training Status** shows the remaining time. The page may show a 5 minute estimate.
+
+   <Shot src={started} alt="Training History page with a green Model training started message and the Current Training Status panel." caption="Training has started." />
+
+   <Shot src={progress} alt="Current Training Status shows the remaining training time and an approximate total of 5 minutes." caption="The page shows the remaining time." />
+
+3. **Wait for Done.**
+
+   The training history table now has two rows. Both show **Done**. In our recording the second run took 2 minutes 33 seconds.
+
+   <Shot src={done} alt="Training History table with two rows. Both have the status Done. The newest row shows 2 minutes 33 seconds." caption="The new row shows the status Done (3)." markers={[{ n: 3, x: 68.9, y: 30.9 }]} />
+
+4. **Open the chat window.**
+
+   Select the chat icon in the top bar, then the round button at the bottom right.
+
+   <Shot src={chat} alt="Chat window at the bottom right of the Training History page with the greeting Hello! How are you? and a Hide Bot button in the top bar." caption="Open the chat from the top bar (4)." markers={[{ n: 4, x: 82.4, y: 4.2 }]} />
+
+5. **Ask the same question.**
+
+   Type the question and send it:
+
+   ```text
+   what are your opening hours
+   ```
+
+   The bot no longer knows the question. It replies `I'm your AI Assistant, ready to assist`.
+
+   <Shot src={after} alt="Chat window showing the message what are your opening hours and the bot reply I'm your AI Assistant, ready to assist." caption="The bot gives the default reply (5)." markers={[{ n: 5, x: 82.2, y: 65 }]} />
+
+6. **Check the default story.**
+
+   Type `/greet` and send it. The default story still works. The bot replies `Let me be your AI Assistant and provide you with service`.
+
+   <Shot src={greet} alt="Chat window showing the message /greet and the bot reply Let me be your AI Assistant and provide you with service." caption="The default greet reply still works (6)." markers={[{ n: 6, x: 82.6, y: 68.2 }]} />
+
+</Steps>
+
+## Example
+
+| Message | Before the delete | After the delete and training |
+| --- | --- | --- |
+| `what are your opening hours` | `We are open from 9 am to 6 pm` | `I'm your AI Assistant, ready to assist` |
+| `/greet` | not tested | `Let me be your AI Assistant and provide you with service` |
+
+## Common errors
+
+### The bot still answers the deleted question
+
+Train the bot again and wait for **Done**. The chat window uses the last trained model.
+
+## What to do next
+
+You have built, trained, deleted and retrained a feature. To go back to the basics, see [Train your bot and test it](/test-and-train/train-and-test-your-bot/). TODO: link the monitoring articles when they are migrated.

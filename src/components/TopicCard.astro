@@ -1,0 +1,21 @@
+---
+interface Props {
+	id: string;
+	label: string;
+	blurb: string;
+	icon: string;
+	articles: { id: string; title: string }[];
+	videoCount?: number;
+}
+const { id, label, blurb, icon, articles, videoCount = 0 } = Astro.props;
+const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
+---
+<a class="kn-tc" href={`/topics/#${id}`} data-reveal>
+	<span class="kn-tc__top">
+		<span class="kn-tc__ico"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" set:html={icon} /></span>
+		<span class="kn-tc__go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+	</span>
+	<span class="kn-tc__title">{label}</span>
+	<span class="kn-tc__blurb">{blurb}</span>
+	<span class="kn-tc__foot">{plural(articles.length, 'guide')}{videoCount > 0 && ` · ${plural(videoCount, 'video')}`}</span>
+</a>

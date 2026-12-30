@@ -1,0 +1,12 @@
+---
+// Decorative hero background: one soft light behind the chat and a slow dotted wave.
+// Hidden from assistive tech. The wave pauses off screen and is a still frame for reduced motion.
+---
+<div class="kn-bg" aria-hidden="true">
+	<span class="kn-bg__glow"></span>
+	<canvas class="kn-bg__wave" data-dotwave="hero"></canvas>
+</div>
+
+<script>
+	import '../scripts/dotwave.ts';
+</script>

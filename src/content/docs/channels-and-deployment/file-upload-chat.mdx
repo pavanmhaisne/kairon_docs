@@ -1,0 +1,84 @@
+---
+title: "File upload in chat"
+description: "Turn on file upload for the chat client, then send a file to your bot from the chat window."
+lastUpdated: 2026-12-30
+sidebar:
+  order: 40
+related:
+  - channels-and-deployment/deploy-the-chat-widget
+  - test-and-train/test-in-the-chat-window
+  - troubleshooting/login-bot-and-menu
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import s02aClientSettings from '../../../assets/screens/file-upload-chat/02a-client-settings.png';
+import s02bBeforeEnable from '../../../assets/screens/file-upload-chat/02b-before-enable.png';
+import s02cEnabled from '../../../assets/screens/file-upload-chat/02c-enabled.png';
+import s02dConfigSaved from '../../../assets/screens/file-upload-chat/02d-config-saved.png';
+import s03aChatWithUpload from '../../../assets/screens/file-upload-chat/03a-chat-with-upload.png';
+import s03bUploadMenu from '../../../assets/screens/file-upload-chat/03b-upload-menu.png';
+import s03cFileAttached from '../../../assets/screens/file-upload-chat/03c-file-attached.png';
+import s03dFileSent from '../../../assets/screens/file-upload-chat/03d-file-sent.png';
+
+<Video id="file-upload-chat" />
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## What it is
+
+File upload is a setting of the chat client. After you select **Enable File Upload** under **Configure Client**, the chat window shows a paperclip button. It offers **PDF** and **Image**. The walkthrough turns the setting on, sends a small sample image and reads the reply. **The test bot has no story that handles uploaded files**, so it answers with its default reply. Sending a report back as a download needs bot logic that this guide does not build.
+
+<Steps>
+
+1. **Turn on file upload.**
+
+   In the left menu, select the **Deploy** icon and then **Configure Client**. Open the **Settings** tab.
+
+   <Shot src={s02aClientSettings} alt="The Settings tab of Configure Client" caption="The Settings tab of Configure Client. It lists options for the chat client. The preview of the chat window is on the right. Your email address in the X-USER field is hidden in this guide." />
+
+   Scroll down and select the **Enable File Upload** check box, then select **Save**.
+
+   <Shot src={s02bBeforeEnable} alt="The Enable File Upload check box is not selected" caption="The Enable File Upload check box is not selected. The chat preview on the right has only a menu icon and the send button. Select Enable File Upload (1)." markers={[{ n: 1, x: 36, y: 64 }]} />
+
+   <Shot src={s02cEnabled} alt="The Enable File Upload check box is selected" caption="The Enable File Upload check box is selected. A paperclip button now shows next to the send button in the chat preview. Select Save (1)." markers={[{ n: 1, x: 54, y: 83 }]} />
+
+   <Shot src={s02dConfigSaved} alt="A green Config saved message confirms the setting." caption="A green Config saved message confirms the setting." />
+
+2. **Upload a file in the chat window.**
+
+   Open **Conversations**, then select the chat icon in the top bar and the round button at the bottom right to open the chat window. Select the paperclip button.
+
+   <Shot src={s03aChatWithUpload} alt="The chat window now has a paperclip (Upload file) button next to the send button." caption="The chat window now has a paperclip (Upload file) button next to the send button. Select the paperclip (2)." markers={[{ n: 2, x: 93, y: 80 }]} />
+
+   <Shot src={s03bUploadMenu} alt="The paperclip opens a small menu with two choices: PDF and Image." caption="The paperclip opens a small menu with two choices: PDF and Image. Choose Image (2)." markers={[{ n: 2, x: 92, y: 73 }]} />
+
+   Choose **Image** and pick a small image file from your computer. The guide uses a sample image with placeholder text.
+
+   <Shot src={s03cFileAttached} alt="The file name sample_upload.png shows next to the message box as a grey label, with a small x to remove it." caption="The file name sample_upload.png shows next to the message box as a grey label, with a small x to remove it. Select send (2)." markers={[{ n: 2, x: 96, y: 80 }]} />
+
+   Select the send button.
+
+   <Shot src={s03dFileSent} alt="The file appears in the chat as a message from You, with its name" caption="The file appears in the chat as a message from You, with its name. The bot answers: I'm sorry, I didn't quite understand that. Could you rephrase? This bot has no story for uploaded files, so it uses its default reply." />
+
+</Steps>
+
+## Fields used
+
+| Field | Example value | What it does |
+| --- | --- | --- |
+| Enable File Upload | Selected | Found under Configure Client, Settings. Shows the paperclip button in the chat window. |
+| Upload type | Image | The paperclip menu offers PDF and Image. |
+
+## If something does not match
+
+### I do not see an upload button in the chat window
+
+Open **Configure Client**, then **Settings**, select **Enable File Upload** and select **Save**. Open the chat window again.
+
+
+## What this guide does not cover
+
+- A PDF upload was not recorded. It uses the same menu as the image.
+- Sending a report back to the user as a download was not recorded. It needs a story or action that returns a file, and the test bot has none.
+- The effect of the other settings on the page was not checked.

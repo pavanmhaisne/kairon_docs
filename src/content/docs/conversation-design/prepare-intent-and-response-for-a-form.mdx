@@ -1,0 +1,97 @@
+---
+title: Create an intent and a final response for a form
+description: Add an intent that starts the form and a response that uses the slot values.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 22
+related:
+  - conversation-design/slots
+  - conversation-design/forms
+  - conversation-design/use-a-form-in-a-story
+  - getting-started/create-your-first-bot
+  - getting-started/add-an-intent
+  - actions/api-action
+  - conversation-design/connect-intent-to-action
+  - test-and-train/train-and-test-your-bot
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import components from '../../../assets/screens/forms-and-slots/05a-components-page.png';
+import intent from '../../../assets/screens/forms-and-slots/05b-intent-register.png';
+import phrase from '../../../assets/screens/forms-and-slots/05c-phrase-register.png';
+import response from '../../../assets/screens/forms-and-slots/05d-final-response.png';
+
+<Video id="form-prepare" />
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## What it is
+
+The bot needs an intent that starts the form. It also needs a response to send when the form is done. This is part 3 of 4. The response repeats the answers back to the user.
+
+## When to use it
+
+Do this after you create the slots and the form. You can also read [Add an intent and training phrases](/getting-started/add-an-intent/) for more detail on intents.
+
+## Create the intent and the response
+
+<Steps>
+
+1. **Open Components.**
+
+   In the left menu, open **Create** and select **Components**.
+
+   <Shot src={components} alt="The Create menu is open in the left menu and Components is selected." caption="Select Components in the Create menu (1)." markers={[{ n: 1, x: 8.6, y: 28.4 }]} />
+
+2. **Add the intent register.**
+
+   Open the **Intents** tab. Type `register` in the **Search or add** box and press Shift+Enter.
+
+   <Shot src={intent} alt="A green Intent added successfully message. The intent list on the Intents tab shows register, greet and bye." caption="Add the intent in Search or add (2)." markers={[{ n: 2, x: 30, y: 36.8 }]} />
+
+3. **Add a training phrase.**
+
+   Select the intent. Type this phrase and press Shift+Enter to save it:
+
+   ```text
+   I want to register to the platform
+   ```
+
+   <Shot src={phrase} alt="A green Training Example added message. The intent register is open and the phrase I want to register to the platform is listed under Training Phrases." caption="Type the phrase (3) and press Shift+Enter." markers={[{ n: 3, x: 60.3, y: 51.4 }]} />
+
+4. **Add the response utter_register.**
+
+   Open the **Utterances** tab. Type `register` in the **Search or add** box and press Shift+Enter. Kairon adds the prefix, so the response is named `utter_register`. Select it to open its editor.
+
+   <Shot src={response} alt="A green Response added message. The Utterances tab lists utter_register, utter_greet, utter_bye, utter_default and utter_please_rephrase." caption="Open the Utterances tab (4)." markers={[{ n: 4, x: 39.9, y: 27.4 }]} />
+
+5. **Enter the response text.**
+
+   Type this text and press Shift+Enter to save it. Each value in curly braces is replaced with the answer the user gave:
+
+   ```text
+   Thank you {name}, your age is {age}
+   ```
+
+   <Shot src={response} alt="The response utter_register is saved. The text Thank you name, your age is age is listed with the two slot names highlighted in curly braces." caption="Type the text in the response box (5)." markers={[{ n: 5, x: 60.3, y: 55.1 }]} />
+
+</Steps>
+
+## Example
+
+| Item | Value |
+| --- | --- |
+| Intent | `register` |
+| Training phrase | `I want to register to the platform` |
+| Response | `utter_register` with `Thank you {name}, your age is {age}` |
+
+## Common errors
+
+### The bot does not ask the questions
+
+Check that the form is in the story between the intent and the response. Check that training shows **Done**.
+
+## What to do next
+
+Put the intent, the form and the response in a story. Continue with [Use a form in a story](/conversation-design/use-a-form-in-a-story/).

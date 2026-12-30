@@ -1,0 +1,95 @@
+---
+title: Train the bot and test the feature
+description: Train the bot with the new feature, then ask the question in the chat window and read the answer.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 41
+related:
+  - test-and-train/build-a-feature-to-delete
+  - test-and-train/delete-a-feature
+  - test-and-train/retrain-and-confirm
+  - test-and-train/train-and-test-your-bot
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import confirm from '../../../assets/screens/lifecycle/03a-train-confirm.png';
+import started from '../../../assets/screens/lifecycle/03b-training-started.png';
+import progress from '../../../assets/screens/lifecycle/03c-training-in-progress.png';
+import done from '../../../assets/screens/lifecycle/03d-training-done.png';
+import chat from '../../../assets/screens/lifecycle/04a-chat-window.png';
+import reply from '../../../assets/screens/lifecycle/04b-chat-before.png';
+
+<Video id="train-test-before-delete" />
+
+You need a bot with the `opening_hours` feature. See [Build a small feature to test the delete flow](/test-and-train/build-a-feature-to-delete/).
+
+## What it is
+
+Training makes the bot learn the new intent, response and story. This part trains the bot and checks that it answers the question. You will compare this answer with the answer after you delete the feature.
+
+## When to use it
+
+Do this after you build a feature and before you delete it. It gives you a before picture. For the short version of this flow, see [Train your bot and test it](/test-and-train/train-and-test-your-bot/).
+
+## Train and test
+
+<Steps>
+
+1. **Select Train Bot.**
+
+   In the left menu, open **Train** and select **Training History**. Select **Train Bot** at the top right.
+
+2. **Select Proceed.**
+
+   An **Are you sure?** dialog warns that training can take a while. Select **Proceed**.
+
+   <Shot src={confirm} alt="Training History page with an Are you sure dialog. Cancel and Proceed are at the bottom right of the dialog." caption="Select Train Bot (1), then Proceed (2)." markers={[{ n: 1, x: 92.2, y: 4.2 }, { n: 2, x: 69.4, y: 59.5 }]} />
+
+3. **Watch the training run.**
+
+   A green **Model training started.** message appears. The **Train Bot** button in the top bar shows a countdown. **Current Training Status** shows the remaining time and an approximate total of 5 minutes.
+
+   <Shot src={started} alt="Training History page with a green Model training started message. Current Training Status says Almost Done and the top bar button shows Almost done." caption="Training has started. The countdown is in the top bar (3)." markers={[{ n: 3, x: 91.3, y: 4.2 }]} />
+
+   <Shot src={progress} alt="Current Training Status shows Remaining Training Time of 4 Minutes 52 Seconds and an Approximate Total Training Time of 5 Minutes." caption="The page shows the remaining time (3)." markers={[{ n: 3, x: 43.2, y: 30.9 }]} />
+
+4. **Wait for Done.**
+
+   When training finishes, a new row appears in the training history table. Its **Status** is **Done**. In our recording it took 2 minutes 36 seconds.
+
+   <Shot src={done} alt="Training History table with one row. The Status column shows Done and the total time is 2 minutes 36 seconds." caption="The new row shows the status Done (4)." markers={[{ n: 4, x: 68.9, y: 30.9 }]} />
+
+5. **Open the chat window.**
+
+   Select the chat icon in the top bar, then the round button at the bottom right. The chat opens with the greeting **Hello! How are you?**
+
+   <Shot src={chat} alt="Chat window at the bottom right of the Training History page. The bot has greeted with Hello! How are you? and the top bar shows a Hide Bot button." caption="Open the chat from the top bar (5)." markers={[{ n: 5, x: 82.4, y: 4.2 }]} />
+
+6. **Ask the question.**
+
+   Type a training phrase and send it:
+
+   ```text
+   what are your opening hours
+   ```
+
+   The bot replies `We are open from 9 am to 6 pm`. Select **Hide Bot** to close the chat window.
+
+   <Shot src={reply} alt="Chat window showing the message what are your opening hours and the bot reply We are open from 9 am to 6 pm." caption="The bot answers the question (6)." markers={[{ n: 6, x: 81, y: 65 }]} />
+
+</Steps>
+
+## Example
+
+Before you delete anything, the question `what are your opening hours` gets the answer `We are open from 9 am to 6 pm`. Keep this in mind. After you delete the feature and train again, the answer changes.
+
+## Common errors
+
+### The bot does not give the expected answer
+
+Check that the training status shows **Done** before you test. The chat window uses the last trained model.
+
+## What to do next
+
+Continue with [Delete the story, the response and the intent](/test-and-train/delete-a-feature/).

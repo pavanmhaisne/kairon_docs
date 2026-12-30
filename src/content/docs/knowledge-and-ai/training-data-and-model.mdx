@@ -1,0 +1,109 @@
+---
+title: Upload training data and download the model
+description: Download the training files of your bot, upload a training ZIP, and download the trained model.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 20
+related:
+  - knowledge-and-ai/upload-a-collection
+  - getting-started/create-your-first-bot
+  - getting-started/add-an-intent
+  - test-and-train/train-and-test-your-bot
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import uploadPanel from '../../../assets/screens/training-data/02a-upload-panel.png';
+import downloadPanel from '../../../assets/screens/training-data/02b-download-panel.png';
+import filesDownloaded from '../../../assets/screens/training-data/02c-files-downloaded.png';
+import fileTypes from '../../../assets/screens/training-data/03a-file-types.png';
+import uploadFilled from '../../../assets/screens/training-data/03b-upload-filled.png';
+import uploadStarted from '../../../assets/screens/training-data/03c-upload-started.png';
+import validation from '../../../assets/screens/training-data/04a-validation-logs.png';
+import modelDownloaded from '../../../assets/screens/training-data/05a-model-downloaded.png';
+
+<Video id="training-data" />
+
+## What it is
+
+The upload icon in the top bar moves training data and models in and out of your bot. You can download the training files as a ZIP, upload a training ZIP, and download the model of the last training run.
+
+## When to use it
+
+Use it to keep a copy of your training data, to edit it outside kAIron, or to move a model to another bot. You need a bot that is trained. See [Create your first bot](/getting-started/create-your-first-bot/) and [Train and test your bot](/test-and-train/train-and-test-your-bot/).
+
+## Download, upload and download again
+
+This guide uploads the file it just downloaded, so the bot does not change.
+
+<Steps>
+
+1. **Open the upload panel.**
+
+   Open your bot. Select the upload icon in the top bar, at the top right of the page. The **File Upload** panel opens under the top bar. The list at the top has the choices **Upload** and **Download**.
+
+   <Shot src={uploadPanel} alt="The File Upload panel open under the top bar with an Upload Type list, a drop area for the file, and Submit and Close buttons." caption="Select the upload icon in the top bar (1)." markers={[{ n: 1, x: 71.8, y: 4.2 }]} />
+
+2. **Choose Download.**
+
+   Open the list at the top of the panel and choose **Download**. The panel offers **Training Files** with a **File Download** button, and **Training Model** with a **Model Download** button.
+
+   <Shot src={downloadPanel} alt="The panel with Download selected. The Training Files card has a File Download button and the Training Model card has a Model Download button." caption="Choose Download in the list at the top (2)." markers={[{ n: 2, x: 66, y: 12.4 }]} />
+
+3. **Select File Download.**
+
+   kAIron prepares a ZIP file with the training data of the bot. A green **File download finished** message appears and the browser saves the file.
+
+   <Shot src={filesDownloaded} alt="A green File download finished message at the top of the page. The Download panel is open with the File Download button." caption="Select File Download (3)." markers={[{ n: 3, x: 69.4, y: 40.9 }]} />
+
+4. **Open the upload type list.**
+
+   Open the upload panel again and choose **Upload** in the list at the top. Open the **Upload Type** list and choose **Training Data**.
+
+   <Shot src={fileTypes} alt="The Upload Type list is open and shows two entries, Collection and Training Data." caption="Choose Training Data (4)." markers={[{ n: 4, x: 64.6, y: 26.1 }]} />
+
+5. **Choose the ZIP file and the options.**
+
+   Choose the ZIP file. Make sure **Import files** and **Overwrite files** are ticked.
+
+   <Shot src={uploadFilled} alt="Upload Type is Training Data and training_data.zip is chosen. The upload modes Validate files and Import files and the import types Overwrite files and Append files are listed. Import files and Overwrite files are ticked." caption="Choose the file (5) and tick Import files (5) and Overwrite files (5). Submit is at (6)." markers={[{ n: 5, x: 67.4, y: 32.8 }, { n: 5, x: 60.2, y: 56.9 }, { n: 5, x: 60.2, y: 67.6 }, { n: 6, x: 64.6, y: 77.8 }]} />
+
+   The panel says that file types must be `.zip`, `.md` or `.yml`, and that the maximum file size is 25MB.
+
+6. **Select Submit.**
+
+   A green **Upload in progress!** message appears. It has a link to the logs.
+
+   <Shot src={uploadStarted} alt="A green message at the top of the Conversations page reads Upload in progress! Click here to check logs." caption="The message links to the logs (6)." markers={[{ n: 6, x: 50.2, y: 6.4 }]} />
+
+7. **Check the validation in the logs.**
+
+   Open the logs with the link in the message, or with **Monitor** > **Logs** in the left menu. Open the **Data Validation Logs** tab. Refresh it until the status shows **Success**.
+
+   <Shot src={validation} alt="The Logs page on the Data Validation Logs tab. The table lists uploads with Upload Status Completed and File Processing Status Success." caption="Open Data Validation Logs (7) and wait for Success (7)." markers={[{ n: 7, x: 54, y: 15.9 }, { n: 7, x: 81.1, y: 41.2 }]} />
+
+8. **Download the model.**
+
+   Open the upload panel, choose **Download** and select **Model Download**. The model is the file of the last training run. A green message confirms the download and the browser saves the file.
+
+   <Shot src={modelDownloaded} alt="A green Model download finished message at the top of the page. The Download panel is open with the Model Download button." caption="Select Model Download (8)." markers={[{ n: 8, x: 69.4, y: 69.6 }]} />
+
+</Steps>
+
+:::caution
+**Overwrite files** replaces what the bot already has. Download the training files first, as this guide does, so you have a copy.
+:::
+
+## Example
+
+Download the ZIP, upload the same ZIP with **Import files** and **Overwrite files** ticked, and wait for **Success** in the **Data Validation Logs**. The bot stays the same. Then download the model.
+
+## Common errors
+
+### Overwrite files replaced my data
+
+That is what the option does. Restore from the ZIP you downloaded before the upload.
+
+## What to do next
+
+To upload records as a CSV file instead, see [Upload a custom collection](/knowledge-and-ai/upload-a-collection/). To train and test the bot, see [Train and test your bot](/test-and-train/train-and-test-your-bot/).

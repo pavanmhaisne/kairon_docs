@@ -1,0 +1,79 @@
+---
+title: "Broadcast media upload"
+description: "Upload images, PDF files and videos that your broadcasts send, and manage them in the Broadcast Media tab."
+lastUpdated: 2026-12-30
+sidebar:
+  order: 43
+related:
+  - channels-and-deployment/broadcast-notification
+  - channels-and-deployment/broadcast-collection
+  - knowledge-and-ai/upload-a-collection
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import s02aBroadcastPage from '../../../assets/screens/broadcast-media/02a-broadcast-page.png';
+import s03aMediaTab from '../../../assets/screens/broadcast-media/03a-media-tab.png';
+import s04aUploadTypes from '../../../assets/screens/broadcast-media/04a-upload-types.png';
+import s05aIntegrationsPage from '../../../assets/screens/broadcast-media/05a-integrations-page.png';
+import s05bWhatsappForm from '../../../assets/screens/broadcast-media/05b-whatsapp-form.png';
+
+<Video id="broadcast-media" />
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## What it is
+
+Broadcast messages can carry media. Uploaded media files are listed in the **Broadcast Media** tab of the **Broadcast** page, and a broadcast picks one of them by its media ID. **The test bot of this recording could not upload media**: its **Upload Type** list had no **Broadcast Media** entry. This guide shows where the media is managed and where the upload starts, and lists what was not verified.
+
+<Steps>
+
+1. **Open the Broadcast page.**
+
+   In the left menu, open **Create** and select **Broadcast**. The page has the tabs **Live Broadcasts**, **Previous Broadcasts**, **Templates** and **Broadcast Media**.
+
+   <Shot src={s02aBroadcastPage} alt="The Broadcast Notifications page with the tabs Live Broadcasts, Previous Broadcasts, Templates and Broadcast Media, and the Create Notification button." caption="The Broadcast Notifications page with the tabs Live Broadcasts, Previous Broadcasts, Templates and Broadcast Media, and the Create Notification button." />
+
+2. **Open Broadcast Media.**
+
+   Select the **Broadcast Media** tab. It lists the media files that your broadcasts can send.
+
+   <Shot src={s03aMediaTab} alt="The Broadcast Media tab" caption="The Broadcast Media tab. It is empty because no media file was uploaded for this bot. Select Broadcast Media (2)." markers={[{ n: 2, x: 67.5, y: 16 }]} />
+
+3. **Look for the upload type.**
+
+   Media files are uploaded from the upload icon in the top bar. Select the icon and open the **Upload Type** list. The list shows the types that are available for your bot.
+
+   <Shot src={s04aUploadTypes} alt="The Upload Type list of the test bot offers Collection and Training Data" caption="The Upload Type list of the test bot offers Collection and Training Data. Broadcast Media is not in the list, so no media file could be uploaded in this recording." />
+
+4. **Connect WhatsApp first.**
+
+   A broadcast needs a WhatsApp integration. It is set up in the left menu under **Deploy**, then **Integrations**. Find the **WhatsApp** card in the list of channels and select **Configure Channel**.
+
+   <Shot src={s05aIntegrationsPage} alt="The Integrations page lists the channels you can connect, such as MS Teams, Slack, Telegram, WhatsApp and Line" caption="The Integrations page lists the channels you can connect, such as MS Teams, Slack, Telegram, WhatsApp and Line. Each has a toggle and a Configure Channel button. Select Integrations (4)." markers={[{ n: 4, x: 9, y: 52.5 }]} />
+
+   The **Configure WhatsApp** form asks for four values from your own WhatsApp Business account: **App Secret**, **Access Token**, **Verify Token** and **Phone Number Id**. This guide does not enter them.
+
+   <Shot src={s05bWhatsappForm} alt="The Configure WhatsApp form has the fields App Secret, Access Token, Verify Token and Phone Number Id" caption="The Configure WhatsApp form has the fields App Secret, Access Token, Verify Token and Phone Number Id. They come from your WhatsApp Business account, so this guide leaves them empty." />
+
+</Steps>
+
+## Fields used
+
+| Field | Example value | What it does |
+| --- | --- | --- |
+| Broadcast Media tab | Tab of the Broadcast page | Lists uploaded media files with their upload status. |
+| Upload Type | Top-bar upload panel | Should offer Broadcast Media for the upload. Not offered for the test bot. |
+
+## If something does not match
+
+### Broadcast Media is missing in the Upload Type list
+
+In the recording the list offered only Collection and Training Data. This guide did not find out what makes Broadcast Media appear.
+
+
+## What this guide does not cover
+
+- The upload of a media file was not recorded, because **Broadcast Media** was not in the **Upload Type** list of the test bot. The steps to choose the file, the upload status **Completed** and deleting the file were not verified.
+- Which file types and sizes are accepted was not verified.
+- Why the entry is missing (account setting, channel or bot type) is unknown.

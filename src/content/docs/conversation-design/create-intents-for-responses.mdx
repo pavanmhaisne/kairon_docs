@@ -1,0 +1,112 @@
+---
+title: Create intents for your responses
+description: Learn how intents, utterances and stories fit together, then create the four intents used in the response types guides.
+lastUpdated: 2026-12-29
+sidebar:
+  order: 10
+related:
+  - conversation-design/text-and-button-responses
+  - conversation-design/link-and-image-responses
+  - conversation-design/connect-responses-with-rule-stories
+  - conversation-design/train-and-test-responses
+  - getting-started/create-your-first-bot
+  - getting-started/add-an-intent
+  - conversation-design/connect-intent-to-action
+  - test-and-train/train-and-test-your-bot
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import components from '../../../assets/screens/stories-and-responses/02a-components-page.png';
+import intentCreated from '../../../assets/screens/stories-and-responses/03a-intent-veg.png';
+import phraseSaved from '../../../assets/screens/stories-and-responses/03b-phrase-veg.png';
+import intentsList from '../../../assets/screens/stories-and-responses/03c-intents-list.png';
+
+<Video id="stories-and-responses" />
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## What it is
+
+A story links what a user says to what the bot answers. You build each answer from three parts:
+
+- An **intent** with a training phrase recognizes what the user says.
+- An **utterance** holds the response the bot sends.
+- A **story** connects the intent to the utterance.
+
+kAIron responses can be plain text, buttons, links and images. This series builds one answer for each of these four types. This first part creates the four intents.
+
+## When to use it
+
+Start here when you want your bot to answer with more than plain text. You need one intent for each thing the user can ask.
+
+## Create the intents
+
+<Steps>
+
+1. **Open Components.**
+
+   In the left menu, open **Create**, then select **Components**. The page opens on the **Intents** tab.
+
+   <Shot src={components} alt="Components page on the Intents tab. The Create menu is open in the left menu with Components selected. The list shows the intents greet and bye." caption="Select Components in the Create menu (1)." markers={[{ n: 1, x: 9, y: 28.4 }]} />
+
+2. **Add the intent veg.**
+
+   On the **Intents** tab, type `veg` in the **Search or add** box. Press **Shift+Enter**. A green **Intent added successfully!** message appears and `veg` shows in the list.
+
+   <Shot src={intentCreated} alt="Components page with a green Intent added successfully message at the top. The new intent veg is at the top of the intent list above greet and bye." caption="Type the name in Search or add (2)." markers={[{ n: 2, x: 26.2, y: 36.8 }]} />
+
+3. **Select the intent.**
+
+   Select `veg` in the list.
+
+4. **Add a training phrase.**
+
+   Type this phrase in the training phrase box and press **Shift+Enter**:
+
+   ```text
+   show veg items
+   ```
+
+   A **Training Example added** message appears. The phrase is listed under **Training Phrases** for `veg`.
+
+   <Shot src={phraseSaved} alt="Training Phrases panel for the veg intent. The phrase show veg items is listed and a green Training Example added message is shown." caption="Select the intent (3), then type the phrase (4)." markers={[{ n: 3, x: 24, y: 42.6 }, { n: 4, x: 60.2, y: 51.4 }]} />
+
+5. **Add the other three intents.**
+
+   Repeat steps 2 to 4 for each intent in the table. The result is four new intents in the list.
+
+   | Intent | Training phrase |
+   | --- | --- |
+   | `menu` | `what is on the menu` |
+   | `links` | `give me the related links` |
+   | `images` | `show me a picture` |
+
+   <Shot src={intentsList} alt="Intents tab listing images, links, menu and veg above the default intents greet and bye. The images intent is open and shows the phrase show me a picture." caption="The four new intents are in the list (5)." markers={[{ n: 5, x: 23.1, y: 53.4 }]} />
+
+</Steps>
+
+:::tip
+With only one training phrase per intent, the bot may not recognize other wordings. Add more training phrases to each intent for real use.
+:::
+
+## Example
+
+The intent `veg` has the phrase `show veg items`. Later parts of this series connect each intent to its response:
+
+| Intent | Response | Type |
+| --- | --- | --- |
+| `veg` | `utter_veg` | Text |
+| `menu` | `utter_menu` | Buttons |
+| `links` | `utter_links` | Link |
+| `images` | `utter_menu_image` | Image |
+
+## Common errors
+
+### The bot does not understand a normal sentence
+
+With one training phrase per intent, the bot may not recognize other wordings. Add more training phrases to the intent and train again. You can also test with a slash command such as `/veg`.
+
+## What to do next
+
+Continue with [Create text and button responses](/conversation-design/text-and-button-responses/). For more on intents, see [Add an intent and training phrases](/getting-started/add-an-intent/).
